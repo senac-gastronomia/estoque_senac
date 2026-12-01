@@ -9,7 +9,7 @@ class AuthService {
     }
 
     static obterPerfilPadraoPorEmail(email) {
-        return email?.toLowerCase().endsWith("@sp.senac.br") ? "Docente" : "Auxiliar";
+        return email?.toLowerCase().endsWith("@sp.senac.br") ? "Apoio" : "Auxiliar";
     }
 
     static async obterOuCriarUsuarioPublico(id_usuario, email) {
