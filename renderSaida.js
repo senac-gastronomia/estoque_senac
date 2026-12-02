@@ -1,60 +1,177 @@
 
 const renderSaida = () => {
+
+    // =====================================
+    // 1. CONTAINER PRINCIPAL
+    // =====================================
+
     const container = document.createElement('div');
     container.style.height = '100vh';
     container.className = 'container';
 
-    const form = document.createElement('form');
-    form.className = 'formSaida';
-
-    //botao para iniciar o popup
+    // Botão que abre o popup
     const button = document.createElement('button');
-    button.type = 'submit';
-    button.textContent = 'Registrar Saída'
+    button.type = 'button';
+    button.textContent = 'Registrar Saída';
     button.className = 'btnSaida';
 
-    //overlay
+
+    // =====================================
+    // 2. OVERLAY E POPUP
+    // =====================================
+
     const overlay = document.createElement('div');
     overlay.className = 'overlay';
 
-    //popup
     const popup = document.createElement('div');
     popup.className = 'popup';
 
 
+    // =====================================
+    // 3. CABEÇALHO
+    // =====================================
 
-    // Criando o cabeçalho
     const header = document.createElement('div');
     header.className = 'popupHeader';
 
-
-    // Criando a div para agrupar os textos
     const headerText = document.createElement('div');
     headerText.className = 'headerText';
 
-    // Adicionando título e subtítulo dentro dela
-
-
-    // Criando o título
     const titulo = document.createElement('h2');
     titulo.textContent = 'Saída de Produtos';
 
-    //subtitulo
-    const subtitulo = document.createElement('a')
+    const subtitulo = document.createElement('a');
     subtitulo.textContent = 'Registre a retirada do produto no estoque';
 
-    // Criando o botão de fechar
     const btnFechar = document.createElement('button');
+    btnFechar.type = 'button';
     btnFechar.textContent = 'X';
     btnFechar.className = 'btnFechar';
 
-    // Botao de saida de registro
-    const btnSaidaRegistro = document.createElement('button');
-    btnSaidaRegistro.type = 'submit';
-    btnSaidaRegistro.textContent = 'Registrar Saida';
-    btnSaidaRegistro.className = 'btnSaidaRegistro'
+    // Organização do cabeçalho
+    headerText.appendChild(titulo);
+    headerText.appendChild(subtitulo);
 
-    // Criar a lista das opcoes de medidas e categorias
+    header.appendChild(headerText);
+    header.appendChild(btnFechar);
+
+
+    // =====================================
+    // 4. TABELA DOS CAMPOS
+    // =====================================
+
+    const tabelaCampos = document.createElement('div');
+    tabelaCampos.className = 'tabelaCampos';
+
+    // Subdiv dos quatro campos
+    const tabelaSUBcampos = document.createElement('div');
+    tabelaSUBcampos.className = 'tabelaSUBcampos';
+
+    // Primeira linha
+    const linhaCampos = document.createElement('div');
+    linhaCampos.className = 'linhaCampos';
+
+    // Segunda linha
+    const linhaCampos2 = document.createElement('div');
+    linhaCampos2.className = 'linhaCampos';
+
+
+    // =====================================
+    // 5. NOME DO PRODUTO
+    // =====================================
+
+    const campoNome = document.createElement('div');
+    campoNome.className = 'campo';
+
+    const LabelNome = document.createElement('label');
+    LabelNome.textContent = 'Nome do produto';
+
+    const InputNome = document.createElement('input');
+    InputNome.type = 'text';
+    InputNome.placeholder = 'Ex: farinha de trigo';
+
+    campoNome.appendChild(LabelNome);
+    campoNome.appendChild(InputNome);
+
+
+    // =====================================
+    // 6. DATA DE SAÍDA
+    // =====================================
+
+    const campoData = document.createElement('div');
+    campoData.className = 'campo';
+
+    const LabelData = document.createElement('label');
+    LabelData.textContent = 'Data de saída';
+
+    const InputData = document.createElement('input');
+    InputData.type = 'date';
+
+    campoData.appendChild(LabelData);
+    campoData.appendChild(InputData);
+
+
+    // =====================================
+    // 7. CÓDIGO DO PRODUTO
+    // =====================================
+
+    const campoCodigo = document.createElement('div');
+    campoCodigo.className = 'campo';
+
+    const LabelCodigo = document.createElement('label');
+    LabelCodigo.textContent = 'Código do produto';
+
+    const InputCodigo = document.createElement('input');
+    InputCodigo.type = 'text';
+    InputCodigo.placeholder = 'Ex: 7891000438411';
+
+    campoCodigo.appendChild(LabelCodigo);
+    campoCodigo.appendChild(InputCodigo);
+
+
+    // =====================================
+    // 8. QUANTIDADE
+    // =====================================
+
+    const campoQuantidade = document.createElement('div');
+    campoQuantidade.className = 'campo';
+
+    const LabelQuantidade = document.createElement('label');
+    LabelQuantidade.textContent = 'Quantidade';
+
+    const inputQuantidade = document.createElement('input');
+    inputQuantidade.type = 'number';
+    inputQuantidade.min = '0';
+    inputQuantidade.placeholder = '0';
+
+    campoQuantidade.appendChild(LabelQuantidade);
+    campoQuantidade.appendChild(inputQuantidade);
+
+
+    // =====================================
+    // 9. ORGANIZANDO AS LINHAS
+    // =====================================
+
+    // Primeira linha: nome e data
+    linhaCampos.appendChild(campoNome);
+    linhaCampos.appendChild(campoData);
+
+    // Segunda linha: código e quantidade
+    linhaCampos2.appendChild(campoCodigo);
+    linhaCampos2.appendChild(campoQuantidade);
+
+    // Colocando as linhas na sub-div
+    tabelaSUBcampos.appendChild(linhaCampos);
+    tabelaSUBcampos.appendChild(linhaCampos2);
+
+    // Colocando a sub-div na tabela principal
+    tabelaCampos.appendChild(tabelaSUBcampos);
+
+
+    // =====================================
+    // 10. FUNÇÃO PARA CRIAR AS LISTAS
+    // =====================================
+
     const CriarlistaOpcoes = (opcoes) => {
 
         const lista = document.createElement('div');
@@ -63,193 +180,152 @@ const renderSaida = () => {
         opcoes.forEach((opcao) => {
 
             const item = document.createElement('button');
-            item.className = 'itens'
-            item.type = button;
-            item.textContent = 'Itemopcoes'
 
+            item.type = 'button';
+            item.className = 'itens';
+            item.textContent = opcao;
 
-           item.addEventListener('click', () => {
+            // Selecionar uma opção
+            item.addEventListener('click', () => {
 
+                // Retira a seleção das outras opções
+                lista.querySelectorAll('.itens').forEach((elemento) => {
+                    elemento.classList.remove('selecionado');
+                });
 
+                // Marca a opção clicada
+                item.classList.add('selecionado');
 
-            lista.querySelectorAll.forEach('.Itemopcoes').forEach((Elemento) =>{
-                Elemento.classList.remove('selecionado');
-            })
+            });
 
-            item.classList.add(selecionado);
-           })
-           lista.appendChild(item);
+            lista.appendChild(item);
+
         });
+
         return lista;
-    }
+    };
+
+
+    // =====================================
+    // 11. CATEGORIAS
+    // =====================================
 
     const CampoCategoria = document.createElement('div');
     CampoCategoria.className = 'campoLista';
 
     const LabelCategoria = document.createElement('label');
-    LabelCategoria.textContent = 'Categorias';
+    LabelCategoria.textContent = 'Categoria';
 
-    
-
-    const categoria = [
-        'almondega',
-        'feijao'
+    const categorias = [
+        'Proteínas Animais',
+        'FVL (Frutas, Legumes, Vegetais)',
+        'Laticínios',
+        'Bebidas',
+        'Farináceos',
+        'Confeitaria',
+        'Óleos e Gorduras',
+        'Condimentos'
     ];
 
-    const listaCategorias = CriarlistaOpcoes(categoria);
+    const listaCategorias = CriarlistaOpcoes(categorias);
 
-    CampoCategoria.appendChild(listaCategorias);
     CampoCategoria.appendChild(LabelCategoria);
+    CampoCategoria.appendChild(listaCategorias);
+
+
+    // =====================================
+    // 12. TIPOS DE MEDIDA
+    // =====================================
+
+    const CampoMedida = document.createElement('div');
+    CampoMedida.className = 'campoLista';
+
+    const LabelMedida = document.createElement('label');
+    LabelMedida.textContent = 'Tipo de medida';
+
+    const medidas = [
+        'KG',
+        'Lata',
+        'Litros',
+        'Unidade',
+        'ML',
+        'Caixa',
+        'Maço'
+    ];
+
+    const listaMedidas = CriarlistaOpcoes(medidas);
+
+    CampoMedida.appendChild(LabelMedida);
+    CampoMedida.appendChild(listaMedidas);
+
+
+    // =====================================
+    // 13. ORGANIZANDO AS LISTAS
+    // =====================================
 
     const LinhaListas = document.createElement('div');
-    LinhaListas.className = 'LinhaListas'
+    LinhaListas.className = 'linhaListas';
 
-    LinhaListas.appendChild(CampoCategoria)
+    LinhaListas.appendChild(CampoCategoria);
+    LinhaListas.appendChild(CampoMedida);
 
-    popup.appendChild(LinhaListas);
-    // Adicionando o cabeçalho ao pop-up
+
+    // =====================================
+    // 14. BOTÃO DE REGISTRO
+    // =====================================
+
+    const btnSaidaRegistro = document.createElement('button');
+
+    btnSaidaRegistro.type = 'button';
+    btnSaidaRegistro.textContent = 'Registrar Saída';
+    btnSaidaRegistro.className = 'btnSaidaRegistro';
+
+
+    // =====================================
+    // 15. MONTAGEM DO POPUP
+    // =====================================
+
     popup.appendChild(header);
+    popup.appendChild(tabelaCampos);
+    popup.appendChild(LinhaListas);
+    popup.appendChild(btnSaidaRegistro);
+
+    overlay.appendChild(popup);
 
 
-    //botao de registrar
+    // =====================================
+    // 16. EVENTOS
+    // =====================================
 
-    
-    // Evento para fechar o pop-up
+    // Abrir popup
+    button.addEventListener('click', () => {
+        overlay.classList.add('ativo');
+    });
+
+    // Fechar pelo X
     btnFechar.addEventListener('click', () => {
         overlay.classList.remove('ativo');
     });
 
-
-    //Campo do nome, data, quantidade e codigo
-
-    const tabelaCampos = document.createElement('div');
-    tabelaCampos.className = 'tabelaCampos';
-    const tabelaSUBcampos = document.createElement('div');
-    tabelaSUBcampos.className = 'tabelaSUBcampos'
-
-    //linha dos campos
-    const linhaCampos = document.createElement('div');
-    linhaCampos.className = 'linhaCampos';
-
-    //linha dos campos 2
-    const linhaCampos2 = document.createElement('div');
-    linhaCampos2.className = 'linhaCampos';
-
-    //nomes
-    const campoNome = document.createElement('div');
-    campoNome.className = 'campo';
-
-    const InputNome = document.createElement('input');
-    InputNome.placeholder = 'Ex: farinha de trigo';
-    InputNome.type = 'text';
-
-    const LabelNome = document.createElement('label');
-    LabelNome.textContent = 'Nome do produto';
-
-    //data
-    const campoData = document.createElement('div');
-    campoData.className = 'campo';
-
-    const InputData = document.createElement('input');
-    InputData.type = 'date';
-
-    const LabeData = document.createElement('label')
-    LabeData.textContent = 'Data de saida';
-
-
-    //Codigo
-    const campoCodigo = document.createElement('div');
-    campoCodigo.className = 'campo';
-
-    const InputCodigo = document.createElement('input');
-    InputCodigo.type = 'text';
-    InputCodigo.placeholder = 'Ex: 7891000438411';
-
-    const LabelCodigo = document.createElement('label');
-    LabelCodigo.textContent = 'Codigo do produto';
-
-
-    //quantidade
-    const campoQuantidade = document.createElement('div');
-    campoQuantidade.className = 'campo';
-
-
-    const inputQuantidade = document.createElement('input');
-    inputQuantidade.type = 'number';
-    inputQuantidade.min = '0';
-    inputQuantidade.placeholder = '0';
-
-    const labelQuantidade = document.createElement('label');
-    labelQuantidade.textContent = 'Quantidade';
-
-
-
-
-
-    // ligações nome
-    campoNome.appendChild(InputNome);
-    campoNome.appendChild(LabelNome);
-
-    // ligacoes data
-    campoData.appendChild(InputData);
-    campoData.appendChild(LabeData);
-
-    //ligacoes codigo
-    campoCodigo.appendChild(InputCodigo)
-    campoCodigo.appendChild(LabelCodigo)
-
-    //ligacoes quantidade
-    campoQuantidade.appendChild(inputQuantidade)
-    campoQuantidade.appendChild(labelQuantidade)
-
-
-    //ligacoes para linha
-    linhaCampos.appendChild(campoNome);
-    linhaCampos.appendChild(campoData);
-
-    linhaCampos2.appendChild(campoCodigo);
-    linhaCampos2.appendChild(campoQuantidade);
-
-
-    tabelaSUBcampos.appendChild(linhaCampos);
-    tabelaSUBcampos.appendChild(linhaCampos2);
-    // ligacao de tudo
-    tabelaCampos.appendChild(tabelaSUBcampos);
-    tabelaCampos.appendChild(btnSaidaRegistro);
-
-
-    popup.appendChild(tabelaCampos)
-
-
-
-    overlay.appendChild(popup)
-
-
-    button.addEventListener('click', () => {
-        overlay.classList.add('ativo')
-    })
-
-
+    // Fechar clicando fora do popup
     overlay.addEventListener('click', (event) => {
+
         if (event.target === overlay) {
-            overlay.classList.remove('ativo')
+            overlay.classList.remove('ativo');
         }
+
     });
 
 
-    // Adicionando o título e o botão ao cabeçalho
+    // =====================================
+    // 17. ADICIONANDO AO CONTAINER
+    // =====================================
 
-    header.appendChild(headerText);
-    header.appendChild(btnFechar);
-    headerText.appendChild(titulo);
-    headerText.appendChild(subtitulo);
     container.appendChild(button);
     container.appendChild(overlay);
-    container.appendChild(form);
 
+    return container;
 
-    return container
-
-}
+};
 
 export default renderSaida;
