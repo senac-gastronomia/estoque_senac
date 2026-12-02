@@ -8,11 +8,9 @@ class AuthService {
         return DOMINIOS_SENAC.includes(dominio);
     }
 
-    static obterPerfilPadraoPorEmail(email) {
-        return email?.toLowerCase().endsWith("@sp.senac.br") ? "Apoio" : "Auxiliar";
-    }
-
     static async obterOuCriarUsuarioPublico(id_usuario, email) {
+        const emailLimpo = email.toLowerCase().trim();
+
         const { data: usuarioExistente, error: erroBusca } = await connAdmin
             .from("usuario")
             .select("*")
@@ -28,15 +26,65 @@ class AuthService {
             return usuarioExistente;
         }
 
-        const perfilPadrao = this.obterPerfilPadraoPorEmail(email);
-        const registroTemporario = Math.floor(100000 + Math.random() * 900000);
+        const { count: totalUsuarios, error: erroContagem } = await connAdmin
+            .from("usuario")
+            .select("*", { count: "exact", head: true });
+
+        if (erroContagem) throw erroContagem;
+
+        const { count: totalAutorizados, error: erroContagemAutorizados } = await connAdmin
+            .from("usuarios_autorizados")
+            .select("*", { count: "exact", head: true });
+
+        if (erroContagemAutorizados) throw erroContagemAutorizados;
+
+        if (totalUsuarios === 0 || totalAutorizados === 0) {
+            const { error: erroAutorizadoInicial } = await connAdmin
+                .from("usuarios_autorizados")
+                .upsert(
+                    {
+                        email: emailLimpo,
+                        perfil: "Apoio",
+                        num_registro: 1001,
+                    },
+                    { onConflict: "email" }
+                );
+
+            if (erroAutorizadoInicial) throw erroAutorizadoInicial;
+
+            const { data: primeiroApoio, error: erroPrimeiro } = await connAdmin
+                .from("usuario")
+                .insert({
+                    id_usuario,
+                    perfil_usuario: "Apoio",
+                    num_registro: 1001,
+                })
+                .select()
+                .single();
+
+            if (erroPrimeiro) throw erroPrimeiro;
+            return primeiroApoio;
+        }
+
+        const { data: autorizado, error: erroAutorizado } = await connAdmin
+            .from("usuarios_autorizados")
+            .select("*")
+            .eq("email", emailLimpo)
+            .maybeSingle();
+
+        if (erroAutorizado) throw erroAutorizado;
+
+        if (!autorizado) {
+            await connAdmin.auth.admin.deleteUser(id_usuario);
+            throw new Error("Seu e-mail ainda não foi cadastrado pelo setor de Apoio.");
+        }
 
         const { data: novoUsuario, error: erroCriacao } = await connAdmin
             .from("usuario")
             .insert({
-                id_usuario: id_usuario,
-                perfil_usuario: perfilPadrao,
-                num_registro: registroTemporario,
+                id_usuario,
+                perfil_usuario: autorizado.perfil,
+                num_registro: autorizado.num_registro,
             })
             .select()
             .single();

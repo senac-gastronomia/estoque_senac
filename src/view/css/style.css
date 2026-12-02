@@ -1730,3 +1730,67 @@ td {
         grid-template-columns: repeat(2, 95px);
     }
 }
+
+/* Complemento Cadastro de Usuário (Apoio) */
+.type-btn.apoio {
+    background-color: #fef5ec;
+    border-color: #fae1cd;
+    color: #d35400;
+}
+
+.type-btn.selected {
+    box-shadow: 0 0 0 2px currentColor;
+}
+
+.banner-atencao-azul {
+    background-color: #005eb8;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.banner-atencao-azul .aviso-info-icon {
+    background-color: #ffffff;
+    color: #005eb8;
+    flex-shrink: 0;
+}
+
+.banner-atencao-azul strong {
+    font-size: 13px;
+    display: block;
+}
+
+.banner-atencao-azul p {
+    font-size: 12px;
+    color: #e6f0fa;
+    margin: 2px 0 0 0;
+}
+
+.cadastro-feedback {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.btn-remover-usuario {
+    background: none;
+    border: 1px solid #c0392b;
+    color: #c0392b;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-remover-usuario:hover {
+    background-color: #c0392b;
+    color: #ffffff;
+}
+
+.tabela-autorizados-box {
+    margin-top: 25px;
+}

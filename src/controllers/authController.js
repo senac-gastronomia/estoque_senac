@@ -29,8 +29,13 @@ class AuthController {
         }
 
         try {
-            const { dadosUsuario } = await AuthService.handleCallback(code);
+            const { session, dadosUsuario } = await AuthService.handleCallback(code);
             const destino = ROTAS_POR_PERFIL[dadosUsuario?.perfil_usuario] || "/docente";
+
+            if (session?.access_token) {
+                return res.redirect(`${destino}?token=${encodeURIComponent(session.access_token)}`);
+            }
+
             return res.redirect(destino);
         } catch (erro) {
             return res.redirect(`/login?erro=${encodeURIComponent(erro.message)}`);
