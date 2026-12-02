@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Estoque</title>
+  <link rel="stylesheet" href="/src/view/css/style.css">
+  <link rel="stylesheet" href="/src/view/css/sidebar.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Container Principal usando as novas classes do CSS -->
+  <div class="container dashboard-container">
+    
+    <header class="dashboard-header">
+      <h1 class="dashboard-title">Olá, Docente!</h1>
+      <p class="dashboard-subtitle">Veja o resumo do estoque de hoje</p>
+    </header>
+
+
+    <section id="dashboard-container"></section>
+
+
+    <section id="alertas-container"></section>
+
+
+    <div class="dashboard-grid">
+        <div class="grid-col-left">
+            <section id="movimentacoes-container"></section>
+        </div>
+        
+        <div class="grid-col-right">
+            <section id="produtos-utilizados-container"></section>
+        </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="/src/view/components/produtos.utilizados.js"></script>
+  <script src="/src/view/components/tabela.movimentacao.js"></script>
+  <script src="/src/view/components/auxiliar.cards.js"></script>
+  <script src="/src/view/components/alerta.card.js"></script>
+  <script src="/src/view/components/navbar.js"></script>
+  <script src="/src/view/components/sidebar.auxiliar.js"></script>
+</body>
+
+</html>
