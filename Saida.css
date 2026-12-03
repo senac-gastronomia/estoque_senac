@@ -165,6 +165,11 @@ a {
     cursor: pointer;
 }
 
+.btnSaidaRegistro:hover{
+    background-color: #a977ff;
+}
+
+
 
 /* Linha que agrupa os campos */
 .linhaCampos {
