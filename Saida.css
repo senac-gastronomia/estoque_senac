@@ -1,0 +1,289 @@
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 200px;
+
+    .button{
+        color: black;
+    }
+}
+
+/* Botão que abre o pop-up */
+.btnSaida {
+    padding: 12px 25px;
+    background-color: #8054D6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+}
+
+/* Fundo escuro */
+
+/* Fundo escuro */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+
+    /* Efeito de dissolução */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Pop-up branco */
+.popup {
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 750px;
+    min-height: 650px;
+
+    border-radius: 8px;
+
+    /* Efeito suave */
+    opacity: 0;
+    transform: scale(0.97);
+
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Quando estiver ativo */
+.overlay.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.overlay.ativo .popup {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/*cabecalho popup*/
+.popupHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 25px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+
+/*titulo e subtitulo*/
+.popupHeader h2 {
+    font-size: 35px;
+    margin: 0;
+    color: #333;
+
+    
+}
+
+.popupHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.headerText {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: -10px;
+}
+
+h2 {
+    font-weight: 500;
+}
+
+
+a {
+    font-weight: 800;
+    opacity: 60%;
+}
+
+
+/*botao fechar*/
+.btnFechar {
+    background: none;
+    border: none;
+
+    font-size: 20px;
+    color: #777;
+
+    cursor: pointer;
+}
+
+.btnFechar:hover {
+    color: #000;
+}
+
+/* btn Saida registro*/
+
+.btnSaidaRegistro{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 30px;
+    background-color: #8054D6;
+    color: white;
+
+    width: 70%;
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 25px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.btnSaidaRegistro:hover{
+    background-color: #a977ff;
+}
+
+
+
+/* Linha que agrupa os campos */
+.linhaCampos {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    background-color: rgb(255, 255, 255);
+}
+
+
+/* Cada campo individual */
+.campo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+}
+
+/* Textos dos campos */
+.campo label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: -40px;
+}
+
+/* Caixas de preenchimento */
+.campo input {
+    width: 100%;
+    height: 30px;
+    box-sizing: border-box;
+
+    border: 1px solid #aaa;
+    border-radius: 4px;
+
+    padding: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+}
+
+.tabelaCampos {
+    display: flex;
+    flex-direction: column;
+    gap: 260px;
+    /*background-color: green*/
+    
+}
+.tabelaCampos {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.tabelaSUBcampos {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 30px;
+
+    /*background-color: rgb(255, 0, 0);*/
+}
+
+
+
+/* Agrupamento das listas */
+.linhaListas {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cada lista */
+.campoLista {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Caixa das opções */
+.listaOpcoes {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    padding: 8px;
+    gap: 2px;
+}
+
+/* Botões das opções */
+.itens {
+    background: white;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 6px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+}
+
+/* Quando passar o mouse */
+.itens:hover {
+    background-color: #E8DDFB;
+}
+
+/* Quando selecionar */
+.itens.selecionado {
+    background-color: #8054D6;
+    color: white;
+}
