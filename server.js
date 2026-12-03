@@ -57,12 +57,24 @@ app.get('/apoio_cadastro', (req, res) => {
     res.sendFile(path.join(__dirname, 'src', 'view', 'apoio_cadastro.html'));
 });
 
-app.get('/teste', (req, res) => {
-    res.sendFile(path.join(__dirname, 'teste', 'teste.html'));
-});
-
 app.get('/docente', (req, res) => {
     res.sendFile(path.join(__dirname, 'src', 'view', 'docente.dashboard.html'));
+});
+
+app.get('/selecionar.turma', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'selecionar.turma.html'));
+});
+
+app.get('/auxiliar', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'auxiliar.dashboard.html'));
+});
+
+app.get('/estoque', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'estoque.html'));
+});
+
+app.get('/cadastro.produto', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'cadastro.produto.html'));
 });
 
 app.get('/configuracoes', (req, res) => {
@@ -73,8 +85,10 @@ app.get('/turma', (req, res) => {
     res.sendFile(path.join(__dirname, 'src', 'view', 'nova.solicitacao.html'));
 });
 
-app.get('/auxiliar', (req, res) => {
-    res.sendFile(path.join(__dirname, 'src', 'view', 'auxiliar.dashboard.html'));
+
+
+app.get('/teste', (req, res) => {
+    res.sendFile(path.join(__dirname, 'teste', 'teste.html'));
 });
 
 app.use((req, res) => {
