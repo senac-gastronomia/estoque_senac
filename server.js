@@ -41,6 +41,7 @@ app.use('/usuarios-autorizados', usuarioAutorizadoRoutes);
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'src', 'view')));
 
+
 app.get('/', (req, res) => {
     res.status(404).send('Aqui será a tela inicial.');
 });
@@ -89,6 +90,38 @@ app.get('/turma', (req, res) => {
 
 app.get('/teste', (req, res) => {
     res.sendFile(path.join(__dirname, 'teste', 'teste.html'));
+});
+
+app.get('/auxiliar_relatorio', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'relatoriosAuxiliar.html'));
+});
+
+app.get('/auxiliar_solicitacoes', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'solicitacoes-cozinha.html'));
+});
+
+app.get('/auxiliar_relatorio', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'relatoriosAuxiliar.html'));
+});
+
+app.get('/auxiliar_solicitacoes', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'solicitacoes-cozinha.html'));
+});
+
+app.get('/meus-pedidos', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'meus-pedidos.html'));
+});
+
+app.get('/editar-pedido', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'editar-pedido.html'));
+});
+
+app.get('/meus-pedidos', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'meus-pedidos.html'));
+});
+
+app.get('/editar-pedido', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'editar-pedido.html'));
 });
 
 app.use((req, res) => {

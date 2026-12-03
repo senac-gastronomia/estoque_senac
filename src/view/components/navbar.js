@@ -1,3 +1,4 @@
+
 function criarNavbar() {
   const navbar = document.createElement('header');
   navbar.className = 'navbar-container';
