@@ -97,7 +97,7 @@
 .btnSaidaRegistro {
     display: block;
     margin: 20px auto 0 auto;
-    background-color: rgb(37, 99, 235);
+    background-color: rgb(28, 90, 226);
     color: white;
     width: 70%;
     height: 46px;
@@ -112,7 +112,7 @@
 }
 
 .btnSaidaRegistro:hover {
-    background-color: rgb(63, 122, 250);
+    background-color: rgb(86, 136, 241);
 }
 
 /* Tabela e linhas dos campos */
@@ -221,6 +221,6 @@
 
 /* Quando selecionar */
 .itens.selecionado {
-    background-color: #080074;
+    background-color: #483de6;
     color: white;
 }

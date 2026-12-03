@@ -320,7 +320,7 @@ export const renderSaida = () => {
     btnSaidaRegistro.addEventListener('click', () => {
         const categoria = listaCategorias.querySelector('.selecionado')?.textContent || 'Não selecionada';
         const medida = listaMedidas.querySelector('.selecionado')?.textContent || 'Não selecionada';
-
+        
         alert(
             `Saída registrada!\n` +
             `Produto: ${InputNome.value}\n` +
@@ -328,7 +328,7 @@ export const renderSaida = () => {
             `Categoria: ${categoria}`
         );
 
-        fecharModal();
+        
     });
 
     return container;
