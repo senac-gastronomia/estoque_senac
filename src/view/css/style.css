@@ -739,40 +739,117 @@ td {
     display: none;
 }
 
+/* Cabeçalho "Novo Usuário" dentro do card branco */
+.cadastro-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #111111;
+}
+
+.cadastro-card-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+/* Botões de Tipo de Usuário no estilo cartão do Figma */
 .user-type-options {
     display: flex;
-    gap: 15px;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 6px;
 }
 
 .type-btn {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 20px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    background-color: #fff;
+    gap: 16px;
+    min-width: 210px;
+    padding: 12px 24px 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #e5e7eb;
+    background-color: #ffffff;
     cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
 }
 
-.type-btn img {
+.type-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.12);
+}
+
+.type-btn-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.type-btn-circle img {
     width: 20px !important;
     height: 20px !important;
     object-fit: contain;
 }
 
-.type-btn.docente {
-    background-color: #f0f4ff;
-    border-color: #d0e1fd;
-    color: #2980b9;
+.type-btn-text {
+    font-size: 16px;
+    font-weight: bold;
+    color: #111111;
+    flex: 1;
+    text-align: center;
 }
 
+/* Docente (Azul suave) */
+.type-btn.docente {
+    background-color: #f1f5fe;
+    border-color: #dbeafe;
+}
+
+.type-btn.docente .type-btn-circle {
+    background-color: #bfdbfe;
+}
+
+.type-btn.docente.selected {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25), 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Auxiliar (Laranja suave) */
 .type-btn.auxiliar {
-    background-color: #f2f9f2;
-    border-color: #d2ecd2;
-    color: #27ae60;
+    background-color: #fff7ed;
+    border-color: #ffedd5;
+}
+
+.type-btn.auxiliar .type-btn-circle {
+    background-color: #fed7aa;
+}
+
+.type-btn.auxiliar.selected {
+    border-color: #f97316;
+    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.25), 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Apoio (Verde suave) */
+.type-btn.apoio {
+    background-color: #f2fbf3 !important;
+    border-color: #dcfce7 !important;
+}
+
+.type-btn.apoio .type-btn-circle {
+    background-color: #bbf7d0;
+}
+
+.type-btn.apoio.selected {
+    border-color: #22c55e !important;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25), 0 3px 6px rgba(0, 0, 0, 0.08);
 }
 
 .solicitacao-wrapper {
@@ -1312,9 +1389,9 @@ td {
 }
 
 .dashboard-container {
-    display: flex; 
-    flex-direction: column; 
-    gap: 20px; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
     padding: 20px;
 }
 
@@ -1323,37 +1400,37 @@ td {
 }
 
 .dashboard-title {
-    display: flex; 
-    align-items: center; 
-    gap: 8px; 
-    font-size: 22px; 
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
     color: #111;
     margin: 0;
 }
 
 .dashboard-subtitle {
-    color: #666; 
-    font-size: 13px; 
+    color: #666;
+    font-size: 13px;
     margin-top: 4px;
     margin-bottom: 0;
 }
 
 /* Divisão de Colunas (Movimentações e Gráfico) */
 .dashboard-grid {
-    display: flex; 
-    gap: 20px; 
-    align-items: flex-start; 
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
     flex-wrap: wrap;
 }
 
 .grid-col-left {
-    flex: 2; 
+    flex: 2;
     min-width: 600px;
 }
 
 .grid-col-right {
-    flex: 1; 
-    min-width: 300px; 
+    flex: 1;
+    min-width: 300px;
     max-width: 400px;
 }
 
@@ -1364,6 +1441,7 @@ td {
         flex: none;
         width: 100%;
     }
+
     .grid-col-right {
         max-width: 100%;
         flex: none;
@@ -1793,4 +1871,598 @@ td {
 
 .tabela-autorizados-box {
     margin-top: 25px;
+}
+
+/* Destaque selecionado de Turma (fundo azul preenchido e texto branco) */
+.type-btn.turma-card.selected {
+    background-color: #a8c7fa !important;
+    border-color: #7cacf8 !important;
+}
+
+.type-btn.turma-card.selected .type-btn-circle {
+    background-color: #8ab4f8;
+}
+
+.type-btn.turma-card.selected .type-btn-text {
+    color: #ffffff;
+}
+
+/* Destaque selecionado de Curso (fundo verde preenchido e texto branco) */
+.type-btn.curso-card.selected {
+    background-color: #86efac !important;
+    border-color: #4ade80 !important;
+}
+
+.type-btn.curso-card.selected .type-btn-circle {
+    background-color: #4ade80;
+}
+
+.type-btn.curso-card.selected .type-btn-text {
+    color: #ffffff;
+}
+
+/* Botões Limpar Campos e Cadastrar Turma alinhados à direita */
+.turma-acoes-direita {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.btn-turma-limpar {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 22px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    transition: opacity 0.2s ease;
+}
+
+.btn-turma-limpar:hover {
+    opacity: 0.85;
+}
+
+.btn-turma-cadastrar {
+    background-color: #ff6b00;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    transition: filter 0.2s ease;
+}
+
+.btn-turma-cadastrar:hover {
+    filter: brightness(0.95);
+}
+
+/* =========================================================
+   TELA NOVA SOLICITAÇÃO E SELETOR DE TURMA (DOCENTE)
+   ========================================================= */
+
+.ns-oculto {
+    display: none !important;
+}
+
+.nova-solicitacao-page {
+    padding: 10px 20px 50px 20px;
+}
+
+.ns-wrapper,
+.ns-conteudo-solicitacao {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ns-page-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ns-header-icon,
+.ns-header-icon-chave {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #ffe4c4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ns-header-icon img,
+.ns-header-icon-chave img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.ns-page-header h1 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #222222;
+    margin: 0;
+}
+
+.ns-page-header p {
+    font-size: 12px;
+    color: #777777;
+    margin: 2px 0 0 0;
+}
+
+/* Card Código de Turma e Dropdown Customizado */
+.codigo-turma-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 20px 24px;
+    width: 100%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.codigo-turma-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.codigo-turma-header img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.codigo-turma-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: #111111;
+}
+
+.codigo-turma-label {
+    display: block;
+    font-size: 13px;
+    color: #222222;
+    margin-bottom: 6px;
+}
+
+.custom-select-container {
+    position: relative;
+    width: 100%;
+    user-select: none;
+}
+
+.custom-select-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: #ffffff;
+    border: 1px solid #bdbdbd;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #757575;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.custom-select-trigger.selecionado {
+    color: #111111;
+}
+
+.custom-select-trigger:hover {
+    border-color: #888888;
+}
+
+.custom-select-arrow {
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.custom-select-container.aberto .custom-select-arrow {
+    transform: rotate(180deg);
+}
+
+.custom-select-options {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid #bdbdbd;
+    border-top: none;
+    z-index: 100;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.custom-select-container.aberto .custom-select-options {
+    display: block;
+}
+
+.turma-opcao {
+    padding: 12px 14px;
+    font-size: 14px;
+    color: #222222;
+    border-bottom: 1px solid #d4d4d4;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.turma-opcao:last-child {
+    border-bottom: none;
+}
+
+.turma-opcao:hover {
+    background-color: #f5f5f5;
+}
+
+/* Caixa cinza da turma após seleção */
+.ns-turma-travada-box {
+    background-color: #b5b5b5;
+    color: #222222;
+    padding: 11px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.ns-btn-trocar-turma {
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #222222;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.ns-btn-trocar-turma:hover {
+    background-color: #ffffff;
+}
+
+.ns-dados-grid {
+    margin: 0;
+    max-width: 100%;
+}
+
+/* Barra de Busca */
+.ns-busca-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eeeeee;
+}
+
+.ns-busca-input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.ns-busca-input-box input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333333;
+    outline: none;
+}
+
+.ns-busca-input-box input:focus {
+    border-color: #005eb8;
+}
+
+.ns-busca-icon {
+    position: absolute;
+    right: 14px;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.ns-busca-resultados {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+    z-index: 50;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.ns-busca-resultados.ativo {
+    display: block;
+}
+
+.ns-busca-item {
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #333333;
+    cursor: pointer;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.ns-busca-item:hover {
+    background-color: #f0f6ff;
+}
+
+.ns-busca-item.vazio {
+    color: #888888;
+    cursor: default;
+}
+
+.ns-busca-add {
+    color: #005eb8;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* Resumo da Solicitação e Tabela Moderna */
+.ns-resumo-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    border: 1px solid #eeeeee;
+}
+
+.ns-resumo-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ns-resumo-header img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.ns-resumo-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.ns-resumo-header p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.ns-tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ns-tabela {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ns-tabela thead th {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ns-tabela thead th.th-acao {
+    text-align: right;
+    padding-right: 24px;
+}
+
+.ns-tabela tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.ns-tabela tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.ns-tabela tbody td {
+    padding: 16px;
+    font-size: 13px;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.ns-ingrediente-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ns-ingrediente-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ns-ingrediente-cell strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.ns-tabela .td-quantidade {
+    font-weight: 500;
+    color: #334155;
+}
+
+.ns-tabela .td-acao {
+    text-align: right;
+    padding-right: 20px;
+}
+
+.ns-item-obs-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #334155;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.ns-item-obs-input:focus {
+    border-color: #3b82f6;
+}
+
+.ns-btn-lixeira {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 7px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.ns-btn-lixeira:hover {
+    border-color: #fca5a5;
+    background-color: #fef2f2;
+}
+
+.ns-btn-lixeira:hover svg {
+    fill: #dc2626;
+}
+
+.ns-tabela-vazia {
+    text-align: center !important;
+    color: #64748b;
+    padding: 28px !important;
+}
+
+/* Card Enviar Solicitação */
+.ns-enviar-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eeeeee;
+}
+
+.ns-enviar-card h3 {
+    font-size: 15px;
+    font-weight: bold;
+    color: #222222;
+    margin: 0 0 14px 0;
+}
+
+.ns-enviar-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.ns-enviar-info {
+    flex: 1;
+    min-width: 280px;
+    background-color: #e8f1fc;
+    border: 1px solid #d0e1fd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ns-enviar-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #0072ce;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ns-enviar-info strong {
+    display: block;
+    font-size: 13px;
+    color: #222222;
+}
+
+.ns-enviar-info p {
+    font-size: 12px;
+    color: #555555;
+    margin: 3px 0 0 0;
+}
+
+.ns-btn-enviar {
+    background-color: #ff9933;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+    transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+.ns-btn-enviar:hover {
+    filter: brightness(0.95);
+}
+
+.ns-btn-enviar:active {
+    transform: scale(0.98);
 }

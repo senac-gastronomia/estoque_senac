@@ -21,11 +21,12 @@ function criarTelaCadastroUsuario() {
     subtitulo.textContent = 'Cadastre um usuário para acesso ao sistema.';
     header.append(titulo, subtitulo);
 
-    const sectionHeader = document.createElement('div');
-    sectionHeader.className = 'cadastro-section-header';
-    const tituloSecao = document.createElement('span');
-    tituloSecao.textContent = 'Novo Usuário';
-    sectionHeader.appendChild(tituloSecao);
+const sectionHeader = document.createElement('div');
+    sectionHeader.className = 'cadastro-card-header';
+    sectionHeader.innerHTML = `
+        <img src="/public/assets/adicionar-usuário.png" alt="Novo Usuário" class="cadastro-card-icon">
+        <span>Novo Usuário</span>
+    `;
 
     const form = document.createElement('form');
     form.className = 'form-produto';
@@ -40,9 +41,9 @@ function criarTelaCadastroUsuario() {
     opcoesContainer.className = 'user-type-options';
 
     const perfis = [
-        { valor: 'Docente', classe: 'docente' },
-        { valor: 'Auxiliar', classe: 'auxiliar' },
-        { valor: 'Apoio', classe: 'apoio' }
+        { valor: 'Docente', classe: 'docente', icone: '/public/assets/docente.png' },
+        { valor: 'Auxiliar', classe: 'auxiliar', icone: '/public/assets/caixa.png' },
+        { valor: 'Apoio', classe: 'apoio', icone: '/public/assets/grupo-auxiliar.png' }
     ];
 
     const botoesTipo = [];
@@ -51,7 +52,12 @@ function criarTelaCadastroUsuario() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `type-btn ${p.classe}${p.valor === perfilSelecionado ? ' selected' : ''}`;
-        btn.textContent = p.valor;
+        btn.innerHTML = `
+            <span class="type-btn-circle">
+                <img src="${p.icone}" alt="${p.valor}">
+            </span>
+            <span class="type-btn-text">${p.valor}</span>
+        `;
 
         btn.addEventListener('click', () => {
             perfilSelecionado = p.valor;
@@ -111,7 +117,7 @@ function criarTelaCadastroUsuario() {
     btnSalvar.textContent = 'Cadastrar Usuário';
     acoesBox.appendChild(btnSalvar);
 
-    form.append(grupoTipo, grupoEmail, grupoRegistro, bannerAtencao, feedbackBox, acoesBox);
+    form.append(sectionHeader, grupoTipo, grupoEmail, grupoRegistro, bannerAtencao, feedbackBox, acoesBox);
 
     const tableSection = document.createElement('section');
     tableSection.className = 'table-section tabela-autorizados-box';
@@ -235,7 +241,7 @@ function criarTelaCadastroUsuario() {
         }
     });
 
-    container.append(header, sectionHeader, form, tableSection);
+    container.append(header, form, tableSection);
     carregarLista();
 
     return container;

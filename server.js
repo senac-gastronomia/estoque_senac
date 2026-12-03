@@ -86,8 +86,6 @@ app.get('/turma', (req, res) => {
     res.sendFile(path.join(__dirname, 'src', 'view', 'nova.solicitacao.html'));
 });
 
-
-
 app.get('/teste', (req, res) => {
     res.sendFile(path.join(__dirname, 'teste', 'teste.html'));
 });

@@ -356,3 +356,21 @@
     flex: 1;
   }
 }
+
+.vp-panel-spacing {
+    margin: 24px 0;
+}
+
+.vp-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vp-total-badge {
+    font-weight: 600;
+}
+
+.vp-empty-obs {
+    color: #94a3b8;
+}

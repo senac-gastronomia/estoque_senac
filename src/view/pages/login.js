@@ -1,5 +1,3 @@
-import { createLoginForm } from '../components/form.js';
-
 const hashParams = new URLSearchParams(window.location.hash.substring(1));
 const accessToken = hashParams.get('access_token');
 
@@ -43,20 +41,22 @@ divison.className = 'division';
 const loginScreen = document.createElement('div');
 loginScreen.className = 'loginScreen';
 
+// --- LADO ESQUERDO ---
 const containerLeft = document.createElement('div');
 containerLeft.className = 'containerLeft';
 
 const logoSenacContainer = document.createElement('div');
 logoSenacContainer.className = 'logoSenacContainer';
 
+const senacLogo = document.createElement('img');
+senacLogo.className = 'senacLogo';
+senacLogo.src = '/public/assets/senac.colorido.png';
+senacLogo.alt = 'Logo Senac';
+
 const textLogo1 = document.createElement('p');
 textLogo1.innerHTML = '<b class="textLogoB">EDUCAÇÃO</b> QUE TRANSFORMA';
 const textLogo2 = document.createElement('p');
-textLogo2.innerHTML = '<b class = "textLogoB">ESTOQUE</b> QUE ORGANIZA';
-
-const senacLogo = document.createElement('img');
-senacLogo.className = 'senacLogo';
-senacLogo.src = '../../../public/assets/img/SenacLogo.png';
+textLogo2.innerHTML = '<b class="textLogoB">ESTOQUE</b> QUE ORGANIZA.';
 
 const estoqueCard = document.createElement('div');
 estoqueCard.className = 'estoqueCard';
@@ -65,10 +65,11 @@ const estoqueImgContainer = document.createElement('div');
 estoqueImgContainer.className = 'imgContainer';
 
 const estoqueImg = document.createElement('img');
-estoqueImg.src = '../../../public/assets/img/caixaCardEstoque.png';
+estoqueImg.src = '/public/assets/caixa_preta.png';
+estoqueImg.alt = 'Caixa Estoque';
 
 const estoqueText = document.createElement('p');
-estoqueText.innerHTML = '<u class = "textEstoqueB">ESTOQUE</u>';
+estoqueText.innerHTML = '<u class="textEstoqueB">ESTOQUE</u>';
 
 const suportContainer = document.createElement('div');
 suportContainer.className = 'suportContainer';
@@ -76,27 +77,28 @@ suportContainer.className = 'suportContainer';
 const suportContainerImg = document.createElement('div');
 suportContainerImg.className = 'suportContainerImg';
 const suportImg = document.createElement('img');
-suportImg.src = '../../../public/assets/img/suport.png';
+suportImg.src = '/public/assets/suporte.png';
+suportImg.alt = 'Suporte';
 
+const suportTextos = document.createElement('div');
+suportTextos.className = 'suportTextos';
 const suportTxt1 = document.createElement('b');
 suportTxt1.textContent = 'Precisa de ajuda?';
 const suportTxt2 = document.createElement('p');
-suportTxt2.textContent = 'Entre em contato com o suporte do Senac';
+suportTxt2.textContent = 'Entre em contato com o suporte do Senac.';
+suportTextos.append(suportTxt1, suportTxt2);
 
 app.appendChild(loginScreen);
-
 loginScreen.appendChild(background);
 loginScreen.appendChild(divison);
 divison.appendChild(containerLeft);
 
 containerLeft.appendChild(logoSenacContainer);
-
 logoSenacContainer.appendChild(senacLogo);
 logoSenacContainer.appendChild(textLogo1);
 logoSenacContainer.appendChild(textLogo2);
 
 containerLeft.appendChild(estoqueCard);
-
 estoqueCard.appendChild(estoqueImgContainer);
 estoqueImgContainer.appendChild(estoqueImg);
 estoqueCard.appendChild(estoqueText);
@@ -104,9 +106,9 @@ estoqueCard.appendChild(estoqueText);
 containerLeft.appendChild(suportContainer);
 suportContainer.appendChild(suportContainerImg);
 suportContainerImg.appendChild(suportImg);
-suportContainer.appendChild(suportTxt1);
-suportContainer.appendChild(suportTxt2);
+suportContainer.appendChild(suportTextos);
 
+// --- LADO DIREITO (CARD DE LOGIN) ---
 const containerRight = document.createElement('div');
 containerRight.className = 'containerRight';
 
@@ -117,24 +119,51 @@ const loginImgContainer = document.createElement('div');
 loginImgContainer.className = 'loginImgContainer';
 
 const loginImg = document.createElement('img');
-loginImg.src = '../../../public/assets/img/login.png';
+loginImg.className = 'loginAvatarImg';
+loginImg.src = '/public/assets/icone.login.png';
+loginImg.alt = 'Usuário';
 
 const LoginTxt = document.createElement('div');
 LoginTxt.className = 'LoginTxt';
 
 const titulo = document.createElement('h1');
 titulo.className = 'titulo';
-titulo.innerHTML = 'Acesse sua conta';
+titulo.textContent = 'Acesse sua conta';
 
 const subTitulo = document.createElement('h3');
 subTitulo.className = 'subTitulo';
-subTitulo.innerHTML = 'Entre com suas <p class="subTituloP">credenciais</p> para continuar';
+subTitulo.innerHTML = 'Entre com suas <span class="subTituloP">credenciais</span> para continuar';
 
+// Botão único: Logar com Microsoft
+const microsoftWrapper = document.createElement('div');
+microsoftWrapper.className = 'microsoftBtnWrapper';
+
+const btnMicrosoft = document.createElement('button');
+btnMicrosoft.type = 'button';
+btnMicrosoft.className = 'btn-microsoft';
+btnMicrosoft.innerHTML = `
+    <svg width="20" height="20" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+        <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+        <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+        <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+    </svg>
+    <span>Logar com Microsoft</span>
+`;
+
+btnMicrosoft.addEventListener('click', () => {
+    window.location.assign('/autenticacao/microsoft');
+});
+
+microsoftWrapper.appendChild(btnMicrosoft);
+
+// Rodapé exclusivo para colaboradores
 const alertaExclusivo = document.createElement('div');
 alertaExclusivo.className = 'alertaExclusivo';
 
 const imgAlerta = document.createElement('img');
-imgAlerta.src = '../../../public/assets/img/escudoicon.png';
+imgAlerta.src = '/public/assets/certo.png';
+imgAlerta.alt = 'Acesso exclusivo';
 
 const alertaTxt = document.createElement('p');
 alertaTxt.textContent = 'Acesso exclusivo para colaboradores.';
@@ -148,8 +177,7 @@ loginImgContainer.appendChild(LoginTxt);
 LoginTxt.appendChild(titulo);
 LoginTxt.appendChild(subTitulo);
 
-const formLoginComponent = createLoginForm();
-loginContainer.appendChild(formLoginComponent);
+loginContainer.appendChild(microsoftWrapper);
 
 loginContainer.appendChild(alertaExclusivo);
 alertaExclusivo.appendChild(imgAlerta);

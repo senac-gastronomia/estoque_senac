@@ -41,7 +41,9 @@ function criarComponenteTurma() {
         if (selectElement) {
             selectElement.addEventListener('change', (e) => {
                 if (e.target.value) {
-                    window.location.href = 'nova.solicitacao.html';
+                    const textoTurma = e.target.options[e.target.selectedIndex].text;
+                    localStorage.setItem('turmaSelecionada', textoTurma);
+                    window.location.href = `nova.solicitacao.html?turma=${encodeURIComponent(textoTurma)}`;
                 }
             });
         }

@@ -27,9 +27,8 @@ html,
     top: 0;
     right: 0;
     width: 55%;
-    /* Ocupa apenas o lado direito atrás do form */
     height: 100%;
-    background: url('/public/assets/img/fundo.png') no-repeat center center;
+    background: url('/public/assets/estoque.fundo.png') no-repeat center center;
     background-size: cover;
     z-index: 1;
 }
@@ -72,7 +71,6 @@ html,
 
             .textLogoB {
                 color: #004587;
-                /* Azul Senac */
                 font-weight: 800;
             }
         }
@@ -105,14 +103,10 @@ html,
                 .textEstoqueB {
                     text-decoration: underline;
                     text-decoration-color: #ff7900;
-                    /* Laranja Senac */
                     text-decoration-thickness: 3px;
                     text-underline-offset: 6px;
                 }
             }
-
-
-
         }
 
         /* Rodapé de Suporte */
@@ -124,10 +118,20 @@ html,
             margin-bottom: 20px;
 
             .suportContainerImg {
-                border-radius: 100%;
-                box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.61);
+                width: 46px;
+                height: 46px;
+                border-radius: 50%;
+                background-color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                flex-shrink: 0;
+
                 img {
-                    width: 35px;
+                    width: 24px;
+                    height: 24px;
+                    object-fit: contain;
                 }
             }
 
@@ -154,16 +158,15 @@ html,
         align-items: center;
 
         .loginContainer {
-            background-color: #0b1f48;
-            /* Azul escuro do card */
+            background-color: rgba(11, 31, 72, 0.96);
             width: 440px;
-            padding: 40px;
+            padding: 44px 40px;
             border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
             color: #ffffff;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 24px;
 
             /* Cabeçalho do Login */
             .loginImgContainer {
@@ -172,14 +175,16 @@ html,
                 align-items: center;
                 text-align: center;
 
-                img {
-                    width: 80px;
-                    margin-bottom: 15px;
+                .loginAvatarImg {
+                    width: 86px;
+                    height: 86px;
+                    object-fit: contain;
+                    margin-bottom: 14px;
                 }
 
                 .LoginTxt {
                     .titulo {
-                        font-size: 26px;
+                        font-size: 28px;
                         font-weight: 700;
                         margin-bottom: 8px;
                     }
@@ -187,110 +192,44 @@ html,
                     .subTitulo {
                         font-size: 14px;
                         font-weight: 400;
-                        color: #ccc;
+                        color: #d1d5db;
 
-                        /* Corrige o <p> dentro do <h3> no JS para ficar na mesma linha */
                         .subTituloP {
                             display: inline;
                             color: #ff7900;
-                            /* Laranja Senac */
                             font-weight: bold;
                         }
                     }
                 }
             }
 
-            /* Formulário */
-            .formLogin {
+            /* Área do botão único Microsoft */
+            .microsoftBtnWrapper {
+                width: 100%;
+                margin: 12px 0;
                 display: flex;
-                flex-direction: column;
-                gap: 16px;
+                justify-content: center;
 
-                .areaEmail,
-                .areaSenha {
-                    position: relative;
-                    display: flex;
-                    flex-direction: column;
-
-                    .inpEmailLabel,
-                    .inpLabel {
-                        margin-bottom: 6px;
-
-                        /* Ajusta a tag <h2> gerada dentro do label no seu JS */
-                        h2 {
-                            font-size: 14px;
-                            font-weight: 600;
-                            color: #ffffff;
-                        }
-                    }
-
-                    /* Ícones da esquerda (E-mail e Cadeado) */
-                    img:nth-of-type(1) {
-                        position: absolute;
-                        left: 14px;
-                        top: 38px;
-                        width: 20px;
-                        opacity: 0.7;
-                    }
-
-                    /* Ícone do olho (Senha) na direita */
-                    img:nth-of-type(2) {
-                        position: absolute;
-                        right: 14px;
-                        top: 38px;
-                        width: 22px;
-                        cursor: pointer;
-                        opacity: 0.7;
-                    }
-
-                    input {
-                        width: 100%;
-                        padding: 12px 40px 12px 45px;
-                        /* Espaço para os ícones nas pontas */
-                        background-color: rgba(255, 255, 255, 0.08);
-                        border: 1px solid #233f78;
-                        border-radius: 8px;
-                        color: #ffffff;
-                        font-size: 14px;
-                        outline: none;
-                        transition: border-color 0.2s;
-
-                        &::placeholder {
-                            color: #8fa0c0;
-                        }
-
-                        &:focus {
-                            border-color: #ff7900;
-                        }
-                    }
-                }
-
-                .esqueciSenha {
-                    align-self: flex-end;
-                    color: #58a6ff;
-                    font-size: 13px;
-                    text-decoration: none;
-                    margin-top: -4px;
-
-                    &:hover {
-                        text-decoration: underline;
-                    }
-                }
-
-                .btnEntrar {
-                    background-color: #ff7900;
-                    color: #ffffff;
+                .btn-microsoft {
+                    width: 100%;
+                    background-color: #ffffff;
+                    color: #1f2937;
                     border: none;
-                    padding: 14px;
+                    padding: 14px 20px;
                     border-radius: 8px;
-                    font-size: 16px;
-                    font-weight: bold;
+                    font-size: 15px;
+                    font-weight: 600;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 12px;
                     cursor: pointer;
-                    margin-top: 10px;
-                    transition: background-color 0.2s, transform 0.1s;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+                    transition: transform 0.15s ease, background-color 0.2s ease;
 
                     &:hover {
-                        background-color: #e66e14;
+                        background-color: #f3f4f6;
+                        transform: translateY(-1px);
                     }
 
                     &:active {
@@ -307,17 +246,18 @@ html,
                 gap: 10px;
                 padding: 12px;
                 background-color: rgba(0, 0, 0, 0.2);
-                border: 1px solid rgba(255, 255, 255, 0.15);
+                border: 1px solid rgba(255, 255, 255, 0.2);
                 border-radius: 8px;
-                margin-top: 10px;
 
                 img {
                     width: 18px;
+                    height: 18px;
+                    object-fit: contain;
                 }
 
                 p {
                     font-size: 13px;
-                    color: #d0d0d0;
+                    color: #e5e7eb;
                     margin: 0;
                 }
             }
