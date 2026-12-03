@@ -1,4 +1,6 @@
-function criarAcoesRapidas() {
+import { renderSaida } from "./renderSaida.js";
+
+export function criarAcoesRapidas() {
     const wrapper = document.createElement('div');
     wrapper.className = 'acoes-rapidas-wrapper';
 
@@ -47,18 +49,18 @@ function criarAcoesRapidas() {
             
             /* Estilo Laranja (Entrada) */
             .btn-laranja {
-                background-color: #ffedd5; /* Fundo laranja claro */
+                background-color: #ffedd5;
             }
             .btn-laranja .acao-title {
-                color: #ea580c; /* Laranja escuro para texto */
+                color: #ea580c;
             }
 
             /* Estilo Azul (Saída) */
             .btn-azul {
-                background-color: #dbeafe; /* Fundo azul claro */
+                background-color: #dbeafe;
             }
             .btn-azul .acao-title {
-                color: #2563eb; /* Azul escuro para texto */
+                color: #2563eb;
             }
 
             .acao-icon-wrapper {
@@ -67,7 +69,6 @@ function criarAcoesRapidas() {
                 justify-content: center;
             }
             
-            /* Novo estilo para os ícones em imagem */
             .acao-icon-img {
                 width: 32px;
                 height: 32px;
@@ -96,9 +97,8 @@ function criarAcoesRapidas() {
             
             <div class="acao-btn-group">
                 <!-- Botão Laranja: Registrar entrada -->
-                <button class="acao-btn-custom btn-laranja" onclick="window.location.href='registrar_entrada.html'">
+                <button type="button" id="registrar-entrada" class="acao-btn-custom btn-laranja">
                     <div class="acao-icon-wrapper">
-                        <!-- Imagem do ícone de entrada -->
                         <img src="/public/assets/entrada.laranja.png" alt="Entrada" class="acao-icon-img" onerror="this.style.display='none'">
                     </div>
                     <div class="acao-text-group">
@@ -108,9 +108,8 @@ function criarAcoesRapidas() {
                 </button>
 
                 <!-- Botão Azul: Registrar saída -->
-                <button class="acao-btn-custom btn-azul" onclick="window.location.href='registrar_saida.html'">
+                <button type="button" id="registrar-saida" class="acao-btn-custom btn-azul">
                     <div class="acao-icon-wrapper">
-                        <!-- Imagem do ícone de saída -->
                         <img src="/public/assets/saida.azul.png" alt="Saída" class="acao-icon-img" onerror="this.style.display='none'">
                     </div>
                     <div class="acao-text-group">
@@ -122,13 +121,44 @@ function criarAcoesRapidas() {
         </div>
     `;
 
+    // Evento do botão Registrar Entrada
+    const buttonEntrada = wrapper.querySelector("#registrar-entrada");
+    buttonEntrada.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("Abrir modal de Registrar Entrada");
+    });
+
+    // Evento do botão Registrar Saída
+    const buttonSaida = wrapper.querySelector("#registrar-saida");
+    buttonSaida.addEventListener("click", (e) => {
+        e.preventDefault();
+        
+        // Remove modal anterior caso já esteja aberto para não duplicar
+        const modalExistente = document.querySelector('.modal-saida-container');
+        if (modalExistente) modalExistente.remove();
+
+        // Cria e injeta o modal na tela
+        const modalSaida = renderSaida();
+        if (modalSaida) {
+            document.body.appendChild(modalSaida);
+        }
+    });
+
     return wrapper;
 }
 
-// Injeta o componente no local desejado
-document.addEventListener("DOMContentLoaded", () => {
+// Função exportada para ser chamada pelo roteador da SPA
+export function montarAcoesRapidas() {
     const container = document.getElementById('acoes-rapidas-container');
     if (container) {
+        container.innerHTML = '';
         container.appendChild(criarAcoesRapidas());
     }
-});
+}
+
+// Executa tanto no carregamento inicial quanto se o script for injetado dinamicamente
+if (document.readyState === 'loading') {
+    document.addEventListener("DOMContentLoaded", montarAcoesRapidas);
+} else {
+    montarAcoesRapidas();
+}
