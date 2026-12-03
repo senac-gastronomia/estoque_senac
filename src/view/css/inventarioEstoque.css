@@ -1,0 +1,329 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #1f2937;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 48px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.topbar-esquerda {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-menu {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #374151;
+}
+
+.titulo-sistema h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.titulo-sistema span {
+  display: block;
+  font-size: 13px;
+  color: #ea7826;
+  font-weight: 500;
+  text-align: center;
+}
+
+.topbar-centro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.topbar-centro strong,
+.usuario-info strong {
+  display: block;
+  color: #111827;
+}
+
+.topbar-centro small,
+.usuario-info small {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.topbar-direita {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-circulo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #d1d5db;
+  position: relative;
+}
+
+.sino-notificacao {
+  position: absolute;
+  bottom: -2px;
+  right: -4px;
+  font-size: 12px;
+  background: #fff;
+  border-radius: 50%;
+  padding: 1px;
+}
+
+/* Conteúdo Principal */
+.conteudo-principal {
+  max-width: 1140px;
+  margin: 36px auto;
+  padding: 0 24px;
+}
+
+.cabecalho-pagina {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 24px;
+  flex-direction: column;
+}
+
+.cabecalho-pagina h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.cabecalho-pagina p {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* Card de Filtro e Início de Inventário */
+.card-filtro {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px 28px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  margin-bottom: 28px;
+}
+
+.campos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.3fr;
+  gap: 24px;
+  align-items: end;
+}
+
+.campo-grupo label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.campo-grupo input,
+.campo-grupo select {
+  width: 100%;
+  height: 34px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: #374151;
+  background: #fff;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus {
+  outline: none;
+  border-color: #0b4db7;
+}
+
+.periodo-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 8px;
+  height: 34px;
+  background: #fff;
+}
+
+.periodo-inputs input[type="date"] {
+  border: none;
+  padding: 0;
+  height: 28px;
+  font-size: 12px;
+}
+
+.acoes-filtro {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.btn-iniciar {
+  background-color: #0b4db7;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-iniciar:hover {
+  background-color: #083b8e;
+}
+
+/* Card Compartilhado da Tabela */
+.card-tabela {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 22px 24px 28px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card-tabela-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.card-tabela-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-tabela-icone {
+  background: #fde68a;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.card-tabela-titulo h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.btn-exportar {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+}
+
+.btn-exportar:hover {
+  background: #f9fafb;
+}
+
+/* Tabela Genérica (.tabela-base) */
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabela-base {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 13px;
+}
+
+.tabela-base th {
+  padding: 12px 10px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+}
+
+.tabela-base td {
+  padding: 14px 10px;
+  color: #4b5563;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.tabela-base tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.tabela-vazia {
+  padding: 28px 12px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* Badges de Situação do Inventário */
+.badge-status {
+  display: inline-block;
+  min-width: 112px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.badge-sucesso {
+  background-color: #109c27;
+}
+
+.badge-erro {
+  background-color: #e62e05;
+}
+
+@media (max-width: 900px) {
+  .campos-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .campos-grid {
+    grid-template-columns: 1fr;
+  }
+}
