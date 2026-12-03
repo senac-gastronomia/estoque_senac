@@ -1,95 +1,147 @@
-import { criarFiltroInventario } from '../components/filtroInventario.js';
-import { criarTabelaInventarios } from '../components/tabela.js';
+import { criarPesquisarPedido } from "../components/pesquisarPedido.js";
+import { criarTabela } from "../components/tabela.js";
 
-// Dados iniciais baseados no layout
-let inventarios = [
-  { hora: '', data: '20/5/2024', dataISO: '2024-05-20', local: '', conferidos: "", total: "", diferencas: "", situacao: '', responsavel: '' },
-  { hora: '', data: '15/5/2024', dataISO: '2024-05-15', local: '', conferidos: "", total: "", diferencas: "", situacao: '', responsavel: '' },
-  { hora: '', data: '14/5/2024', dataISO: '2024-05-14', local: '', conferidos: "", total: "", diferencas: "", situacao: '', responsavel: '' },
-  { hora: '', data: '11/5/2024', dataISO: '2024-05-11', local: '', conferidos: "", total: "", diferencas: "", situacao: '', responsavel: '' },
-  { hora: '', data: '07/5/2024', dataISO: '2024-05-07', local: '', conferidos: "", total: "", diferencas: "", situacao: '', responsavel: '' },
+const pedidos = [
+  { numero: "000001", dataSolicitacao: "20/04/2026", turma: "9900172375 - Técnico em Confeitaria", status: "Aprovado" },
+  { numero: "000002", dataSolicitacao: "25/04/2026", turma: "9900963453 - Técnico em Gastronomia", status: "Em análise" },
+  { numero: "000003", dataSolicitacao: "27/04/2026", turma: "9900459137 - Técnico em Confeitaria", status: "Em análise" },
+  { numero: "000004", dataSolicitacao: "03/05/2026", turma: "9900397812 - Técnico em Gastronomia", status: "Aprovado" },
+  { numero: "000005", dataSolicitacao: "06/05/2026", turma: "9900214649 - Técnico em Gastronomia", status: "Em análise" },
+  { numero: "000006", dataSolicitacao: "10/05/2026", turma: "9900828824 - Técnico em Confeitaria", status: "Aprovado" },
+  { numero: "000007", dataSolicitacao: "12/05/2026", turma: "9900172375 - Técnico em Confeitaria", status: "Aprovado" },
+  { numero: "000008", dataSolicitacao: "15/05/2026", turma: "9900963453 - Técnico em Gastronomia", status: "Em análise" }
+];
+
+const ITENS_POR_PAGINA = 6;
+
+function criarBadgeStatusPedido(status) {
+  const badge = document.createElement("span");
+  const isAprovado = status === "Aprovado";
+  badge.className = `badge-status ${isAprovado ? "badge-sucesso" : "badge-pendente"}`;
+  badge.textContent = status;
+  return badge;
+}
+
+function criarAcoesPedido(row) {
+  const container = document.createElement("div");
+  container.className = "acoes-pedido";
+
+  const btnVer = document.createElement("button");
+  btnVer.type = "button";
+  btnVer.className = "btn-acao";
+  btnVer.title = `Visualizar pedido ${row.numero}`;
+  btnVer.textContent = "👁";
+  btnVer.addEventListener("click", () => {
+    console.log("Visualizar pedido:", row);
+  });
+
+  const btnEditar = document.createElement("button");
+  btnEditar.type = "button";
+  btnEditar.className = "btn-acao";
+  btnEditar.title = `Editar pedido ${row.numero}`;
+  btnEditar.textContent = "✎";
+  btnEditar.addEventListener("click", () => {
+    console.log("Editar pedido:", row);
+  });
+
+  container.append(btnVer, btnEditar);
+  return container;
+}
+
+const colunasPedidos = [
+  { key: "numero", label: "Nº Pedido" },
+  { key: "dataSolicitacao", label: "Data da solicitação" },
+  { key: "turma", label: "Turma" },
+  {
+    key: "status",
+    label: "Status",
+    render: (row) => criarBadgeStatusPedido(row.status)
+  },
+  {
+    key: "acoes",
+    label: "Ações",
+    render: (row) => criarAcoesPedido(row)
+  }
 ];
 
 function renderizarPagina() {
-  const app = document.getElementById('app');
+  const app = document.getElementById("app");
+  if (!app) return;
+  app.innerHTML = "";
 
-  // Conteúdo Principal
-  const main = document.createElement('main');
-  main.className = 'conteudo-principal';
+  const main = document.createElement("main");
+  main.className = "conteudo-principal";
 
-  const tituloPagina = document.createElement('div');
-  tituloPagina.className = 'cabecalho-pagina';
+  const tituloPagina = document.createElement("div");
+  tituloPagina.className = "cabecalho-pagina";
   tituloPagina.innerHTML = `
-    <h2>Meus Pedidos</h2>
-    <p>Consulte seus pedidos de ingredientes.</p>
+    <div class="cabecalho-icon">🖥️</div>
+    <div>
+      <h2>Meus pedidos</h2>
+      <p>Consulte seus pedidos de ingredientes.</p>
+    </div>
   `;
 
-  // Instancia o componente da Tabela
-  const tabelaComponent = criarTabelaInventarios({
-    onExportar: () => exportarCSV(inventarios),
+  let listaFiltrada = [...pedidos];
+  let paginaAtual = 1;
+
+  const paginacaoEl = document.createElement("div");
+  paginacaoEl.className = "paginacao-tabela";
+
+  const tabelaComponent = criarTabela({
+    columns: colunasPedidos,
+    rows: [],
+    emptyMessage: "Nenhum pedido encontrado para o número informado."
   });
 
-  // Instancia o componente de Filtro / Iniciar Inventário
-  const filtroComponent = criarFiltroInventario({
-    onFiltrar: (filtros) => {
-      const filtrados = inventarios.filter((item) => {
-        const matchResp = item.responsavel.toLowerCase().includes(filtros.responsavel.toLowerCase());
-        const matchLocal = item.local.toLowerCase().includes(filtros.local.toLowerCase());
-        const matchSit = !filtros.situacao || item.situacao === filtros.situacao;
-        const matchInicio = !filtros.dataInicio || item.dataISO >= filtros.dataInicio;
-        const matchFim = !filtros.dataFim || item.dataISO <= filtros.dataFim;
-        return matchResp && matchLocal && matchSit && matchInicio && matchFim;
+  function atualizarPaginacao() {
+    const totalPaginas = Math.max(1, Math.ceil(listaFiltrada.length / ITENS_POR_PAGINA));
+    if (paginaAtual > totalPaginas) paginaAtual = totalPaginas;
+
+    const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA;
+    const itensPagina = listaFiltrada.slice(inicio, inicio + ITENS_POR_PAGINA);
+    tabelaComponent.update(itensPagina);
+
+    paginacaoEl.innerHTML = "";
+
+    const criarBotao = (label, destino, disabled = false, active = false) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `btn-pagina ${active ? "ativo" : ""}`;
+      btn.textContent = label;
+      btn.disabled = disabled;
+      btn.addEventListener("click", () => {
+        paginaAtual = destino;
+        atualizarPaginacao();
       });
-      tabelaComponent.atualizarDados(filtrados);
-    },
-    onIniciarInventario: (dados) => {
-      if (!dados.responsavel || !dados.local) {
-        alert('Preencha pelo menos Responsável e Local para iniciar um inventário.');
-        return;
-      }
+      return btn;
+    };
 
-      const agora = new Date();
-      const hora = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      const data = `${agora.getDate()}/${agora.getMonth() + 1}/${agora.getFullYear()}`;
-      const dataISO = agora.toISOString().split('T')[0];
+    paginacaoEl.appendChild(criarBotao("«", 1, paginaAtual === 1));
 
-      inventarios.unshift({
-        hora,
-        data,
-        dataISO,
-        local: dados.local,
-        conferidos: 0,
-        total: 50,
-        diferencas: 0,
-        situacao: dados.situacao || 'Não concluído',
-        responsavel: dados.responsavel,
-      });
+    for (let i = 1; i <= totalPaginas; i++) {
+      paginacaoEl.appendChild(criarBotao(String(i), i, false, i === paginaAtual));
+    }
 
-      tabelaComponent.atualizarDados(inventarios);
-    },
+    paginacaoEl.appendChild(criarBotao("»", totalPaginas, paginaAtual === totalPaginas));
+  }
+
+  const pesquisaComponent = criarPesquisarPedido({
+    onBuscar: (termo) => {
+      const termoLimpo = termo.toLowerCase();
+      listaFiltrada = pedidos.filter((item) =>
+        item.numero.toLowerCase().includes(termoLimpo)
+      );
+      paginaAtual = 1;
+      atualizarPaginacao();
+    }
   });
 
-  main.appendChild(tituloPagina);
-  main.appendChild(filtroComponent);
-  main.appendChild(tabelaComponent.element);
+  tabelaComponent.element.appendChild(paginacaoEl);
+  atualizarPaginacao();
 
+  main.append(tituloPagina, pesquisaComponent, tabelaComponent.element);
   app.appendChild(main);
-
-  // Popula a tabela inicialmente
-  tabelaComponent.atualizarDados(inventarios);
 }
 
-function exportarCSV(lista) {
-  const cabecalho = ['Hora', 'Data', 'Local', 'Conferidos', 'Total', 'Diferenças', 'Situação', 'Responsável'];
-  const linhas = lista.map((i) => [i.hora, i.data, i.local, i.conferidos, i.total, i.diferencas, i.situacao, i.responsavel].join(';'));
-  const csv = [cabecalho.join(';'), ...linhas].join('\n');
-
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'relatorio-inventarios.csv';
-  link.click();
-}
-
-document.addEventListener('DOMContentLoaded', renderizarPagina);
+document.addEventListener("DOMContentLoaded", renderizarPagina);

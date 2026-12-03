@@ -1,6 +1,6 @@
 export function criarFiltroInventario({ onFiltrar, onIniciarInventario }) {
-  const section = document.createElement('section');
-  section.className = 'card-filtro';
+  const section = document.createElement("section");
+  section.className = "card-filtro";
 
   section.innerHTML = `
     <form class="form-filtro" id="form-inventario">
@@ -41,28 +41,25 @@ export function criarFiltroInventario({ onFiltrar, onIniciarInventario }) {
     </form>
   `;
 
-  const form = section.querySelector('#form-inventario');
-  const inputs = form.querySelectorAll('input, select');
+  const form = section.querySelector("#form-inventario");
+  const inputs = form.querySelectorAll("input, select");
 
   const obterValores = () => ({
     responsavel: form.responsavel.value.trim(),
     local: form.local.value.trim(),
     situacao: form.situacao.value,
     dataInicio: form.dataInicio.value,
-    dataFim: form.dataFim.value,
+    dataFim: form.dataFim.value
   });
 
-  // Filtra em tempo real conforme o usuário preenche os campos
   inputs.forEach((input) => {
-    input.addEventListener('input', () => {
-      if (onFiltrar) onFiltrar(obterValores());
-    });
+    input.addEventListener("input", () => onFiltrar?.(obterValores()));
+    input.addEventListener("change", () => onFiltrar?.(obterValores()));
   });
 
-  // Dispara o início de um novo inventário
-  form.addEventListener('submit', (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (onIniciarInventario) onIniciarInventario(obterValores());
+    onIniciarInventario?.(obterValores());
   });
 
   return section;

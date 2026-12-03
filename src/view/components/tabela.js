@@ -1,90 +1,109 @@
-export function criarTabelaInventarios({ onExportar } = {}) {
-    const container = document.createElement('section');
-    container.className = 'card-tabela';
+export function criarTabela({
+  title = "",
+  icon = "",
+  headerAction = null,
+  columns = [],
+  rows = [],
+  emptyMessage = "Nenhum registro encontrado."
+}) {
+  const wrapper = document.createElement("section");
+  wrapper.className = "card-tabela";
 
-    container.innerHTML = `
-    <div class="tabela-header">
-      <div class="tabela-titulo">
-        <span class="icone-prancheta">📋</span>
-        <h2>Inventários Realizados</h2>
-      </div>
-      <button type="button" class="btn-exportar" id="btn-exportar-relatorio">
-        Exportar Relatório <span>⤓</span>
-      </button>
-    </div>
+  if (title || headerAction) {
+    const header = document.createElement("div");
+    header.className = "card-tabela-header";
 
-    <div class="tabela-wrapper">
-      <table class="tabela-inventarios">
+    const left = document.createElement("div");
+    left.className = "card-tabela-titulo";
 
-      <!-- Cabeçalho (nomes das colunas) --> 
-        <thead>
-
-          <tr>  <!-- Tudo na mesma linha: table row -->
-
-            <!-- Cada coluna na linha de cabeçalho -->
-            <th>Data do inventário</th>  
-            <th>Local</th>
-            <th>produtos conferidos</th>
-            <th>Total de produtos</th>
-            <th>Diferenças encontradas</th>
-            <th>situação</th>
-            <th>responsavel</th>
-          </tr>
-
-        </thead>
-
-        <tbody id="tabela-corpo"></tbody>
-
-      </table>
-    </div>
-  `;
-
-    const tbody = container.querySelector('#tabela-corpo');
-    const btnExportar = container.querySelector('#btn-exportar-relatorio');
-
-    if (btnExportar && onExportar) {
-        btnExportar.addEventListener('click', onExportar);
+    if (icon) {
+      const iconEl = document.createElement("span");
+      iconEl.className = "card-tabela-icone";
+      iconEl.textContent = icon;
+      left.appendChild(iconEl);
     }
 
-    function atualizarDados(listaInventarios) {
-        tbody.innerHTML = '';
+    if (title) {
+      const h3 = document.createElement("h3");
+      h3.textContent = title;
+      left.appendChild(h3);
+    }
 
-        if (!listaInventarios || listaInventarios.length === 0) {
-            tbody.innerHTML = `
-        <tr>
-          <td colspan="7" class="sem-registros">Nenhum inventário encontrado.</td>
-        </tr>
-      `;
-            return;
+    header.appendChild(left);
+
+    if (headerAction instanceof Node) {
+      header.appendChild(headerAction);
+    }
+
+    wrapper.appendChild(header);
+  }
+
+  const tableResponsive = document.createElement("div");
+  tableResponsive.className = "tabela-container";
+
+  const table = document.createElement("table");
+  table.className = "tabela-base";
+
+  const thead = document.createElement("thead");
+  const trHead = document.createElement("tr");
+
+  columns.forEach((col) => {
+    const th = document.createElement("th");
+    th.textContent = col.label;
+    if (col.align) th.style.textAlign = col.align;
+    trHead.appendChild(th);
+  });
+
+  thead.appendChild(trHead);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  let currentRows = rows;
+
+  function renderRows(novasLinhas = currentRows) {
+    currentRows = novasLinhas;
+    tbody.innerHTML = "";
+
+    if (!novasLinhas.length) {
+      const trEmpty = document.createElement("tr");
+      const tdEmpty = document.createElement("td");
+      tdEmpty.colSpan = columns.length;
+      tdEmpty.className = "tabela-vazia";
+      tdEmpty.textContent = emptyMessage;
+      trEmpty.appendChild(tdEmpty);
+      tbody.appendChild(trEmpty);
+      return;
+    }
+
+    novasLinhas.forEach((row) => {
+      const tr = document.createElement("tr");
+
+      columns.forEach((col) => {
+        const td = document.createElement("td");
+        if (col.align) td.style.textAlign = col.align;
+
+        const conteudo = col.render ? col.render(row) : row[col.key] ?? "";
+        if (conteudo instanceof Node) {
+          td.appendChild(conteudo);
+        } else {
+          td.innerHTML = String(conteudo);
         }
 
-        listaInventarios.forEach((item) => {
-            const tr = document.createElement('tr');
-            const percentual = item.total > 0 ? Math.round((item.conferidos / item.total) * 100) : 0;
-            const isConcluido = item.situacao.toLowerCase() === 'concluído';
-            const classeBadge = isConcluido ? 'badge-concluido' : 'badge-nao-concluido';
+        tr.appendChild(td);
+      });
 
-            tr.innerHTML = `
-        <td class="col-data">
-          <span class="hora">${item.hora}</span>
-          <span class="data">${item.data}</span>
-        </td>
-        <td>${item.local}</td>
-        <td>${item.conferidos}(${percentual}%)</td>
-        <td>${item.total}</td>
-        <td>${item.diferencas}</td>
-        <td>
-          <span class="badge ${classeBadge}">${item.situacao}</span>
-        </td>
-        <td>${item.responsavel}</td>
-      `;
+      tbody.appendChild(tr);
+    });
+  }
 
-            tbody.appendChild(tr);
-        });
-    }
+  renderRows(rows);
+  table.appendChild(tbody);
+  tableResponsive.appendChild(table);
+  wrapper.appendChild(tableResponsive);
 
-    return {
-        element: container,
-        atualizarDados,
-    };
+  return {
+    element: wrapper,
+    update: renderRows,
+    atualizarDados: renderRows
+  };
 }
