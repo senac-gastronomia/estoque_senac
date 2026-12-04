@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import authRoutes from './src/routes/authRoutes.js';
 import usuarioAutorizadoRoutes from './src/routes/usuarioAutorizadoRoutes.js';
+import cursoRoutes from './src/routes/cursoRoutes.js';
+import turmaRoutes from './src/routes/turmaRoutes.js';
 
 dotenv.config();
 
@@ -35,13 +37,16 @@ app.use(express.json());
 app.use(express.static("./src/view"));
 app.use("/src/view", express.static("./src/view"));
 
+// Rotas de API
 app.use('/autenticacao', authRoutes);
 app.use('/usuarios-autorizados', usuarioAutorizadoRoutes);
+app.use(cursoRoutes);
+app.use(turmaRoutes);
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'src', 'view')));
 
-
+// Rotas de Páginas HTML
 app.get('/', (req, res) => {
     res.status(404).send('Aqui será a tela inicial.');
 });
@@ -96,22 +101,6 @@ app.get('/auxiliar_relatorio', (req, res) => {
 
 app.get('/auxiliar_solicitacoes', (req, res) => {
     res.sendFile(path.join(__dirname, 'src', 'view', 'solicitacoes-cozinha.html'));
-});
-
-app.get('/auxiliar_relatorio', (req, res) => {
-    res.sendFile(path.join(__dirname, 'src', 'view', 'relatoriosAuxiliar.html'));
-});
-
-app.get('/auxiliar_solicitacoes', (req, res) => {
-    res.sendFile(path.join(__dirname, 'src', 'view', 'solicitacoes-cozinha.html'));
-});
-
-app.get('/meus-pedidos', (req, res) => {
-    res.sendFile(path.join(__dirname, 'src', 'view', 'meus-pedidos.html'));
-});
-
-app.get('/editar-pedido', (req, res) => {
-    res.sendFile(path.join(__dirname, 'src', 'view', 'editar-pedido.html'));
 });
 
 app.get('/meus-pedidos', (req, res) => {

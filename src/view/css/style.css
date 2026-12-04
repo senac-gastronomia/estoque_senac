@@ -2466,3 +2466,27 @@ td {
 .ns-btn-enviar:active {
     transform: scale(0.98);
 }
+
+/* Botões de ação na tabela de Turmas e Cursos */
+.turma-tabela-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-editar-turma {
+    background-color: #e8f1fc;
+    color: #005eb8;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-editar-turma:hover {
+    background-color: #dbeafe;
+    border-color: #93c5fd;
+}

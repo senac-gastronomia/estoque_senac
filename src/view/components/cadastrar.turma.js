@@ -1,18 +1,18 @@
 function criarTelaCadastroTurmaCurso() {
+    const paramsUrl = new URLSearchParams(window.location.search);
+    const tokenDaUrl = paramsUrl.get('token');
+    if (tokenDaUrl) {
+        localStorage.setItem('token', tokenDaUrl);
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    const token = localStorage.getItem('token');
     let tipoSelecionado = 'Turma';
+    let idEmEdicao = null;
 
-    // Dados fictícios iniciais para visualização na tabela
-    let registrosCadastrados = [
-        { id: 1, tipo: 'Turma', nome: 'Técnico em Gastronomia', codigo: 'TRM-01', turno: 'Matutino', docente: 'Prof. Carlos Silva' },
-        { id: 2, tipo: 'Curso', nome: 'Confeitaria Avançada', codigo: 'GAS-2026', turno: 'Noturno', docente: '—' }
-    ];
-
-    const docentesDisponiveis = [
-        'Prof. Carlos Silva',
-        'Profa. Ana Paula Mendes',
-        'Prof. Roberto Almeida',
-        'Profa. Juliana Costa'
-    ];
+    let registrosCadastrados = [];
+    let cursosDisponiveis = [];
+    let docentesDisponiveis = [];
 
     const container = document.createElement('div');
     container.className = 'container cadastro-page-container';
@@ -32,17 +32,20 @@ function criarTelaCadastroTurmaCurso() {
 
     const sectionHeader = document.createElement('div');
     sectionHeader.className = 'cadastro-card-header';
-    sectionHeader.innerHTML = `
-        <img src="/public/assets/adicionar-usuário.png" alt="Nova Turma/Curso" class="cadastro-card-icon">
-        <span>Nova Turma/Curso</span>
-    `;
+    const sectionIcon = document.createElement('img');
+    sectionIcon.src = '/public/assets/adicionar-usuário.png';
+    sectionIcon.alt = 'Novo Cadastro';
+    sectionIcon.className = 'cadastro-card-icon';
+    const sectionTitle = document.createElement('span');
+    sectionTitle.textContent = 'Nova Turma';
+    sectionHeader.append(sectionIcon, sectionTitle);
 
     // Seleção em cartões (Turma / Curso)
     const grupoTipo = document.createElement('div');
     grupoTipo.className = 'produto-form-group';
     const labelTipo = document.createElement('label');
     labelTipo.className = 'produto-form-label';
-    labelTipo.textContent = 'Tipo de usuário:';
+    labelTipo.textContent = 'Tipo de cadastro:';
 
     const opcoesContainer = document.createElement('div');
     opcoesContainer.className = 'user-type-options';
@@ -54,65 +57,141 @@ function criarTelaCadastroTurmaCurso() {
 
     const botoesTipo = [];
 
-    // Campo 1: Nome
+    // --- CAMPOS DE CURSO ---
+    // Nome / Título do Curso
     const grupoNome = document.createElement('div');
     grupoNome.className = 'produto-form-group';
     const labelNome = document.createElement('label');
     labelNome.className = 'produto-form-label';
+    labelNome.textContent = 'Nome do Curso:';
     const inputNome = document.createElement('input');
     inputNome.type = 'text';
+    inputNome.maxLength = 50;
     inputNome.className = 'produto-form-control';
-    inputNome.required = true;
+    inputNome.placeholder = 'Digite o nome do curso';
     grupoNome.append(labelNome, inputNome);
 
-    // Campo 2: Código
+    // Carga Horária (exigida pela coluna cargahoraria do banco)
+    const grupoCargaHoraria = document.createElement('div');
+    grupoCargaHoraria.className = 'produto-form-group';
+    const labelCargaHoraria = document.createElement('label');
+    labelCargaHoraria.className = 'produto-form-label';
+    labelCargaHoraria.textContent = 'Carga Horária (horas):';
+    const inputCargaHoraria = document.createElement('input');
+    inputCargaHoraria.type = 'number';
+    inputCargaHoraria.min = '1';
+    inputCargaHoraria.className = 'produto-form-control';
+    inputCargaHoraria.placeholder = 'Ex: 800';
+    grupoCargaHoraria.append(labelCargaHoraria, inputCargaHoraria);
+
+    // Modalidade (Curso)
+    const grupoModalidade = document.createElement('div');
+    grupoModalidade.className = 'produto-form-group';
+    const labelModalidade = document.createElement('label');
+    labelModalidade.className = 'produto-form-label';
+    labelModalidade.textContent = 'Modalidade:';
+    const selectModalidadeWrapper = document.createElement('div');
+    selectModalidadeWrapper.className = 'produto-select-wrapper';
+    const selectModalidade = document.createElement('select');
+    selectModalidade.className = 'produto-form-control';
+    selectModalidade.innerHTML = `
+        <option value="" disabled selected></option>
+        <option value="Técnico">Técnico</option>
+        <option value="Livre">Livre</option>
+        <option value="Ensino Médio Técnico">Ensino Médio Técnico</option>
+        <option value="Graduação">Graduação</option>
+        <option value="Extensão">Extensão</option>
+        <option value="Pós Graduação">Pós Graduação</option>
+    `;
+    selectModalidadeWrapper.appendChild(selectModalidade);
+    grupoModalidade.append(labelModalidade, selectModalidadeWrapper);
+
+    // Formato (Curso)
+    const grupoFormato = document.createElement('div');
+    grupoFormato.className = 'produto-form-group';
+    const labelFormato = document.createElement('label');
+    labelFormato.className = 'produto-form-label';
+    labelFormato.textContent = 'Formato:';
+    const selectFormatoWrapper = document.createElement('div');
+    selectFormatoWrapper.className = 'produto-select-wrapper';
+    const selectFormato = document.createElement('select');
+    selectFormato.className = 'produto-form-control';
+    selectFormato.innerHTML = `
+        <option value="" disabled selected></option>
+        <option value="Presencial">Presencial</option>
+        <option value="Semipresencial">Semipresencial</option>
+        <option value="EAD">EAD</option>
+    `;
+    selectFormatoWrapper.appendChild(selectFormato);
+    grupoFormato.append(labelFormato, selectFormatoWrapper);
+
+    // --- CAMPOS DE TURMA ---
+    // Curso vinculado (fk_curso)
+    const grupoCursoTurma = document.createElement('div');
+    grupoCursoTurma.className = 'produto-form-group';
+    const labelCursoTurma = document.createElement('label');
+    labelCursoTurma.className = 'produto-form-label';
+    labelCursoTurma.textContent = 'Curso:';
+    const selectCursoWrapper = document.createElement('div');
+    selectCursoWrapper.className = 'produto-select-wrapper';
+    const selectCurso = document.createElement('select');
+    selectCurso.className = 'produto-form-control';
+    selectCursoWrapper.appendChild(selectCurso);
+    grupoCursoTurma.append(labelCursoTurma, selectCursoWrapper);
+
+    // Código de Oferta / Turma (cod_oferta int)
     const grupoCodigo = document.createElement('div');
     grupoCodigo.className = 'produto-form-group';
     const labelCodigo = document.createElement('label');
     labelCodigo.className = 'produto-form-label';
+    labelCodigo.textContent = 'Código de Turma (Oferta):';
     const inputCodigo = document.createElement('input');
-    inputCodigo.type = 'text';
+    inputCodigo.type = 'number';
     inputCodigo.className = 'produto-form-control';
-    inputCodigo.required = true;
+    inputCodigo.placeholder = 'Digite o código numérico';
     grupoCodigo.append(labelCodigo, inputCodigo);
 
-    // Campo 3: Turno
+    // Data de Início (datainicio date)
+    const grupoDataInicio = document.createElement('div');
+    grupoDataInicio.className = 'produto-form-group';
+    const labelDataInicio = document.createElement('label');
+    labelDataInicio.className = 'produto-form-label';
+    labelDataInicio.textContent = 'Data de Início:';
+    const inputDataInicio = document.createElement('input');
+    inputDataInicio.type = 'date';
+    inputDataInicio.className = 'produto-form-control';
+    grupoDataInicio.append(labelDataInicio, inputDataInicio);
+
+    // Turno (valores exibidos -> enum public.tipo_periodo do banco)
     const grupoTurno = document.createElement('div');
     grupoTurno.className = 'produto-form-group';
     const labelTurno = document.createElement('label');
     labelTurno.className = 'produto-form-label';
     labelTurno.textContent = 'Turno:';
-
     const selectTurnoWrapper = document.createElement('div');
     selectTurnoWrapper.className = 'produto-select-wrapper';
     const selectTurno = document.createElement('select');
     selectTurno.className = 'produto-form-control';
-    selectTurno.required = true;
     selectTurno.innerHTML = `
         <option value="" disabled selected></option>
-        <option value="Matutino">Matutino</option>
-        <option value="Vespertino">Vespertino</option>
-        <option value="Noturno">Noturno</option>
+        <option value="Manhã">Matutino</option>
+        <option value="Tarde">Vespertino</option>
+        <option value="Noite">Noturno</option>
         <option value="Integral">Integral</option>
     `;
     selectTurnoWrapper.appendChild(selectTurno);
     grupoTurno.append(labelTurno, selectTurnoWrapper);
 
-    // Campo 4: Atribuir Docente (visível quando Turma está selecionada)
+    // Atribuir Docente (fk_docente -> turma_docente)
     const grupoDocente = document.createElement('div');
     grupoDocente.className = 'produto-form-group';
     const labelDocente = document.createElement('label');
     labelDocente.className = 'produto-form-label';
     labelDocente.textContent = 'Atribuir Docente:';
-
     const selectDocenteWrapper = document.createElement('div');
     selectDocenteWrapper.className = 'produto-select-wrapper';
     const selectDocente = document.createElement('select');
     selectDocente.className = 'produto-form-control';
-    selectDocente.innerHTML = `
-        <option value="" disabled selected></option>
-        ${docentesDisponiveis.map(doc => `<option value="${doc}">${doc}</option>`).join('')}
-    `;
     selectDocenteWrapper.appendChild(selectDocente);
     grupoDocente.append(labelDocente, selectDocenteWrapper);
 
@@ -131,24 +210,85 @@ function criarTelaCadastroTurmaCurso() {
 
     acoesBox.append(btnLimpar, btnSalvar);
 
-    function atualizarTextosFormulario() {
-        if (tipoSelecionado === 'Turma') {
-            labelNome.textContent = 'Nome:';
-            inputNome.placeholder = 'Digite o nome do curso';
-            labelCodigo.textContent = 'Código de Turma';
-            inputCodigo.placeholder = 'Digite o código';
-            grupoDocente.style.display = 'block';
-            selectDocente.required = true;
-            btnSalvar.textContent = 'Cadastrar Turma';
+    function sincronizarCartoesTipo() {
+        botoesTipo.forEach((btn, idx) => {
+            if (opcoes[idx].valor === tipoSelecionado) {
+                btn.classList.add('selected');
+            } else {
+                btn.classList.remove('selected');
+            }
+        });
+    }
+
+    function atualizarCamposFormulario() {
+        sincronizarCartoesTipo();
+        const ehTurma = tipoSelecionado === 'Turma';
+
+        sectionTitle.textContent = ehTurma
+            ? (idEmEdicao ? 'Editar Turma' : 'Nova Turma')
+            : (idEmEdicao ? 'Editar Curso' : 'Novo Curso');
+
+        // Campos exclusivos de Turma
+        grupoCursoTurma.style.display = ehTurma ? 'block' : 'none';
+        selectCurso.required = ehTurma;
+
+        grupoCodigo.style.display = ehTurma ? 'block' : 'none';
+        inputCodigo.required = ehTurma;
+
+        grupoDataInicio.style.display = ehTurma ? 'block' : 'none';
+        inputDataInicio.required = ehTurma;
+
+        grupoTurno.style.display = ehTurma ? 'block' : 'none';
+        selectTurno.required = ehTurma;
+
+        grupoDocente.style.display = ehTurma ? 'block' : 'none';
+        selectDocente.required = ehTurma;
+
+        // Campos exclusivos de Curso
+        grupoNome.style.display = ehTurma ? 'none' : 'block';
+        inputNome.required = !ehTurma;
+
+        grupoCargaHoraria.style.display = ehTurma ? 'none' : 'block';
+        inputCargaHoraria.required = !ehTurma;
+
+        grupoModalidade.style.display = ehTurma ? 'none' : 'block';
+        selectModalidade.required = !ehTurma;
+
+        grupoFormato.style.display = ehTurma ? 'none' : 'block';
+        selectFormato.required = !ehTurma;
+
+        btnSalvar.textContent = idEmEdicao
+            ? 'Salvar Alterações'
+            : (ehTurma ? 'Cadastrar Turma' : 'Cadastrar Curso');
+
+        btnLimpar.textContent = idEmEdicao ? 'Cancelar Edição' : 'Limpar Campos';
+    }
+
+    function iniciarEdicao(item) {
+        idEmEdicao = item.id;
+        tipoSelecionado = item.tipo;
+        atualizarCamposFormulario();
+
+        if (item.tipo === 'Turma') {
+            selectCurso.value = item.fk_curso || '';
+            inputCodigo.value = item.codigo || '';
+            inputDataInicio.value = item.dataInicio || '';
+            selectTurno.value = item.turno || '';
+            selectDocente.value = item.fk_docente || '';
         } else {
-            labelNome.textContent = 'Nome do Curso:';
-            inputNome.placeholder = 'Digite o nome do curso';
-            labelCodigo.textContent = 'Código do Curso:';
-            inputCodigo.placeholder = 'Digite o código do curso';
-            grupoDocente.style.display = 'none';
-            selectDocente.required = false;
-            btnSalvar.textContent = 'Cadastrar Curso';
+            inputNome.value = item.nome || '';
+            inputCargaHoraria.value = item.cargaHoraria || '';
+            selectModalidade.value = item.modalidade || '';
+            selectFormato.value = item.formato || '';
         }
+
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function sairModoEdicao() {
+        idEmEdicao = null;
+        form.reset();
+        atualizarCamposFormulario();
     }
 
     opcoes.forEach((op) => {
@@ -163,10 +303,9 @@ function criarTelaCadastroTurmaCurso() {
         `;
 
         btn.addEventListener('click', () => {
+            if (idEmEdicao) return;
             tipoSelecionado = op.valor;
-            botoesTipo.forEach((b) => b.classList.remove('selected'));
-            btn.classList.add('selected');
-            atualizarTextosFormulario();
+            atualizarCamposFormulario();
         });
 
         botoesTipo.push(btn);
@@ -192,10 +331,15 @@ function criarTelaCadastroTurmaCurso() {
     form.append(
         sectionHeader,
         grupoTipo,
-        grupoNome,
+        grupoCursoTurma,
         grupoCodigo,
+        grupoDataInicio,
         grupoTurno,
         grupoDocente,
+        grupoNome,
+        grupoCargaHoraria,
+        grupoModalidade,
+        grupoFormato,
         bannerAtencao,
         feedbackBox,
         acoesBox
@@ -215,10 +359,8 @@ function criarTelaCadastroTurmaCurso() {
     table.innerHTML = `
         <thead>
             <tr>
+                <th>Cod/Nome</th>
                 <th>Tipo</th>
-                <th>Nome</th>
-                <th>Código</th>
-                <th>Turno</th>
                 <th>Docente</th>
                 <th>Ações</th>
             </tr>
@@ -237,13 +379,31 @@ function criarTelaCadastroTurmaCurso() {
         }, 4000);
     }
 
+    function atualizarSelectsDinamicos() {
+        selectCurso.innerHTML = '<option value="" disabled selected></option>';
+        cursosDisponiveis.forEach((c) => {
+            const opt = document.createElement('option');
+            opt.value = c.id_curso;
+            opt.textContent = c.titulo;
+            selectCurso.appendChild(opt);
+        });
+
+        selectDocente.innerHTML = '<option value="" disabled selected></option>';
+        docentesDisponiveis.forEach((doc) => {
+            const opt = document.createElement('option');
+            opt.value = doc.id_usuario;
+            opt.textContent = doc.rotulo;
+            selectDocente.appendChild(opt);
+        });
+    }
+
     function renderizarTabela() {
         tbody.innerHTML = '';
 
         if (registrosCadastrados.length === 0) {
             const tr = document.createElement('tr');
             const td = document.createElement('td');
-            td.colSpan = 6;
+            td.colSpan = 4;
             td.textContent = 'Nenhuma turma ou curso cadastrado.';
             tr.appendChild(td);
             tbody.appendChild(tr);
@@ -253,66 +413,169 @@ function criarTelaCadastroTurmaCurso() {
         registrosCadastrados.forEach((item) => {
             const tr = document.createElement('tr');
 
+            const codNomeTexto = item.tipo === 'Turma'
+                ? `${item.codigo} - ${item.nome}`
+                : `${item.nome} (${item.cargaHoraria}h)`;
+
+            const tdCodNome = document.createElement('td');
+            tdCodNome.textContent = codNomeTexto;
+
             const tdTipo = document.createElement('td');
-            tdTipo.textContent = item.tipo;
-
-            const tdNome = document.createElement('td');
-            tdNome.textContent = item.nome;
-
-            const tdCodigo = document.createElement('td');
-            tdCodigo.textContent = item.codigo;
-
-            const tdTurno = document.createElement('td');
-            tdTurno.textContent = item.turno;
+            const badgeTipo = document.createElement('strong');
+            badgeTipo.textContent = item.tipo;
+            badgeTipo.style.color = item.tipo === 'Turma' ? '#0066ff' : '#16a34a';
+            tdTipo.appendChild(badgeTipo);
 
             const tdDocente = document.createElement('td');
             tdDocente.textContent = item.docente;
 
             const tdAcao = document.createElement('td');
+            const grupoAcoes = document.createElement('div');
+            grupoAcoes.className = 'turma-tabela-acoes';
+
+            const btnEditar = document.createElement('button');
+            btnEditar.type = 'button';
+            btnEditar.className = 'btn-editar-turma';
+            btnEditar.textContent = 'Editar';
+            btnEditar.addEventListener('click', () => iniciarEdicao(item));
+
             const btnRemover = document.createElement('button');
             btnRemover.type = 'button';
             btnRemover.className = 'btn-remover-usuario';
             btnRemover.textContent = 'Remover';
+            btnRemover.addEventListener('click', async () => {
+                if (!confirm(`Deseja remover ${item.tipo} "${codNomeTexto}"?`)) return;
 
-            btnRemover.addEventListener('click', () => {
-                registrosCadastrados = registrosCadastrados.filter((reg) => reg.id !== item.id);
-                mostrarFeedback(`${item.tipo} "${item.nome}" removido(a).`, 'sucesso');
-                renderizarTabela();
+                const rotaDelete = item.tipo === 'Turma'
+                    ? `/turmas/${item.id}`
+                    : `/cursos/${item.id}`;
+
+                try {
+                    const res = await fetch(rotaDelete, {
+                        method: 'DELETE',
+                        headers: { Authorization: `Bearer ${token}` }
+                    });
+                    const dados = await res.json();
+                    if (!res.ok) throw new Error(dados.erro || 'Erro ao remover.');
+
+                    if (idEmEdicao === item.id) sairModoEdicao();
+                    mostrarFeedback(`${item.tipo} "${codNomeTexto}" removido(a).`, 'sucesso');
+                    await carregarDadosDoBanco();
+                } catch (erro) {
+                    mostrarFeedback(erro.message, 'erro');
+                }
             });
 
-            tdAcao.appendChild(btnRemover);
-            tr.append(tdTipo, tdNome, tdCodigo, tdTurno, tdDocente, tdAcao);
+            grupoAcoes.append(btnEditar, btnRemover);
+            tdAcao.appendChild(grupoAcoes);
+            tr.append(tdCodNome, tdTipo, tdDocente, tdAcao);
             tbody.appendChild(tr);
         });
     }
 
+    async function carregarDadosDoBanco() {
+        if (!token) {
+            mostrarFeedback('Sessão expirada. Faça login novamente.', 'erro');
+            return;
+        }
+
+        try {
+            const headers = { Authorization: `Bearer ${token}` };
+            const [resCursos, resTurmas] = await Promise.all([
+                fetch('/cursos', { headers }),
+                fetch('/turmas', { headers })
+            ]);
+
+            const cursos = await resCursos.json();
+            const dadosTurmas = await resTurmas.json();
+
+            if (!resCursos.ok) throw new Error(cursos.erro || 'Erro ao carregar cursos.');
+            if (!resTurmas.ok) throw new Error(dadosTurmas.erro || 'Erro ao carregar turmas.');
+
+            cursosDisponiveis = cursos || [];
+            docentesDisponiveis = dadosTurmas.docentes || [];
+            atualizarSelectsDinamicos();
+
+            const listaTurmas = (dadosTurmas.turmas || []).map((t) => ({
+                id: t.id_turma,
+                tipo: 'Turma',
+                codigo: String(t.cod_oferta),
+                nome: t.curso?.titulo || 'Sem curso',
+                fk_curso: t.fk_curso,
+                dataInicio: t.datainicio,
+                turno: t.periodo,
+                fk_docente: t.fk_docente,
+                docente: t.docente_rotulo || '—'
+            }));
+
+            const listaCursos = (cursos || []).map((c) => ({
+                id: c.id_curso,
+                tipo: 'Curso',
+                nome: c.titulo,
+                cargaHoraria: c.cargahoraria,
+                modalidade: c.modalidade,
+                formato: c.formato,
+                docente: '—'
+            }));
+
+            registrosCadastrados = [...listaTurmas, ...listaCursos];
+            renderizarTabela();
+        } catch (erro) {
+            mostrarFeedback(erro.message, 'erro');
+        }
+    }
+
     btnLimpar.addEventListener('click', () => {
-        form.reset();
-        atualizarTextosFormulario();
+        sairModoEdicao();
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        btnSalvar.disabled = true;
 
-        const novoRegistro = {
-            id: Date.now(),
-            tipo: tipoSelecionado,
-            nome: inputNome.value.trim(),
-            codigo: inputCodigo.value.trim(),
-            turno: selectTurno.value,
-            docente: tipoSelecionado === 'Turma' ? (selectDocente.value || '—') : '—'
-        };
+        const ehTurma = tipoSelecionado === 'Turma';
+        const endpoint = ehTurma ? '/cadastrar/turma' : '/cadastrar/curso';
+        const payload = ehTurma
+            ? {
+                  fk_curso: Number(selectCurso.value),
+                  cod_oferta: Number(inputCodigo.value.trim()),
+                  dataInicio: inputDataInicio.value,
+                  periodo: selectTurno.value,
+                  fk_docente: selectDocente.value || null
+              }
+            : {
+                  titulo: inputNome.value.trim(),
+                  cargaHoraria: Number(inputCargaHoraria.value),
+                  modalidade: selectModalidade.value,
+                  formato: selectFormato.value
+              };
 
-        registrosCadastrados.unshift(novoRegistro);
-        form.reset();
-        atualizarTextosFormulario();
-        mostrarFeedback(`${novoRegistro.tipo} "${novoRegistro.nome}" cadastrado(a) com sucesso!`, 'sucesso');
-        renderizarTabela();
+        try {
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const dados = await res.json();
+            if (!res.ok) throw new Error(dados.erro || 'Erro ao salvar.');
+
+            mostrarFeedback(dados.mensagem || `${tipoSelecionado} cadastrado(a) com sucesso!`, 'sucesso');
+            sairModoEdicao();
+            await carregarDadosDoBanco();
+        } catch (erro) {
+            mostrarFeedback(erro.message, 'erro');
+        } finally {
+            btnSalvar.disabled = false;
+        }
     });
 
-    atualizarTextosFormulario();
-    renderizarTabela();
+    atualizarCamposFormulario();
     container.append(header, form, tableSection);
+    carregarDadosDoBanco();
 
     return container;
 }
