@@ -1,19 +1,17 @@
-
-const renderSaida = () => {
+export const renderSaida = () => {
 
     // =====================================
     // 1. CONTAINER PRINCIPAL
     // =====================================
 
     const container = document.createElement('div');
+    container.className = 'modal-saida-container';
+    container.style.position = 'fixed';
+    container.style.top = '0';
+    container.style.left = '0';
+    container.style.width = '100vw';
     container.style.height = '100vh';
-    container.className = 'container';
-
-    // Botão que abre o popup
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = 'Registrar Saída';
-    button.className = 'btnSaida';
+    container.style.zIndex = '9999';
 
 
     // =====================================
@@ -291,41 +289,47 @@ const renderSaida = () => {
     popup.appendChild(btnSaidaRegistro);
 
     overlay.appendChild(popup);
+    container.appendChild(overlay);
+
+    // Ativa a transição suave de entrada logo após inserir no DOM
+    requestAnimationFrame(() => {
+        overlay.classList.add('ativo');
+    });
 
 
     // =====================================
     // 16. EVENTOS
     // =====================================
 
-    // Abrir popup
-    button.addEventListener('click', () => {
-        overlay.classList.add('ativo');
-    });
-
-    // Fechar pelo X
-    btnFechar.addEventListener('click', () => {
+    const fecharModal = () => {
         overlay.classList.remove('ativo');
-    });
+        setTimeout(() => container.remove(), 300);
+    };
 
-    // Fechar clicando fora do popup
-    overlay.addEventListener('click', (event) => {
+    // Fechar pelo botão X
+    btnFechar.addEventListener('click', fecharModal);
 
-        if (event.target === overlay) {
-            overlay.classList.remove('ativo');
+    // Fechar ao clicar fora do popup (no overlay)
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+            fecharModal();
         }
-
     });
 
+    // Disparar alerta ao clicar em Registrar Saída
+    btnSaidaRegistro.addEventListener('click', () => {
+        const categoria = listaCategorias.querySelector('.selecionado')?.textContent || 'Não selecionada';
+        const medida = listaMedidas.querySelector('.selecionado')?.textContent || 'Não selecionada';
+        
+        alert(
+            `Saída registrada!\n` +
+            `Produto: ${InputNome.value}\n` +
+            `Quantidade: ${inputQuantidade.value} (${medida})\n` +
+            `Categoria: ${categoria}`
+        );
 
-    // =====================================
-    // 17. ADICIONANDO AO CONTAINER
-    // =====================================
-
-    container.appendChild(button);
-    container.appendChild(overlay);
+        
+    });
 
     return container;
-
 };
-
-export default renderSaida;
