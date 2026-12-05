@@ -1,3 +1,5 @@
+// import criarInputSenha from "../utils/senhaVisibilidade.js"; IMPORTANTE OLHAR
+
 export function createLoginForm() {
     const formLogin = document.createElement('form');
     formLogin.className = 'formLogin';
@@ -37,13 +39,18 @@ export function createLoginForm() {
     inpSenha.id = 'inpSenha';
     inpSenha.type = 'password';
     inpSenha.placeholder = 'Digite sua senha';
+    inpSenha.required = 'true';
+    // const campoSenha = criarInputSenha(inpSenha, icons);  IMPORTANTE OLHAR
+
+
 
     const senhaOlhoImg = document.createElement('img');
     senhaOlhoImg.src = '../../../public/assets/img/EyeIcon.png'; 
 
     areaSenha.appendChild(inpSenhaLabel);
     areaSenha.appendChild(senhaImg);
-    areaSenha.appendChild(inpSenha);
+    areaSenha.appendChild(inpSenha)
+    // areaSenha.appendChild(campoSenha); IMPORTANTE OLHAR
     areaSenha.appendChild(senhaOlhoImg);
 
     const esqueciSenha = document.createElement('a');
