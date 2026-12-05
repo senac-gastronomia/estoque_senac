@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import authRoutes from './src/routes/authRoutes.js';
+import requisicaoRoutes from './src/routes/requisicaoRoutes.js';
 import { createRequire } from 'node:module';
 
 // Configuração para resolver o diretório no ES Modules
@@ -46,5 +47,6 @@ app.get('/interface-config', (req, res) => {
 
 // Rotas da API
 app.use('/autenticacao', authRoutes);
+app.use('/requisicoes', requisicaoRoutes);
 
 app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));

@@ -29,6 +29,19 @@ class AuthService {
         if (error) throw error;
         return data;
     }
+    static async buscarPorIdUsuario(idUsuario) {
+        const { data, error } = await conn
+            .from("usuario")
+            .select("id_usuario, perfil_usuario, ativo, num_registro")
+            .eq("id_usuario", idUsuario)
+            .maybeSingle();
+
+        if (error) {
+            throw error;
+        }
+
+        return data;
+    }
 }
 
 export default AuthService;
