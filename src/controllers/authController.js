@@ -30,7 +30,7 @@ class AuthController {
 
         try {
             const { session, dadosUsuario } = await AuthService.handleCallback(code);
-            const destino = ROTAS_POR_PERFIL[dadosUsuario?.perfil_usuario] || "/docente";
+            const destino = ROTAS_POR_PERFIL[dadosUsuario?.perfil_usuario] || "/login?erro=Perfil%20inválido";
 
             if (session?.access_token) {
                 return res.redirect(`${destino}?token=${encodeURIComponent(session.access_token)}`);

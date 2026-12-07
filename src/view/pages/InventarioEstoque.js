@@ -1,5 +1,5 @@
 import { criarFiltroInventario } from "../components/filtroInventario.js";
-import { criarTabela } from "../components/tabela.js";
+import { criarTabela } from "../components/tabelaGenerica.js";
 
 let inventarios = [
   { hora: "11:15", data: "20/5/2024", dataISO: "2024-05-20", local: "Câmara fria", conferidos: 50, total: 50, diferencas: 0, situacao: "Concluído", responsavel: "Fabio S" },

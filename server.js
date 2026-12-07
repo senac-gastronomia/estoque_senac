@@ -7,6 +7,7 @@ import authRoutes from './src/routes/authRoutes.js';
 import usuarioAutorizadoRoutes from './src/routes/usuarioAutorizadoRoutes.js';
 import cursoRoutes from './src/routes/cursoRoutes.js';
 import turmaRoutes from './src/routes/turmaRoutes.js';
+import requisicaoRoutes from './src/routes/requisicaoRoutes.js';
 
 dotenv.config();
 
@@ -42,6 +43,7 @@ app.use('/autenticacao', authRoutes);
 app.use('/usuarios-autorizados', usuarioAutorizadoRoutes);
 app.use(cursoRoutes);
 app.use(turmaRoutes);
+app.use(requisicaoRoutes);
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'src', 'view')));
