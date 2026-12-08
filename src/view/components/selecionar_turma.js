@@ -1,4 +1,12 @@
 function criarComponenteTurma() {
+    const paramsUrl = new URLSearchParams(window.location.search);
+    const tokenDaUrl = paramsUrl.get('token');
+    if (tokenDaUrl) {
+        localStorage.setItem('token', tokenDaUrl);
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    const token = localStorage.getItem('token');
     const wrapper = document.createElement('div');
 
     wrapper.innerHTML = `
@@ -21,13 +29,7 @@ function criarComponenteTurma() {
                 <label class="turma-label">Turmas</label>
                 <div style="position: relative; width: 100%;">
                     <select id="turma-select-redirect" style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; appearance: none; background: white; cursor: pointer; outline: none;">
-                        <option value="" disabled selected>Selecione...</option>
-                        <option value="9900963453">9900963453 - Técnico em Gastronomia</option>
-                        <option value="9900397812">9900397812 - Técnico em Gastronomia</option>
-                        <option value="9900214649">9900214649 - Técnico em Gastronomia</option>
-                        <option value="9900172375">9900172375 - Técnico em Confeitaria</option>
-                        <option value="9900459137">9900459137 - Técnico em Confeitaria</option>
-                        <option value="9900828824">9900828824 - Técnico em Confeitaria</option>
+                        <option value="" disabled selected>Carregando turmas...</option>
                     </select>
                     <span style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 12px; color: #555;">▼</span>
                 </div>
@@ -35,23 +37,64 @@ function criarComponenteTurma() {
         </div>
     `;
 
+    const selectElement = wrapper.querySelector('#turma-select-redirect');
 
-    setTimeout(() => {
-        const selectElement = wrapper.querySelector('#turma-select-redirect');
-        if (selectElement) {
-            selectElement.addEventListener('change', (e) => {
-                if (e.target.value) {
-                    const textoTurma = e.target.options[e.target.selectedIndex].text;
-                    localStorage.setItem('turmaSelecionada', textoTurma);
-                    window.location.href = `nova.solicitacao.html?turma=${encodeURIComponent(textoTurma)}`;
-                }
-            });
+    async function carregarTurmas() {
+        if (!token) {
+            selectElement.innerHTML = '<option value="" disabled selected>Faça login para visualizar as turmas</option>';
+            return;
         }
-    }, 0);
 
+        try {
+            const res = await fetch('/turmas', {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            const dados = await res.json();
+
+            if (!res.ok) {
+                throw new Error(dados.erro || dados.error || 'Erro ao carregar turmas.');
+            }
+
+            const turmas = dados.turmas || [];
+            selectElement.innerHTML = '';
+
+            if (turmas.length === 0) {
+                selectElement.innerHTML = '<option value="" disabled selected>Nenhuma turma cadastrada no sistema</option>';
+                return;
+            }
+
+            const optDefault = document.createElement('option');
+            optDefault.value = '';
+            optDefault.disabled = true;
+            optDefault.selected = true;
+            optDefault.textContent = 'Selecione...';
+            selectElement.appendChild(optDefault);
+
+            turmas.forEach((t) => {
+                const rotulo = `${t.cod_oferta} - ${t.curso?.titulo || 'Sem curso'}`;
+                const option = document.createElement('option');
+                option.value = t.id_turma;
+                option.textContent = rotulo;
+                selectElement.appendChild(option);
+            });
+        } catch (erro) {
+            selectElement.innerHTML = `<option value="" disabled selected>${erro.message}</option>`;
+        }
+    }
+
+    selectElement.addEventListener('change', (e) => {
+        if (e.target.value) {
+            const idTurma = e.target.value;
+            const textoTurma = e.target.options[e.target.selectedIndex].text;
+            localStorage.setItem('turmaSelecionada', textoTurma);
+            localStorage.setItem('idTurmaSelecionada', idTurma);
+            window.location.href = `nova.solicitacao.html?turma=${encodeURIComponent(textoTurma)}&id_turma=${encodeURIComponent(idTurma)}`;
+        }
+    });
+
+    carregarTurmas();
     return wrapper;
 }
-
 
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById('selecionar-turma-container');

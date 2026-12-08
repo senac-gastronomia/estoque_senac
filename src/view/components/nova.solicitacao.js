@@ -9,8 +9,29 @@ function escapeHTML(value) {
     }[char]));
 }
 
+// Converte DD/MM/AAAA (ou YYYY-MM-DD) para YYYY-MM-DD
+function converterDataParaISO(valor) {
+    const limpo = String(valor ?? '').trim();
+    if (!limpo) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(limpo)) return limpo;
+
+    const partes = limpo.split('/');
+    if (partes.length === 3) {
+        const [dia, mes, ano] = partes;
+        return `${ano.padStart(4, '0')}-${mes.padStart(2, '0')}-${dia.padStart(2, '0')}`;
+    }
+    return limpo;
+}
+
 function criarTelaNovaSolicitacao() {
     const params = new URLSearchParams(window.location.search);
+    const tokenDaUrl = params.get('token');
+    if (tokenDaUrl) {
+        localStorage.setItem('token', tokenDaUrl);
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    const token = localStorage.getItem('token');
     let turmaSelecionada = params.get('turma') || '';
 
     const turmas = [
@@ -23,29 +44,29 @@ function criarTelaNovaSolicitacao() {
     ];
 
     const catalogoIngredientes = [
-        { nome: 'Ovo', descricao: '', qtdPadrao: '60 Unid' },
-        { nome: 'Açúcar', descricao: '', qtdPadrao: '10 kg' },
-        { nome: 'Farinha de trigo', descricao: '', qtdPadrao: '4,8 kg' },
-        { nome: 'Chocolate em pó', descricao: '', qtdPadrao: '2,7 kg' },
-        { nome: 'Óleo', descricao: 'Milho', qtdPadrao: '2,4 L' },
-        { nome: 'Fermento em pó', descricao: '', qtdPadrao: '280 g' },
-        { nome: 'Sal', descricao: '', qtdPadrao: '20 g' },
-        { nome: 'Leite', descricao: 'Integral', qtdPadrao: '1,2 L' },
-        { nome: 'Manteiga', descricao: 'Sem sal', qtdPadrao: '400 g' },
-        { nome: 'Creme de leite', descricao: 'UHT', qtdPadrao: '2 L' },
-        { nome: 'Baunilha', descricao: 'Essência', qtdPadrao: '100 ml' }
+        { nome: 'Ovo', descricao: '', qtdPadrao: 60, unidade: 'Unid', passo: 1 },
+        { nome: 'Açúcar', descricao: '', qtdPadrao: 10, unidade: 'kg', passo: 0.5 },
+        { nome: 'Farinha de trigo', descricao: '', qtdPadrao: 4.8, unidade: 'kg', passo: 0.5 },
+        { nome: 'Chocolate em pó', descricao: '', qtdPadrao: 2.7, unidade: 'kg', passo: 0.5 },
+        { nome: 'Óleo', descricao: 'Milho', qtdPadrao: 2.4, unidade: 'L', passo: 0.5 },
+        { nome: 'Fermento em pó', descricao: '', qtdPadrao: 280, unidade: 'g', passo: 10 },
+        { nome: 'Sal', descricao: '', qtdPadrao: 20, unidade: 'g', passo: 10 },
+        { nome: 'Leite', descricao: 'Integral', qtdPadrao: 1.2, unidade: 'L', passo: 0.5 },
+        { nome: 'Manteiga', descricao: 'Sem sal', qtdPadrao: 400, unidade: 'g', passo: 50 },
+        { nome: 'Creme de leite', descricao: 'UHT', qtdPadrao: 2, unidade: 'L', passo: 0.5 },
+        { nome: 'Baunilha', descricao: 'Essência', qtdPadrao: 100, unidade: 'ml', passo: 10 }
     ];
 
     let itensSolicitados = [
-        { id: 1, nome: 'Ovo', descricao: '', quantidade: '60 Unid', observacao: 'Ovos cozidos.' },
-        { id: 2, nome: 'Açúcar', descricao: '', quantidade: '10 kg', observacao: '' },
-        { id: 3, nome: 'Farinha de trigo', descricao: '', quantidade: '4,8 kg', observacao: '' },
-        { id: 4, nome: 'Chocolate em pó', descricao: '', quantidade: '2,7 kg', observacao: '' },
-        { id: 5, nome: 'Óleo', descricao: 'Milho', quantidade: '2,4 L', observacao: '' },
-        { id: 6, nome: 'Fermento em pó', descricao: '', quantidade: '280 g', observacao: '' },
-        { id: 7, nome: 'Sal', descricao: '', quantidade: '20 g', observacao: '' },
-        { id: 8, nome: 'Leite', descricao: 'Integral', quantidade: '1,2 L', observacao: 'Leite aquecido a 20° C.' },
-        { id: 9, nome: 'Manteiga', descricao: 'Sem sal', quantidade: '400 g', observacao: '' }
+        { id: 1, nome: 'Ovo', descricao: '', quantidade: 60, unidade: 'Unid', passo: 1, observacao: 'Ovos cozidos.' },
+        { id: 2, nome: 'Açúcar', descricao: '', quantidade: 10, unidade: 'kg', passo: 0.5, observacao: '' },
+        { id: 3, nome: 'Farinha de trigo', descricao: '', quantidade: 4.8, unidade: 'kg', passo: 0.5, observacao: '' },
+        { id: 4, nome: 'Chocolate em pó', descricao: '', quantidade: 2.7, unidade: 'kg', passo: 0.5, observacao: '' },
+        { id: 5, nome: 'Óleo', descricao: 'Milho', quantidade: 2.4, unidade: 'L', passo: 0.5, observacao: '' },
+        { id: 6, nome: 'Fermento em pó', descricao: '', quantidade: 280, unidade: 'g', passo: 10, observacao: '' },
+        { id: 7, nome: 'Sal', descricao: '', quantidade: 20, unidade: 'g', passo: 10, observacao: '' },
+        { id: 8, nome: 'Leite', descricao: 'Integral', quantidade: 1.2, unidade: 'L', passo: 0.5, observacao: 'Leite aquecido a 20° C.' },
+        { id: 9, nome: 'Manteiga', descricao: 'Sem sal', quantidade: 400, unidade: 'g', passo: 50, observacao: '' }
     ];
 
     const wrapper = document.createElement('div');
@@ -117,8 +138,18 @@ function criarTelaNovaSolicitacao() {
                         <div class="input-group">
                             <label for="ns-data-aula">Data da aula</label>
                             <div class="input-with-icon">
-                                <input type="text" id="ns-data-aula" value="20/07/2026" placeholder="DD/MM/AAAA">
+                                <input type="text" id="ns-data-aula" value="20/12/2026" placeholder="DD/MM/AAAA">
                                 <img src="/public/assets/calendario.png" alt="Calendário" class="input-icon">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="ns-prioridade">Prioridade</label>
+                            <div class="produto-select-wrapper">
+                                <select id="ns-prioridade" class="produto-form-control">
+                                    <option value="Baixa">Baixa</option>
+                                    <option value="Média" selected>Média</option>
+                                    <option value="Alta">Alta</option>
+                                </select>
                             </div>
                         </div>
                         <div class="input-group">
@@ -219,6 +250,8 @@ function criarTelaNovaSolicitacao() {
     const btnTrocarTurma = wrapper.querySelector('#ns-btn-trocar-turma');
     const conteudoSolicitacao = wrapper.querySelector('#ns-conteudo-solicitacao');
 
+    const inputDataAula = wrapper.querySelector('#ns-data-aula');
+    const selectPrioridade = wrapper.querySelector('#ns-prioridade');
     const textareaObs = wrapper.querySelector('#ns-observacoes');
     const charCounter = wrapper.querySelector('#ns-char-counter');
     const inputBusca = wrapper.querySelector('#ns-busca-ingrediente');
@@ -284,7 +317,7 @@ function criarTelaNovaSolicitacao() {
     atualizarContador();
     textareaObs.addEventListener('input', atualizarContador);
 
-    // Renderização da tabela
+    // Renderização da tabela com controle de quantidade (- / input / +)
     function renderizarTabela() {
         tbody.innerHTML = '';
         totalItensSpan.textContent = itensSolicitados.length;
@@ -321,9 +354,59 @@ function criarTelaNovaSolicitacao() {
             const tdDesc = document.createElement('td');
             tdDesc.textContent = item.descricao;
 
+            // Coluna Quantidade com botões - / + e input numérico
             const tdQtd = document.createElement('td');
             tdQtd.className = 'td-quantidade';
-            tdQtd.textContent = item.quantidade;
+
+            const qtdControle = document.createElement('div');
+            qtdControle.style.cssText = 'display: inline-flex; align-items: center; gap: 6px;';
+
+            const btnMenos = document.createElement('button');
+            btnMenos.type = 'button';
+            btnMenos.textContent = '−';
+            btnMenos.title = 'Diminuir quantidade';
+            btnMenos.style.cssText = 'width: 28px; height: 28px; border: 1px solid #d1d5db; background: #f9fafb; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 15px; color: #374151;';
+
+            const inputQtd = document.createElement('input');
+            inputQtd.type = 'number';
+            inputQtd.min = '0.1';
+            inputQtd.step = 'any';
+            inputQtd.value = item.quantidade;
+            inputQtd.style.cssText = 'width: 68px !important; height: 28px !important; padding: 0 6px !important; text-align: center !important; border: 1px solid #d1d5db !important; border-radius: 6px !important; font-size: 13px !important; font-weight: 600 !important; color: #111827 !important; background: #ffffff !important; box-sizing: border-box !important;';
+
+            const btnMais = document.createElement('button');
+            btnMais.type = 'button';
+            btnMais.textContent = '+';
+            btnMais.title = 'Aumentar quantidade';
+            btnMais.style.cssText = 'width: 28px; height: 28px; border: 1px solid #d1d5db; background: #f9fafb; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 15px; color: #374151;';
+
+            const spanUnidade = document.createElement('span');
+            spanUnidade.textContent = item.unidade;
+            spanUnidade.style.cssText = 'font-size: 13px; font-weight: 600; color: #4b5563; min-width: 32px;';
+
+            const passo = item.passo || 1;
+
+            btnMenos.addEventListener('click', () => {
+                const novoValor = Math.max(passo, Number((Number(item.quantidade) - passo).toFixed(2)));
+                item.quantidade = novoValor;
+                inputQtd.value = novoValor;
+            });
+
+            btnMais.addEventListener('click', () => {
+                const novoValor = Number((Number(item.quantidade) + passo).toFixed(2));
+                item.quantidade = novoValor;
+                inputQtd.value = novoValor;
+            });
+
+            inputQtd.addEventListener('input', (e) => {
+                const val = parseFloat(e.target.value);
+                if (!Number.isNaN(val) && val > 0) {
+                    item.quantidade = val;
+                }
+            });
+
+            qtdControle.append(btnMenos, inputQtd, btnMais, spanUnidade);
+            tdQtd.appendChild(qtdControle);
 
             const tdObs = document.createElement('td');
             const inputObs = document.createElement('input');
@@ -357,7 +440,7 @@ function criarTelaNovaSolicitacao() {
         });
     }
 
-    // Busca de ingredientes
+    // Busca de ingredientes com escolha de quantidade antes de adicionar
     inputBusca.addEventListener('click', (e) => e.stopPropagation());
     inputBusca.addEventListener('input', () => {
         const termo = inputBusca.value.trim().toLowerCase();
@@ -378,23 +461,65 @@ function criarTelaNovaSolicitacao() {
             filtrados.forEach((ing) => {
                 const div = document.createElement('div');
                 div.className = 'ns-busca-item';
-                div.innerHTML = `
-                    <span><strong>${escapeHTML(ing.nome)}</strong> ${ing.descricao ? `(${escapeHTML(ing.descricao)})` : ''}</span>
-                    <span class="ns-busca-add">+ Adicionar (${escapeHTML(ing.qtdPadrao)})</span>
-                `;
-                div.addEventListener('click', (e) => {
+                div.style.cssText = 'display: flex; justify-content: space-between; align-items: center; gap: 12px;';
+
+                const infoSpan = document.createElement('span');
+                infoSpan.innerHTML = `<strong>${escapeHTML(ing.nome)}</strong> ${ing.descricao ? `(${escapeHTML(ing.descricao)})` : ''}`;
+
+                const controlesBusca = document.createElement('div');
+                controlesBusca.style.cssText = 'display: flex; align-items: center; gap: 8px;';
+
+                const inputQtdBusca = document.createElement('input');
+                inputQtdBusca.type = 'number';
+                inputQtdBusca.min = '0.1';
+                inputQtdBusca.step = 'any';
+                inputQtdBusca.value = ing.qtdPadrao;
+                inputQtdBusca.style.cssText = 'width: 72px !important; height: 30px !important; padding: 0 6px !important; text-align: center !important; border: 1px solid #cbd5e1 !important; border-radius: 6px !important; font-size: 13px !important; font-weight: 600 !important; color: #111827 !important; background: #ffffff !important; box-sizing: border-box !important;';
+                inputQtdBusca.addEventListener('click', (e) => e.stopPropagation());
+
+                const unidadeSpan = document.createElement('span');
+                unidadeSpan.textContent = ing.unidade;
+                unidadeSpan.style.cssText = 'font-size: 13px; font-weight: 600; color: #475569; min-width: 30px;';
+
+                const btnAdd = document.createElement('button');
+                btnAdd.type = 'button';
+                btnAdd.className = 'ns-busca-add';
+                btnAdd.textContent = '+ Adicionar';
+                btnAdd.style.cssText = 'border: none; background: #2563eb; color: #fff; padding: 5px 10px; border-radius: 6px; font-weight: 600; cursor: pointer;';
+
+                btnAdd.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    itensSolicitados.push({
-                        id: Date.now(),
-                        nome: ing.nome,
-                        descricao: ing.descricao,
-                        quantidade: ing.qtdPadrao,
-                        observacao: ''
-                    });
+                    const qtdEscolhida = parseFloat(inputQtdBusca.value);
+                    if (Number.isNaN(qtdEscolhida) || qtdEscolhida <= 0) {
+                        alert('Informe uma quantidade válida maior que zero.');
+                        return;
+                    }
+
+                    const existente = itensSolicitados.find(
+                        (item) => item.nome === ing.nome && item.unidade === ing.unidade
+                    );
+
+                    if (existente) {
+                        existente.quantidade = Number((Number(existente.quantidade) + qtdEscolhida).toFixed(2));
+                    } else {
+                        itensSolicitados.push({
+                            id: Date.now(),
+                            nome: ing.nome,
+                            descricao: ing.descricao,
+                            quantidade: qtdEscolhida,
+                            unidade: ing.unidade,
+                            passo: ing.passo || 1,
+                            observacao: ''
+                        });
+                    }
+
                     inputBusca.value = '';
                     listaResultados.classList.remove('ativo');
                     renderizarTabela();
                 });
+
+                controlesBusca.append(inputQtdBusca, unidadeSpan, btnAdd);
+                div.append(infoSpan, controlesBusca);
                 listaResultados.appendChild(div);
             });
         }
@@ -402,17 +527,50 @@ function criarTelaNovaSolicitacao() {
         listaResultados.classList.add('ativo');
     });
 
-    // Envio da solicitação
-    btnEnviar.addEventListener('click', () => {
+    // Envio da solicitação para o backend (/cadastrar/requisicao)
+    btnEnviar.addEventListener('click', async () => {
+        if (!token) {
+            alert('Sessão expirada ou não autenticada. Faça login novamente como Docente.');
+            return;
+        }
+
         if (!turmaSelecionada) {
             alert('Selecione uma turma antes de enviar.');
             return;
         }
-        if (itensSolicitados.length === 0) {
-            alert('Adicione pelo menos um ingrediente antes de enviar a solicitação.');
-            return;
+
+        const data_prevista_uso = converterDataParaISO(inputDataAula.value);
+        const prioridade = selectPrioridade.value;
+        const obs = textareaObs.value.trim();
+
+        btnEnviar.disabled = true;
+
+        try {
+            const res = await fetch('/cadastrar/requisicao', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    data_prevista_uso,
+                    prioridade,
+                    obs
+                })
+            });
+
+            const dados = await res.json();
+
+            if (!res.ok) {
+                throw new Error(dados.mensagem || dados.error || 'Erro ao enviar requisição.');
+            }
+
+            alert(`${dados.mensagem} (ID #${dados.requisicao?.id_requisicao})`);
+        } catch (erro) {
+            alert(erro.message);
+        } finally {
+            btnEnviar.disabled = false;
         }
-        alert(`Solicitação enviada com sucesso para a turma ${turmaSelecionada}! (${itensSolicitados.length} itens)`);
     });
 
     // Se já veio com ?turma= na URL, abre direto na segunda etapa
