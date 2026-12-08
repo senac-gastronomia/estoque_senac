@@ -61,6 +61,10 @@ app.get('/apoio', (req, res) => {
     res.sendFile(path.join(__dirname, 'src', 'view', 'apoio.dashboard.html'));
 });
 
+app.get('/apoio/pedidos', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'apoio.pedidos.html'));
+});
+
 app.get('/apoio_cadastro', (req, res) => {
     res.sendFile(path.join(__dirname, 'src', 'view', 'apoio_cadastro.html'));
 });
@@ -83,10 +87,6 @@ app.get('/estoque', (req, res) => {
 
 app.get('/cadastro.produto', (req, res) => {
     res.sendFile(path.join(__dirname, 'src', 'view', 'cadastro.produto.html'));
-});
-
-app.get('/configuracoes', (req, res) => {
-    res.sendFile(path.join(__dirname, 'src', 'view', 'configuracoes.html'));
 });
 
 app.get('/turma', (req, res) => {

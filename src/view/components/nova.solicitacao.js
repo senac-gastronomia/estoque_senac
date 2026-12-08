@@ -79,7 +79,7 @@ function criarTelaNovaSolicitacao() {
         <!-- 2. Card Código de Turma (dropdown customizado -> caixa cinza travada) -->
         <div class="codigo-turma-card">
             <div class="codigo-turma-header">
-                <img src="/public/assets/icons8-clipboard-50.png" alt="Código de turma" onerror="this.src='/public/assets/prancheta.png'">
+                <img src="/public/assets/icons8-clipboard-50.png" alt="Código de turma" onerror="this.src='/public/assets/icons8-clipboard-50.png'">
                 <h3>Código de turma</h3>
             </div>
 

@@ -19,7 +19,11 @@ export function criarTabela({
     if (icon) {
       const iconEl = document.createElement("span");
       iconEl.className = "card-tabela-icone";
-      iconEl.textContent = icon;
+      if (typeof icon === "string" && icon.trim().startsWith("<img")) {
+        iconEl.innerHTML = icon;
+      } else {
+        iconEl.textContent = icon;
+      }
       left.appendChild(iconEl);
     }
 

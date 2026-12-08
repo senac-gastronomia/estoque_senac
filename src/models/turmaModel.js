@@ -7,7 +7,8 @@ class TurmaModel {
             .insert({
                 id_usuario: id_usuario,
                 cod_oferta: dados.cod_oferta,
-                datainicio: dados.dataInicio, 
+                datainicio: dados.dataInicio,
+                dataprevisaoconclusao: dados.dataPrevisaoConclusao,
                 periodo: dados.periodo,
                 fk_curso: dados.fk_curso,
                 ativo: true

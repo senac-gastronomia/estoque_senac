@@ -14,6 +14,14 @@ function criarTelaCadastroTurmaCurso() {
     let cursosDisponiveis = [];
     let docentesDisponiveis = [];
 
+    function formatarDataBR(dataISO) {
+        if (!dataISO) return '—';
+        const apenasData = String(dataISO).split('T')[0];
+        const partes = apenasData.split('-');
+        if (partes.length !== 3) return dataISO;
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
     const container = document.createElement('div');
     container.className = 'container cadastro-page-container';
 
@@ -162,6 +170,17 @@ function criarTelaCadastroTurmaCurso() {
     inputDataInicio.className = 'produto-form-control';
     grupoDataInicio.append(labelDataInicio, inputDataInicio);
 
+    // Data de Previsão de Conclusão (dataprevisaoconclusao date)
+    const grupoDataPrevisaoConclusao = document.createElement('div');
+    grupoDataPrevisaoConclusao.className = 'produto-form-group';
+    const labelDataPrevisaoConclusao = document.createElement('label');
+    labelDataPrevisaoConclusao.className = 'produto-form-label';
+    labelDataPrevisaoConclusao.textContent = 'Data de Previsão de Conclusão:';
+    const inputDataPrevisaoConclusao = document.createElement('input');
+    inputDataPrevisaoConclusao.type = 'date';
+    inputDataPrevisaoConclusao.className = 'produto-form-control';
+    grupoDataPrevisaoConclusao.append(labelDataPrevisaoConclusao, inputDataPrevisaoConclusao);
+
     // Turno (valores exibidos -> enum public.tipo_periodo do banco)
     const grupoTurno = document.createElement('div');
     grupoTurno.className = 'produto-form-group';
@@ -238,6 +257,9 @@ function criarTelaCadastroTurmaCurso() {
         grupoDataInicio.style.display = ehTurma ? 'block' : 'none';
         inputDataInicio.required = ehTurma;
 
+        grupoDataPrevisaoConclusao.style.display = ehTurma ? 'block' : 'none';
+        inputDataPrevisaoConclusao.required = ehTurma;
+
         grupoTurno.style.display = ehTurma ? 'block' : 'none';
         selectTurno.required = ehTurma;
 
@@ -273,6 +295,7 @@ function criarTelaCadastroTurmaCurso() {
             selectCurso.value = item.fk_curso || '';
             inputCodigo.value = item.codigo || '';
             inputDataInicio.value = item.dataInicio || '';
+            inputDataPrevisaoConclusao.value = item.dataPrevisaoConclusao || '';
             selectTurno.value = item.turno || '';
             selectDocente.value = item.fk_docente || '';
         } else {
@@ -334,6 +357,7 @@ function criarTelaCadastroTurmaCurso() {
         grupoCursoTurma,
         grupoCodigo,
         grupoDataInicio,
+        grupoDataPrevisaoConclusao,
         grupoTurno,
         grupoDocente,
         grupoNome,
@@ -362,6 +386,8 @@ function criarTelaCadastroTurmaCurso() {
                 <th>Cod/Nome</th>
                 <th>Tipo</th>
                 <th>Docente</th>
+                <th>Início</th>
+                <th>Conclusão</th>
                 <th>Ações</th>
             </tr>
         </thead>
@@ -403,7 +429,7 @@ function criarTelaCadastroTurmaCurso() {
         if (registrosCadastrados.length === 0) {
             const tr = document.createElement('tr');
             const td = document.createElement('td');
-            td.colSpan = 4;
+            td.colSpan = 6;
             td.textContent = 'Nenhuma turma ou curso cadastrado.';
             tr.appendChild(td);
             tbody.appendChild(tr);
@@ -428,6 +454,12 @@ function criarTelaCadastroTurmaCurso() {
 
             const tdDocente = document.createElement('td');
             tdDocente.textContent = item.docente;
+
+            const tdInicio = document.createElement('td');
+            tdInicio.textContent = item.tipo === 'Turma' ? formatarDataBR(item.dataInicio) : '—';
+
+            const tdConclusao = document.createElement('td');
+            tdConclusao.textContent = item.tipo === 'Turma' ? formatarDataBR(item.dataPrevisaoConclusao) : '—';
 
             const tdAcao = document.createElement('td');
             const grupoAcoes = document.createElement('div');
@@ -468,7 +500,7 @@ function criarTelaCadastroTurmaCurso() {
 
             grupoAcoes.append(btnEditar, btnRemover);
             tdAcao.appendChild(grupoAcoes);
-            tr.append(tdCodNome, tdTipo, tdDocente, tdAcao);
+            tr.append(tdCodNome, tdTipo, tdDocente, tdInicio, tdConclusao, tdAcao);
             tbody.appendChild(tr);
         });
     }
@@ -503,6 +535,7 @@ function criarTelaCadastroTurmaCurso() {
                 nome: t.curso?.titulo || 'Sem curso',
                 fk_curso: t.fk_curso,
                 dataInicio: t.datainicio,
+                dataPrevisaoConclusao: t.dataprevisaoconclusao,
                 turno: t.periodo,
                 fk_docente: t.fk_docente,
                 docente: t.docente_rotulo || '—'
@@ -540,6 +573,7 @@ function criarTelaCadastroTurmaCurso() {
                   fk_curso: Number(selectCurso.value),
                   cod_oferta: Number(inputCodigo.value.trim()),
                   dataInicio: inputDataInicio.value,
+                  dataPrevisaoConclusao: inputDataPrevisaoConclusao.value,
                   periodo: selectTurno.value,
                   fk_docente: selectDocente.value || null
               }

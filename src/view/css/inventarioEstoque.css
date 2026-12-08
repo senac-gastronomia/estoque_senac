@@ -8,6 +8,7 @@
 body {
   background-color: #f8fafc;
   color: #1f2937;
+  background-image: url('/public/assets/fundo.png');
 }
 
 /* Topbar */
@@ -226,7 +227,7 @@ body {
 }
 
 .card-tabela-icone {
-  background: #fde68a;
+  background: transparent;
   padding: 6px 8px;
   border-radius: 6px;
   font-size: 16px;
@@ -327,3 +328,11 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.icone-calendario-filtro {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+

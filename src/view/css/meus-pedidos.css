@@ -8,6 +8,7 @@
      font-family: Arial, Helvetica, sans-serif;
      background: #f8fafc;
      color: #142d50;
+    background-image: url('/public/assets/fundo.png');
  }
 
  .mp-page {
@@ -24,16 +25,17 @@
      margin-bottom: 24px;
  }
 
-.mp-page-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent; /* Era #fff0a8 */
-    border-radius: 10px;
-    font-size: 22px;
-}
+ .mp-page-icon {
+     width: 48px;
+     height: 48px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     background: transparent;
+     /* Era #fff0a8 */
+     border-radius: 10px;
+     font-size: 22px;
+ }
 
  .mp-page-header h1 {
      font-size: 22px;
@@ -67,16 +69,17 @@
      gap: 12px;
  }
 
-.mp-section-icon {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent; /* Era #fff0a8 */
-    border-radius: 9px;
-    font-size: 18px;
-}
+ .mp-section-icon {
+     width: 40px;
+     height: 40px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     background: transparent;
+     /* Era #fff0a8 */
+     border-radius: 9px;
+     font-size: 18px;
+ }
 
  .mp-section-title h2 {
      font-size: 18px;

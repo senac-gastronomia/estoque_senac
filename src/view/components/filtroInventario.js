@@ -27,7 +27,7 @@ export function criarFiltroInventario({ onFiltrar, onIniciarInventario }) {
         <div class="campo-grupo campo-periodo">
           <label for="data-inicio">Período do Inventário</label>
           <div class="periodo-inputs">
-            <span class="icone-calendario">📅</span>
+<img src="/public/assets/calendario.png" alt="Calendário" class="icone-calendario-filtro">
             <input type="date" id="data-inicio" name="dataInicio" />
             <span class="separador">-</span>
             <input type="date" id="data-fim" name="dataFim" />

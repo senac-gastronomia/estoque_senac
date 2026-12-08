@@ -4,16 +4,28 @@ import Turma_Docente from "../models/turma_docenteModel.js";
 
 class TurmaService {
     static async cadastrar(id_usuario, dados) {
-        const { cod_oferta, dataInicio, periodo, fk_curso, fk_docente } = dados;
+        const {
+            cod_oferta,
+            dataInicio,
+            dataPrevisaoConclusao,
+            periodo,
+            fk_curso,
+            fk_docente
+        } = dados;
         const periodoLimpo = periodo?.trim();
 
-        if (!cod_oferta || !dataInicio || !periodoLimpo || !fk_curso) {
+        if (!cod_oferta || !dataInicio || !dataPrevisaoConclusao || !periodoLimpo || !fk_curso) {
             throw new Error("Todos os campos são obrigatórios!");
+        }
+
+        if (dataPrevisaoConclusao < dataInicio) {
+            throw new Error("A data de previsão de conclusão não pode ser anterior à data de início!");
         }
 
         const turma = await TurmaModel.criar(id_usuario, {
             cod_oferta,
             dataInicio,
+            dataPrevisaoConclusao,
             periodo: periodoLimpo,
             fk_curso
         });

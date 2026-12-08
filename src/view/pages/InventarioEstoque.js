@@ -65,7 +65,7 @@ function renderizarPagina() {
 
   const tabelaComponent = criarTabela({
     title: "Inventários Realizados",
-    icon: "📋",
+    icon: `<img src="/public/assets/icons8-clipboard-50.png" alt="Inventários" class="mp-icon-img-md">`,
     headerAction: btnExportar,
     columns: colunasInventario,
     rows: inventarios

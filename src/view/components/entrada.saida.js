@@ -122,17 +122,18 @@ export function criarAcoesRapidas() {
     `;
 
     // Evento do botão Registrar Entrada
+    // Evento do botão Registrar Entrada
     const buttonEntrada = wrapper.querySelector("#registrar-entrada");
     buttonEntrada.addEventListener("click", (e) => {
         e.preventDefault();
-        alert("Abrir modal de Registrar Entrada");
+        window.location.href = "/cadastro.produto.html";
     });
 
     // Evento do botão Registrar Saída
     const buttonSaida = wrapper.querySelector("#registrar-saida");
     buttonSaida.addEventListener("click", (e) => {
         e.preventDefault();
-        
+
         // Remove modal anterior caso já esteja aberto para não duplicar
         const modalExistente = document.querySelector('.modal-saida-container');
         if (modalExistente) modalExistente.remove();
