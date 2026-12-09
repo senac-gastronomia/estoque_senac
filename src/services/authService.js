@@ -98,7 +98,7 @@ class AuthService {
         const { data, error } = await conn.auth.signInWithOAuth({
             provider: "azure",
             options: {
-                scopes: "email",
+                scopes: "email profile",
                 redirectTo: "http://localhost:3600/autenticacao/callback",
                 queryParams: {
                     prompt: "select_account",
@@ -150,6 +150,38 @@ class AuthService {
 
         const dadosUsuario = await this.obterOuCriarUsuarioPublico(data.user.id, email);
         return { user: data.user, dadosUsuario };
+    }
+
+    static async obterPerfil(userAuth) {
+        const { data: usuarioDb, error } = await connAdmin
+            .from("usuario")
+            .select("perfil_usuario, num_registro, ativo")
+            .eq("id_usuario", userAuth.id)
+            .maybeSingle();
+
+        if (error || !usuarioDb) {
+            throw new Error("Perfil do usuário não encontrado.");
+        }
+
+        const meta = userAuth.user_metadata || {};
+        const nomeCompleto =
+            meta.full_name ||
+            meta.name ||
+            userAuth.email?.split("@")[0]?.replace(".", " ") ||
+            usuarioDb.perfil_usuario;
+
+        const primeiroNome = nomeCompleto.trim().split(" ")[0];
+        const nomeFormatado =
+            primeiroNome.charAt(0).toUpperCase() + primeiroNome.slice(1).toLowerCase();
+
+        return {
+            id_usuario: userAuth.id,
+            nome: nomeFormatado,
+            nome_completo: nomeCompleto,
+            email: userAuth.email,
+            perfil_usuario: usuarioDb.perfil_usuario,
+            num_registro: usuarioDb.num_registro,
+        };
     }
 }
 

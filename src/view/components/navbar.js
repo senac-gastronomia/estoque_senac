@@ -1,4 +1,3 @@
-
 function criarNavbar() {
   const navbar = document.createElement('header');
   navbar.className = 'navbar-container';
@@ -33,8 +32,8 @@ function criarNavbar() {
         <img src="/public/assets/icone.png" alt="Utilizador" class="navbar-user-img" />
       </div>
       <div class="navbar-user-info">
-        <span class="navbar-user-name">Fulano</span>
-        <span class="navbar-user-role">Professor</span>
+        <span id="navbar-nome-usuario" class="navbar-user-name">Carregando...</span>
+        <span id="navbar-perfil-usuario" class="navbar-user-role"></span>
       </div>
     </div>
   `;
@@ -72,6 +71,41 @@ function atualizarDataHora() {
   }
 }
 
+// Preenche o nome e o perfil na Navbar (e a saudação nos Dashboards, se existir na página)
+async function carregarDadosUsuarioNavbar() {
+  const paramsUrl = new URLSearchParams(window.location.search);
+  const tokenDaUrl = paramsUrl.get('token');
+  if (tokenDaUrl) {
+    localStorage.setItem('token', tokenDaUrl);
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+
+  const token = localStorage.getItem('token');
+  if (!token) return;
+
+  try {
+    const res = await fetch('/autenticacao/perfil', {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!res.ok) return;
+
+    const dados = await res.json();
+    const nome = dados.nome || 'Usuário';
+    const perfil = dados.perfil_usuario || '';
+
+    const navNome = document.getElementById('navbar-nome-usuario');
+    if (navNome) navNome.textContent = nome;
+
+    const navPerfil = document.getElementById('navbar-perfil-usuario');
+    if (navPerfil) navPerfil.textContent = perfil;
+
+    const tituloSaudacao = document.getElementById('saudacao-usuario');
+    if (tituloSaudacao) tituloSaudacao.textContent = `Olá, ${nome}!`;
+  } catch (erro) {
+    console.error('Erro ao carregar dados do usuário:', erro);
+  }
+}
+
 // Inicialização da Navbar
 document.addEventListener("DOMContentLoaded", () => {
   document.body.insertBefore(
@@ -81,4 +115,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
   atualizarDataHora();
   setInterval(atualizarDataHora, 1000);
+  carregarDadosUsuarioNavbar();
 });

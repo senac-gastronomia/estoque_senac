@@ -66,7 +66,6 @@ function criarTelaCadastroTurmaCurso() {
     const botoesTipo = [];
 
     // --- CAMPOS DE CURSO ---
-    // Nome / Título do Curso
     const grupoNome = document.createElement('div');
     grupoNome.className = 'produto-form-group';
     const labelNome = document.createElement('label');
@@ -79,7 +78,6 @@ function criarTelaCadastroTurmaCurso() {
     inputNome.placeholder = 'Digite o nome do curso';
     grupoNome.append(labelNome, inputNome);
 
-    // Carga Horária (exigida pela coluna cargahoraria do banco)
     const grupoCargaHoraria = document.createElement('div');
     grupoCargaHoraria.className = 'produto-form-group';
     const labelCargaHoraria = document.createElement('label');
@@ -92,7 +90,6 @@ function criarTelaCadastroTurmaCurso() {
     inputCargaHoraria.placeholder = 'Ex: 800';
     grupoCargaHoraria.append(labelCargaHoraria, inputCargaHoraria);
 
-    // Modalidade (Curso)
     const grupoModalidade = document.createElement('div');
     grupoModalidade.className = 'produto-form-group';
     const labelModalidade = document.createElement('label');
@@ -114,7 +111,6 @@ function criarTelaCadastroTurmaCurso() {
     selectModalidadeWrapper.appendChild(selectModalidade);
     grupoModalidade.append(labelModalidade, selectModalidadeWrapper);
 
-    // Formato (Curso)
     const grupoFormato = document.createElement('div');
     grupoFormato.className = 'produto-form-group';
     const labelFormato = document.createElement('label');
@@ -134,7 +130,6 @@ function criarTelaCadastroTurmaCurso() {
     grupoFormato.append(labelFormato, selectFormatoWrapper);
 
     // --- CAMPOS DE TURMA ---
-    // Curso vinculado (fk_curso)
     const grupoCursoTurma = document.createElement('div');
     grupoCursoTurma.className = 'produto-form-group';
     const labelCursoTurma = document.createElement('label');
@@ -147,7 +142,6 @@ function criarTelaCadastroTurmaCurso() {
     selectCursoWrapper.appendChild(selectCurso);
     grupoCursoTurma.append(labelCursoTurma, selectCursoWrapper);
 
-    // Código de Oferta / Turma (cod_oferta int)
     const grupoCodigo = document.createElement('div');
     grupoCodigo.className = 'produto-form-group';
     const labelCodigo = document.createElement('label');
@@ -159,7 +153,6 @@ function criarTelaCadastroTurmaCurso() {
     inputCodigo.placeholder = 'Digite o código numérico';
     grupoCodigo.append(labelCodigo, inputCodigo);
 
-    // Data de Início (datainicio date)
     const grupoDataInicio = document.createElement('div');
     grupoDataInicio.className = 'produto-form-group';
     const labelDataInicio = document.createElement('label');
@@ -170,7 +163,6 @@ function criarTelaCadastroTurmaCurso() {
     inputDataInicio.className = 'produto-form-control';
     grupoDataInicio.append(labelDataInicio, inputDataInicio);
 
-    // Data de Previsão de Conclusão (dataprevisaoconclusao date)
     const grupoDataPrevisaoConclusao = document.createElement('div');
     grupoDataPrevisaoConclusao.className = 'produto-form-group';
     const labelDataPrevisaoConclusao = document.createElement('label');
@@ -181,7 +173,6 @@ function criarTelaCadastroTurmaCurso() {
     inputDataPrevisaoConclusao.className = 'produto-form-control';
     grupoDataPrevisaoConclusao.append(labelDataPrevisaoConclusao, inputDataPrevisaoConclusao);
 
-    // Turno (valores exibidos -> enum public.tipo_periodo do banco)
     const grupoTurno = document.createElement('div');
     grupoTurno.className = 'produto-form-group';
     const labelTurno = document.createElement('label');
@@ -200,6 +191,49 @@ function criarTelaCadastroTurmaCurso() {
     `;
     selectTurnoWrapper.appendChild(selectTurno);
     grupoTurno.append(labelTurno, selectTurnoWrapper);
+
+    // Dias da Semana (public.agenda: '0' = Dom ... '6' = Sáb)
+    const grupoDiasSemana = document.createElement('div');
+    grupoDiasSemana.className = 'produto-form-group';
+    const labelDiasSemana = document.createElement('label');
+    labelDiasSemana.className = 'produto-form-label';
+    labelDiasSemana.textContent = 'Dias da Semana (Agenda):';
+
+    const diasContainer = document.createElement('div');
+    diasContainer.style.cssText = 'display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;';
+
+    const opcoesDias = [
+        { num: '1', nome: 'Segunda' },
+        { num: '2', nome: 'Terça' },
+        { num: '3', nome: 'Quarta' },
+        { num: '4', nome: 'Quinta' },
+        { num: '5', nome: 'Sexta' },
+        { num: '6', nome: 'Sábado' },
+        { num: '0', nome: 'Domingo' }
+    ];
+
+    const checkboxesDias = [];
+    opcoesDias.forEach((dia) => {
+        const labelCheck = document.createElement('label');
+        labelCheck.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; cursor: pointer; font-size: 13px; font-weight: 600; color: #374151; user-select: none;';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = dia.num;
+        checkbox.style.cursor = 'pointer';
+
+        checkbox.addEventListener('change', () => {
+            labelCheck.style.background = checkbox.checked ? '#eff6ff' : '#f9fafb';
+            labelCheck.style.borderColor = checkbox.checked ? '#2563eb' : '#d1d5db';
+            labelCheck.style.color = checkbox.checked ? '#1d4ed8' : '#374151';
+        });
+
+        checkboxesDias.push({ checkbox, labelCheck });
+        labelCheck.append(checkbox, document.createTextNode(dia.nome));
+        diasContainer.appendChild(labelCheck);
+    });
+
+    grupoDiasSemana.append(labelDiasSemana, diasContainer);
 
     // Atribuir Docente (fk_docente -> turma_docente)
     const grupoDocente = document.createElement('div');
@@ -229,6 +263,15 @@ function criarTelaCadastroTurmaCurso() {
 
     acoesBox.append(btnLimpar, btnSalvar);
 
+    function resetarCheckboxesDias(diasSelecionados = []) {
+        checkboxesDias.forEach(({ checkbox, labelCheck }) => {
+            checkbox.checked = diasSelecionados.includes(checkbox.value);
+            labelCheck.style.background = checkbox.checked ? '#eff6ff' : '#f9fafb';
+            labelCheck.style.borderColor = checkbox.checked ? '#2563eb' : '#d1d5db';
+            labelCheck.style.color = checkbox.checked ? '#1d4ed8' : '#374151';
+        });
+    }
+
     function sincronizarCartoesTipo() {
         botoesTipo.forEach((btn, idx) => {
             if (opcoes[idx].valor === tipoSelecionado) {
@@ -247,7 +290,6 @@ function criarTelaCadastroTurmaCurso() {
             ? (idEmEdicao ? 'Editar Turma' : 'Nova Turma')
             : (idEmEdicao ? 'Editar Curso' : 'Novo Curso');
 
-        // Campos exclusivos de Turma
         grupoCursoTurma.style.display = ehTurma ? 'block' : 'none';
         selectCurso.required = ehTurma;
 
@@ -263,10 +305,11 @@ function criarTelaCadastroTurmaCurso() {
         grupoTurno.style.display = ehTurma ? 'block' : 'none';
         selectTurno.required = ehTurma;
 
+        grupoDiasSemana.style.display = ehTurma ? 'block' : 'none';
+
         grupoDocente.style.display = ehTurma ? 'block' : 'none';
         selectDocente.required = ehTurma;
 
-        // Campos exclusivos de Curso
         grupoNome.style.display = ehTurma ? 'none' : 'block';
         inputNome.required = !ehTurma;
 
@@ -298,6 +341,7 @@ function criarTelaCadastroTurmaCurso() {
             inputDataPrevisaoConclusao.value = item.dataPrevisaoConclusao || '';
             selectTurno.value = item.turno || '';
             selectDocente.value = item.fk_docente || '';
+            resetarCheckboxesDias(item.diasSemana || []);
         } else {
             inputNome.value = item.nome || '';
             inputCargaHoraria.value = item.cargaHoraria || '';
@@ -311,6 +355,7 @@ function criarTelaCadastroTurmaCurso() {
     function sairModoEdicao() {
         idEmEdicao = null;
         form.reset();
+        resetarCheckboxesDias([]);
         atualizarCamposFormulario();
     }
 
@@ -337,7 +382,6 @@ function criarTelaCadastroTurmaCurso() {
 
     grupoTipo.append(labelTipo, opcoesContainer);
 
-    // Banner azul de ATENÇÃO!
     const bannerAtencao = document.createElement('div');
     bannerAtencao.className = 'banner-atencao-azul';
     bannerAtencao.innerHTML = `
@@ -359,6 +403,7 @@ function criarTelaCadastroTurmaCurso() {
         grupoDataInicio,
         grupoDataPrevisaoConclusao,
         grupoTurno,
+        grupoDiasSemana,
         grupoDocente,
         grupoNome,
         grupoCargaHoraria,
@@ -369,7 +414,6 @@ function criarTelaCadastroTurmaCurso() {
         acoesBox
     );
 
-    // Tabela de Turmas e Cursos cadastrados
     const tableSection = document.createElement('section');
     tableSection.className = 'table-section tabela-autorizados-box';
 
@@ -538,7 +582,8 @@ function criarTelaCadastroTurmaCurso() {
                 dataPrevisaoConclusao: t.dataprevisaoconclusao,
                 turno: t.periodo,
                 fk_docente: t.fk_docente,
-                docente: t.docente_rotulo || '—'
+                docente: t.docente_rotulo || '—',
+                diasSemana: t.dias_semana || []
             }));
 
             const listaCursos = (cursos || []).map((c) => ({
@@ -568,6 +613,10 @@ function criarTelaCadastroTurmaCurso() {
 
         const ehTurma = tipoSelecionado === 'Turma';
         const endpoint = ehTurma ? '/cadastrar/turma' : '/cadastrar/curso';
+        const diasSelecionados = checkboxesDias
+            .filter(({ checkbox }) => checkbox.checked)
+            .map(({ checkbox }) => checkbox.value);
+
         const payload = ehTurma
             ? {
                   fk_curso: Number(selectCurso.value),
@@ -575,7 +624,8 @@ function criarTelaCadastroTurmaCurso() {
                   dataInicio: inputDataInicio.value,
                   dataPrevisaoConclusao: inputDataPrevisaoConclusao.value,
                   periodo: selectTurno.value,
-                  fk_docente: selectDocente.value || null
+                  fk_docente: selectDocente.value || null,
+                  diasSemana: diasSelecionados
               }
             : {
                   titulo: inputNome.value.trim(),

@@ -8,6 +8,7 @@ import usuarioAutorizadoRoutes from './src/routes/usuarioAutorizadoRoutes.js';
 import cursoRoutes from './src/routes/cursoRoutes.js';
 import turmaRoutes from './src/routes/turmaRoutes.js';
 import requisicaoRoutes from './src/routes/requisicaoRoutes.js';
+import agendaRoutes from './src/routes/agendaRoutes.js';
 
 dotenv.config();
 
@@ -44,6 +45,7 @@ app.use('/usuarios-autorizados', usuarioAutorizadoRoutes);
 app.use(cursoRoutes);
 app.use(turmaRoutes);
 app.use(requisicaoRoutes);
+app.use(agendaRoutes);
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'src', 'view')));
@@ -67,6 +69,10 @@ app.get('/apoio/pedidos', (req, res) => {
 
 app.get('/apoio_cadastro', (req, res) => {
     res.sendFile(path.join(__dirname, 'src', 'view', 'apoio_cadastro.html'));
+});
+
+app.get('/apoio_agenda', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'apoio.agenda.html'));
 });
 
 app.get('/docente', (req, res) => {
@@ -103,6 +109,10 @@ app.get('/auxiliar_relatorio', (req, res) => {
 
 app.get('/auxiliar_solicitacoes', (req, res) => {
     res.sendFile(path.join(__dirname, 'src', 'view', 'solicitacoes-cozinha.html'));
+});
+
+app.get('/auxiliar_agenda', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'view', 'auxiliar.agenda.html'));
 });
 
 app.get('/meus-pedidos', (req, res) => {

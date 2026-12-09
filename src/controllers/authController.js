@@ -52,6 +52,15 @@ class AuthController {
             return res.status(403).json({ erro: erro.message });
         }
     }
+
+    static async perfil(req, res) {
+        try {
+            const dados = await AuthService.obterPerfil(req.usuario);
+            return res.status(200).json(dados);
+        } catch (erro) {
+            return res.status(400).json({ erro: erro.message });
+        }
+    }
 }
 
 export default AuthController;

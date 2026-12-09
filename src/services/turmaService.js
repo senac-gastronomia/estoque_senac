@@ -10,7 +10,8 @@ class TurmaService {
             dataPrevisaoConclusao,
             periodo,
             fk_curso,
-            fk_docente
+            fk_docente,
+            diasSemana
         } = dados;
         const periodoLimpo = periodo?.trim();
 
@@ -22,6 +23,10 @@ class TurmaService {
             throw new Error("A data de previsão de conclusão não pode ser anterior à data de início!");
         }
 
+        if (!Array.isArray(diasSemana) || diasSemana.length === 0) {
+            throw new Error("Selecione pelo menos um dia da semana para a turma!");
+        }
+
         const turma = await TurmaModel.criar(id_usuario, {
             cod_oferta,
             dataInicio,
@@ -30,18 +35,29 @@ class TurmaService {
             fk_curso
         });
 
-        if (fk_docente && turma?.id_turma) {
-            await Turma_Docente.vincular(turma.id_turma, fk_docente);
+        if (turma?.id_turma) {
+            await TurmaModel.vincularAgenda(turma.id_turma, diasSemana);
+
+            if (fk_docente) {
+                await Turma_Docente.vincular(turma.id_turma, fk_docente);
+            }
         }
 
         return turma;
     }
 
     static async listar() {
-        return await TurmaModel.listarTodas();
+        const turmas = await TurmaModel.listarTodas();
+        return (turmas || []).map((t) => ({
+            ...t,
+            dias_semana: (t.turma_agenda || [])
+                .map((ta) => ta.agenda?.num_agenda)
+                .filter(Boolean)
+        }));
     }
 
     static async remover(id_turma) {
+        await TurmaModel.removerAgendaPorTurma(id_turma);
         await Turma_Docente.removerPorTurma(id_turma);
         return await TurmaModel.remover(id_turma);
     }
