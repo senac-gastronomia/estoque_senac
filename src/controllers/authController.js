@@ -1,3 +1,4 @@
+
 import AuthService from "../services/authService.js";
 
 const ROTAS_POR_PERFIL = {
