@@ -68,11 +68,11 @@ app.use(express.static(path.join(__dirname, 'src', 'view')));
 
 // Rotas de Páginas HTML
 app.get('/', (req, res) => {
-    res.status(404).send('Aqui será a tela inicial.');
+    res.redirect('/login');
 });
 
 app.get('/home', (req, res) => {
-    res.status(404).send('Aqui será a tela inicial.');
+    res.status(404).sendres.redirect('/home');
 });
 
 app.get('/login', (req, res) => {
