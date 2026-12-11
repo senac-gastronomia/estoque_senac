@@ -1,55 +1,28 @@
 import LocalArmazenamentoModel from "../models/localArmazenamentoModel.js";
 
 class LocalArmazenamentoService {
-    static async cadastrar(id_usuario, dados) {
-        const {
-            nome,
-            tipo,
-            temperatura_referencia,
-            descricao,
-            ativo
-        } = dados;
-
-        if (!nome || !tipo) {
-            throw new Error("Os campos nome e tipo são obrigatórios!");
-        }
-
-        const nomeLimpo = nome.trim();
-        const tipoLimpo = tipo.trim();
-        const descricaoLimpa = descricao ? descricao.trim() : null;
+    static async cadastrar(idUsuario, dados) {
+        const nomeLimpo = dados.nome?.trim();
+        const tipoLimpo = dados.tipo?.trim();
 
         if (!nomeLimpo || !tipoLimpo) {
-            throw new Error("Os campos nome e tipo são obrigatórios!");
+            throw new Error("Nome e tipo do local de armazenamento são obrigatórios.");
         }
 
-        let temperaturaNum = null;
-        if (
-            temperatura_referencia !== undefined &&
-            temperatura_referencia !== null &&
-            String(temperatura_referencia).trim() !== ""
-        ) {
-            temperaturaNum = Number(temperatura_referencia);
-            if (Number.isNaN(temperaturaNum)) {
-                throw new Error("A temperatura de referência deve ser um valor numérico!");
-            }
-        }
-
-        const localExistente = await LocalArmazenamentoModel.buscarPorNome(nomeLimpo);
-        if (localExistente) {
-            throw new Error("Já existe um Local de Armazenamento com esse nome!");
-        }
-
-        return await LocalArmazenamentoModel.criar(id_usuario, {
+        const payload = {
             nome: nomeLimpo,
             tipo: tipoLimpo,
-            temperatura_referencia: temperaturaNum,
-            descricao: descricaoLimpa,
-            ativo: ativo !== undefined ? Boolean(ativo) : true
-        });
+            temperatura_referencia: dados.temperatura_referencia ?? null,
+            descricao: dados.descricao?.trim() || null,
+            ativo: true,
+            id_usuario: idUsuario
+        };
+
+        return await LocalArmazenamentoModel.cadastrar(payload);
     }
 
-    static async listar() {
-        return await LocalArmazenamentoModel.listarTodos();
+    static async listarAtivos() {
+        return await LocalArmazenamentoModel.listarAtivos();
     }
 }
 

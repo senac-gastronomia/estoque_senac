@@ -1,17 +1,10 @@
 import { connAdmin } from "../config/database.js";
 
 class LocalArmazenamentoModel {
-    static async criar(id_usuario, dados) {
+    static async cadastrar(dadosLocal) {
         const { data, error } = await connAdmin
             .from("local_armazenamento")
-            .insert({
-                nome: dados.nome,
-                tipo: dados.tipo,
-                temperatura_referencia: dados.temperatura_referencia,
-                descricao: dados.descricao,
-                ativo: dados.ativo ?? true,
-                id_usuario: id_usuario
-            })
+            .insert(dadosLocal)
             .select()
             .single();
 
@@ -19,37 +12,15 @@ class LocalArmazenamentoModel {
         return data;
     }
 
-    static async buscarPorId(id_local) {
+    static async listarAtivos() {
         const { data, error } = await connAdmin
             .from("local_armazenamento")
-            .select("*")
-            .eq("id_local", id_local)
-            .maybeSingle();
-
-        if (error) throw error;
-        return data;
-    }
-
-    static async buscarPorNome(nome) {
-        const { data, error } = await connAdmin
-            .from("local_armazenamento")
-            .select("*")
-            .eq("nome", nome)
-            .maybeSingle();
-
-        if (error) throw error;
-        return data;
-    }
-
-    static async listarTodos() {
-        const { data, error } = await connAdmin
-            .from("local_armazenamento")
-            .select("*")
+            .select("id_local, nome, tipo, temperatura_referencia, descricao")
             .eq("ativo", true)
             .order("nome", { ascending: true });
 
         if (error) throw error;
-        return data;
+        return data || [];
     }
 }
 
