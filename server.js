@@ -13,6 +13,9 @@ import requisicaoRoutes from './src/routes/requisicaoRoutes.js';
 import agendaRoutes from './src/routes/agendaRoutes.js';
 import insumoRoutes from './src/routes/insumoRoutes.js';
 import categoriaRoutes from './src/routes/categoriaRoutes.js';
+import localArmazenamentoRoutes from "./src/routes/localArmazenamentoRoutes.js";
+
+
 
 dotenv.config();
 
@@ -56,8 +59,9 @@ app.use(cursoRoutes);
 app.use(turmaRoutes);
 app.use(requisicaoRoutes);
 app.use(agendaRoutes);
-app.use('/insumos', insumoRoutes);
-app.use('/categorias', categoriaRoutes);
+app.use(insumoRoutes);
+app.use(categoriaRoutes);
+app.use(localArmazenamentoRoutes);
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'src', 'view')));
