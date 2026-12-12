@@ -109,23 +109,6 @@ export const renderSaida = () => {
     campoData.appendChild(InputData);
 
 
-    // =====================================
-    // 7. CÓDIGO DO PRODUTO
-    // =====================================
-
-    const campoCodigo = document.createElement('div');
-    campoCodigo.className = 'campo';
-
-    const LabelCodigo = document.createElement('label');
-    LabelCodigo.textContent = 'Código do produto';
-
-    const InputCodigo = document.createElement('input');
-    InputCodigo.type = 'text';
-    InputCodigo.placeholder = 'Ex: 7891000438411';
-
-    campoCodigo.appendChild(LabelCodigo);
-    campoCodigo.appendChild(InputCodigo);
-
 
     // =====================================
     // 8. QUANTIDADE
@@ -155,7 +138,7 @@ export const renderSaida = () => {
     linhaCampos.appendChild(campoData);
 
     // Segunda linha: código e quantidade
-    linhaCampos2.appendChild(campoCodigo);
+
     linhaCampos2.appendChild(campoQuantidade);
 
     // Colocando as linhas na sub-div
