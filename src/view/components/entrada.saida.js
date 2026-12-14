@@ -1,4 +1,5 @@
 import { renderSaida } from "./renderSaida.js";
+import { renderNovoInsumo } from "./renderNovoInsumo.js";
 
 export function criarAcoesRapidas() {
     const wrapper = document.createElement('div');
@@ -45,6 +46,14 @@ export function criarAcoesRapidas() {
             }
             .acao-btn-custom:hover {
                 filter: brightness(0.95);
+            }
+
+            /* Estilo Verde (Novo Insumo) */
+            .btn-verde {
+                background-color: #dcfce7;
+            }
+            .btn-verde .acao-title {
+                color: #15803d;
             }
             
             /* Estilo Laranja (Entrada) */
@@ -121,7 +130,56 @@ export function criarAcoesRapidas() {
         </div>
     `;
 
-    // Evento do botão Registrar Entrada
+    // Adiciona o botão "Novo insumo" via DOM no grupo de botões
+    const btnGroup = wrapper.querySelector(".acao-btn-group");
+
+    const buttonNovoInsumo = document.createElement("button");
+    buttonNovoInsumo.type = "button";
+    buttonNovoInsumo.id = "novo-insumo";
+    buttonNovoInsumo.className = "acao-btn-custom btn-verde";
+
+    const iconWrapperNovo = document.createElement("div");
+    iconWrapperNovo.className = "acao-icon-wrapper";
+
+    const iconeNovo = document.createElement("span");
+    iconeNovo.className = "acao-icon-simbolo-verde";
+    iconeNovo.textContent = "+";
+    iconWrapperNovo.appendChild(iconeNovo);
+
+    const textGroupNovo = document.createElement("div");
+    textGroupNovo.className = "acao-text-group";
+
+    const tituloNovo = document.createElement("span");
+    tituloNovo.className = "acao-title";
+    tituloNovo.textContent = "Novo insumo";
+
+    const subtituloNovo = document.createElement("span");
+    subtituloNovo.className = "acao-subtitle";
+    subtituloNovo.textContent = "Cadastrar insumo e entrada inicial";
+
+    textGroupNovo.appendChild(tituloNovo);
+    textGroupNovo.appendChild(subtituloNovo);
+
+    buttonNovoInsumo.appendChild(iconWrapperNovo);
+    buttonNovoInsumo.appendChild(textGroupNovo);
+
+    if (btnGroup) {
+        btnGroup.prepend(buttonNovoInsumo);
+    }
+
+    // Evento do botão Novo Insumo
+    buttonNovoInsumo.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        const modalExistente = document.querySelector('.modal-novo-insumo-container');
+        if (modalExistente) modalExistente.remove();
+
+        const modalNovoInsumo = renderNovoInsumo();
+        if (modalNovoInsumo) {
+            document.body.appendChild(modalNovoInsumo);
+        }
+    });
+
     // Evento do botão Registrar Entrada
     const buttonEntrada = wrapper.querySelector("#registrar-entrada");
     buttonEntrada.addEventListener("click", (e) => {
