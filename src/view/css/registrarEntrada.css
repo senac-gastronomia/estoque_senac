@@ -1,0 +1,395 @@
+.modal-registrar-entrada-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+}
+
+.modal-registrar-entrada-container .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    overflow-y: auto;
+}
+
+.modal-registrar-entrada-container .overlay.ativo {
+    opacity: 1;
+}
+
+.registrar-entrada-popup {
+    background: #ffffff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    color: #1f2937;
+}
+
+.registrar-entrada-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 16px;
+}
+
+.registrar-entrada-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.registrar-entrada-seta {
+    font-size: 22px;
+    font-weight: bold;
+    color: #16a34a;
+    line-height: 1;
+}
+
+.registrar-entrada-titulo {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.registrar-entrada-subtitulo {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.registrar-entrada-btn-fechar {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.registrar-entrada-btn-fechar:hover {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+.insumo-resumo-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+}
+
+.insumo-resumo-esq {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.insumo-resumo-icone {
+    font-size: 24px;
+}
+
+.insumo-resumo-nome {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.insumo-resumo-categoria {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.insumo-resumo-dir {
+    text-align: right;
+}
+
+.insumo-resumo-saldo-label {
+    font-size: 11px;
+    color: #9a3412;
+    font-weight: 600;
+}
+
+.insumo-resumo-saldo-valor {
+    font-size: 18px;
+    font-weight: 700;
+    color: #9a3412;
+}
+
+.form-registrar-entrada {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.entrada-secao-titulo {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    border-left: 3px solid #ea580c;
+    padding-left: 10px;
+    margin-bottom: 12px;
+}
+
+.entrada-barra-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.entrada-controles-esq {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.entrada-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.entrada-campo label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.campo-obrigatorio {
+    color: #dc2626;
+}
+
+.entrada-campo input,
+.entrada-campo select {
+    height: 38px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0 10px;
+    font-size: 13px;
+    color: #1f2937;
+    background: #ffffff;
+}
+
+.entrada-qtd-grupo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.entrada-btn-ajuste {
+    width: 34px;
+    height: 38px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.entrada-input-linhas {
+    width: 48px;
+    height: 38px;
+    text-align: center;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #f9fafb;
+}
+
+.entrada-btn-replicar {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.entrada-tabela-wrapper {
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.entrada-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.entrada-tabela thead {
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.entrada-tabela th {
+    padding: 8px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.entrada-tabela th.col-centro,
+.entrada-tabela td.col-centro {
+    text-align: center;
+}
+
+.entrada-tabela td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.entrada-tabela input,
+.entrada-tabela select {
+    height: 34px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 0 8px;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+.entrada-item-marca {
+    width: 100%;
+}
+
+.entrada-item-lote,
+.entrada-item-qtd {
+    width: 90px;
+}
+
+.entrada-btn-remover {
+    background: transparent;
+    border: none;
+    color: #dc2626;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.entrada-btn-add-linha {
+    margin-top: 10px;
+    background: transparent;
+    border: 1px dashed #d1d5db;
+    color: #374151;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.entrada-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.entrada-saldos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.entrada-saldo-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb;
+    background: #f3f4f6;
+}
+
+.entrada-saldo-card.total-entrada {
+    background: #dcfce7;
+    border-color: #bbf7d0;
+}
+
+.entrada-saldo-card.saldo-final {
+    background: #ffedd5;
+    border-color: #fed7aa;
+}
+
+.entrada-saldo-icone {
+    font-size: 20px;
+}
+
+.entrada-saldo-label {
+    font-size: 11px;
+    color: #4b5563;
+    font-weight: 600;
+}
+
+.entrada-saldo-valor {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.entrada-saldo-card.total-entrada .entrada-saldo-valor {
+    color: #15803d;
+}
+
+.entrada-saldo-card.saldo-final .entrada-saldo-valor {
+    color: #ea580c;
+}
+
+.registrar-entrada-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn-cancelar-entrada {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #374151;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-confirmar-entrada {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    background: #ea580c;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .entrada-grid-2,
+    .entrada-saldos-grid {
+        grid-template-columns: 1fr;
+    }
+}

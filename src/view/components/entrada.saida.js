@@ -1,5 +1,7 @@
 import { renderSaida } from "./renderSaida.js";
 import { renderNovoInsumo } from "./renderNovoInsumo.js";
+import { renderRegistrarEntrada } from "./renderRegistrarEntrada.js";
+import { renderRegistrarSaida } from "./renderRegistrarSaida.js";
 
 export function criarAcoesRapidas() {
     const wrapper = document.createElement('div');
@@ -184,7 +186,14 @@ export function criarAcoesRapidas() {
     const buttonEntrada = wrapper.querySelector("#registrar-entrada");
     buttonEntrada.addEventListener("click", (e) => {
         e.preventDefault();
-        window.location.href = "/cadastro.produto.html";
+
+        const modalExistente = document.querySelector('.modal-registrar-entrada-container');
+        if (modalExistente) modalExistente.remove();
+
+        const modalEntrada = renderRegistrarEntrada();
+        if (modalEntrada) {
+            document.body.appendChild(modalEntrada);
+        }
     });
 
     // Evento do botão Registrar Saída
@@ -192,12 +201,10 @@ export function criarAcoesRapidas() {
     buttonSaida.addEventListener("click", (e) => {
         e.preventDefault();
 
-        // Remove modal anterior caso já esteja aberto para não duplicar
-        const modalExistente = document.querySelector('.modal-saida-container');
+        const modalExistente = document.querySelector('.modal-registrar-saida-container');
         if (modalExistente) modalExistente.remove();
 
-        // Cria e injeta o modal na tela
-        const modalSaida = renderSaida();
+        const modalSaida = renderRegistrarSaida();
         if (modalSaida) {
             document.body.appendChild(modalSaida);
         }
@@ -205,6 +212,7 @@ export function criarAcoesRapidas() {
 
     return wrapper;
 }
+
 
 // Função exportada para ser chamada pelo roteador da SPA
 export function montarAcoesRapidas() {
