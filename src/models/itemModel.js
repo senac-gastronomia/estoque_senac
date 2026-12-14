@@ -33,6 +33,29 @@ class ItemModel {
         return data;
     }
 
+    static async buscarPorId(id_item) {
+        const { data, error } = await connAdmin
+            .from("item")
+            .select("*")
+            .eq("id_item", id_item)
+            .maybeSingle();
+
+        if (error) throw error;
+        return data;
+    }
+
+    static async atualizar(id_item, dados) {
+        const { data, error } = await connAdmin
+            .from("item")
+            .update(dados)
+            .eq("id_item", id_item)
+            .select()
+            .single();
+
+        if (error) throw error;
+        return data;
+    }
+
     static async listarPorInsumo(id_insumo) {
         const { data, error } = await connAdmin
             .from("insumo_item")

@@ -22,6 +22,17 @@ class LocalArmazenamentoModel {
         if (error) throw error;
         return data || [];
     }
+
+    static async buscarPorId(id_local) {
+        const { data, error } = await connAdmin
+            .from("local_armazenamento")
+            .select("*")
+            .eq("id_local", id_local)
+            .maybeSingle();
+
+        if (error) throw error;
+        return data;
+    }
 }
 
 export default LocalArmazenamentoModel;
