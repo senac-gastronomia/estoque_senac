@@ -56,6 +56,14 @@ app.use(express.static("./src/view"));
 
 app.use("/src/view", express.static("./src/view"));
 
+app.get("/src/controllers/EstoqueController.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "src", "controllers", "EstoqueController.js"));
+});
+
+app.get("/src/models/EstoqueModel.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "src", "models", "EstoqueModel.js"));
+});
+
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
 app.use(express.static(path.join(__dirname, 'src', 'view')));
@@ -143,6 +151,12 @@ app.get('/meus-pedidos', (req, res) => {
 app.get('/editar-pedido', (req, res) => {
     res.sendFile(
         path.join(__dirname, 'src', 'view', 'editar-pedido.html')
+    );
+});
+
+app.get('/estoque', (req, res) => {
+    res.sendFile(
+        path.join(__dirname, 'src', 'view', 'estoque.html')
     );
 });
 
