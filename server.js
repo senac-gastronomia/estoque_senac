@@ -69,6 +69,14 @@ app.use(relatorioRoutes);
 app.use(inventarioRoutes);
 
 
+app.get("/src/controllers/EstoqueController.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "src", "controllers", "EstoqueController.js"));
+});
+
+app.get("/src/models/EstoqueModel.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "src", "models", "EstoqueModel.js"));
+});
+
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'src', 'view')));
 

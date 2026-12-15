@@ -1,55 +1,31 @@
+
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estoque da Cozinha - Senac</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/sidebar.css">
-    <link rel="stylesheet" href="css/Saida.css">
-    <link rel="stylesheet" href="css/novoInsumo.css">
+
+    <title>Estoque da cozinha</title>
+
+    <link rel="stylesheet" href="/src/view/css/style.css">
+    <link rel="stylesheet" href="/src/view/css/sidebar.css">
+    <link rel="stylesheet" href="/src/view/css/estoque.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <div id="navbar-placeholder"></div>
-
-
-    <div class="container dashboard-container">
-
-
-        <header class="dashboard-header">
-            <h1 class="dashboard-title">Estoque da Cozinha</h1>
-            <p class="dashboard-subtitle">Gerencie a movimentação de ingredientes e produtos.</p>
-        </header>
-
-
-        <div class="dashboard-grid">
-
-            <div class="grid-col-left">
-                <section id="tabela-estoque-container"></section>
-            </div>
-
-
-            <div class="grid-col-right" style="display: flex; flex-direction: column; gap: 24px;">
-                <!-- Ações Rápidas -->
-                <section id="acoes-rapidas-container"></section>
-
-
-                <section id="movimentacoes-recentes-container"></section>
-            </div>
-
-        </div>
-
-    </div>
+    <main id="app"></main>
 
     <script src="/src/view/components/navbar.js"></script>
-    <script src="components/sidebar.auxiliar.js"></script>
-    <script src="components/tabela.estoque.js"></script>
-    <script type="module" src="components/entrada.saida.js"></script>
-    <script src="components/mov.recente.js"></script>
-    <script src="components/tabela.movimentacao.js"></script>
+    <script src="/src/view/components/sidebar.auxiliar.js"></script>
+    <script type="module" src="/src/view/pages/estoque.js"></script>
+
 </body>
 
 </html>
