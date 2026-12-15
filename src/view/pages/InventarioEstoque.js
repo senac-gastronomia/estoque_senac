@@ -1,13 +1,20 @@
 import { criarFiltroInventario } from "../components/filtroInventario.js";
 import { criarTabela } from "../components/tabelaGenerica.js";
 
-let inventarios = [
+const inventariosIniciais = [
   { hora: "11:15", data: "20/5/2024", dataISO: "2024-05-20", local: "Câmara fria", conferidos: 50, total: 50, diferencas: 0, situacao: "Concluído", responsavel: "Fabio S" },
   { hora: "16:33", data: "15/5/2024", dataISO: "2024-05-15", local: "DML", conferidos: 32, total: 50, diferencas: 18, situacao: "Não concluído", responsavel: "Henrique G" },
   { hora: "14:30", data: "14/5/2024", dataISO: "2024-05-14", local: "Bebidas", conferidos: 62, total: 62, diferencas: 0, situacao: "Concluído", responsavel: "henrique G" },
   { hora: "14:52", data: "11/5/2024", dataISO: "2024-05-11", local: "DML", conferidos: 198, total: 220, diferencas: 22, situacao: "Concluído", responsavel: "Juliana A" },
   { hora: "17:10", data: "07/5/2024", dataISO: "2024-05-07", local: "Despensa seca", conferidos: 119, total: 119, diferencas: 0, situacao: "Não concluído", responsavel: "Mariana R" }
 ];
+
+function carregarInventarios() {
+  const salvos = JSON.parse(localStorage.getItem("inventarios_realizados") || "[]");
+  return [...salvos, ...inventariosIniciais];
+}
+
+let inventarios = carregarInventarios();
 
 function criarBadgeSituacao(situacao) {
   const badge = document.createElement("span");
@@ -26,7 +33,7 @@ const colunasInventario = [
   { key: "local", label: "Local" },
   {
     key: "conferidos",
-    label: "produtos conferidos",
+    label: "Produtos conferidos",
     render: (row) => {
       const pct = row.total ? Math.round((row.conferidos / row.total) * 100) : 0;
       return `${row.conferidos}(${pct}%)`;
@@ -36,13 +43,15 @@ const colunasInventario = [
   { key: "diferencas", label: "Diferenças encontradas" },
   {
     key: "situacao",
-    label: "situação",
+    label: "Situação",
     render: (row) => criarBadgeSituacao(row.situacao)
   },
-  { key: "responsavel", label: "responsavel" }
+  { key: "responsavel", label: "Responsável" }
 ];
 
 function renderizarPagina() {
+  inventarios = carregarInventarios();
+
   const app = document.getElementById("app");
   if (!app) return;
   app.innerHTML = "";
@@ -84,29 +93,14 @@ function renderizarPagina() {
       tabelaComponent.update(filtrados);
     },
     onIniciarInventario: (dados) => {
-      if (!dados.responsavel || !dados.local) {
-        alert("Preencha pelo menos Responsável e Local para iniciar um inventário.");
-        return;
-      }
+      const params = new URLSearchParams();
+      if (dados.local) params.set("local", dados.local);
+      if (dados.responsavel) params.set("responsavel", dados.responsavel);
+      if (dados.dataInicio) params.set("inicio", dados.dataInicio);
+      if (dados.dataFim) params.set("fim", dados.dataFim);
 
-      const agora = new Date();
-      const hora = agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-      const data = `${agora.getDate()}/${agora.getMonth() + 1}/${agora.getFullYear()}`;
-      const dataISO = agora.toISOString().split("T")[0];
-
-      inventarios.unshift({
-        hora,
-        data,
-        dataISO,
-        local: dados.local,
-        conferidos: 0,
-        total: 50,
-        diferencas: 0,
-        situacao: dados.situacao || "Não concluído",
-        responsavel: dados.responsavel
-      });
-
-      tabelaComponent.update(inventarios);
+      const queryString = params.toString();
+      window.location.href = `RealizarInventario.html${queryString ? `?${queryString}` : ""}`;
     }
   });
 

@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { garantirLocaisPadrao } from "./src/config/seedLocais.js";
 
 // ROTAS
 import authRoutes from './src/routes/authRoutes.js';
@@ -15,6 +16,8 @@ import insumoRoutes from './src/routes/insumoRoutes.js';
 import categoriaRoutes from './src/routes/categoriaRoutes.js';
 import localArmazenamentoRoutes from "./src/routes/localArmazenamentoRoutes.js";
 import relatorioRoutes from './src/routes/relatorioRoutes.js';
+import inventarioRoutes from "./src/routes/inventarioRoutes.js";
+
 
 
 dotenv.config();
@@ -63,9 +66,12 @@ app.use(insumoRoutes);
 app.use(categoriaRoutes);
 app.use(localArmazenamentoRoutes);
 app.use(relatorioRoutes);
+app.use(inventarioRoutes);
+
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'src', 'view')));
+
 
 // Rotas de Páginas HTML
 app.get('/', (req, res) => {
@@ -73,7 +79,7 @@ app.get('/', (req, res) => {
 });
 
 app.get('/home', (req, res) => {
-    res.status(404).sendres.redirect('/home');
+    res.redirect('/login');
 });
 
 app.get('/login', (req, res) => {
@@ -164,4 +170,7 @@ app.use((req, res) => {
     res.status(404).send('Erro 404: Página não encontrada.');
 });
 
-app.listen(PORT, () => console.log(`Servidor rodando na porta http://localhost:${PORT}`));
+app.listen(PORT, async () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
+    await garantirLocaisPadrao();
+});

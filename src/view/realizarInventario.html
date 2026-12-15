@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle de Estoque - Realizar Inventário</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="./css/realizarInventario.css" />
+</head>
+
+<body>
+    <main class="realizar-inv-page">
+
+        <!-- Cabeçalho -->
+        <header class="realizar-inv-header">
+            <div>
+                <h1>Inventário de Estoque</h1>
+                <p>Realizar Inventário • Conferência de itens físicos nas prateleiras</p>
+                <span id="periodo-inventario-badge" class="periodo-badge oculto"></span>
+            </div>
+
+            <button type="button" id="btn-voltar-inventarios" class="btn-voltar-inv">
+                ‹ Voltar para Inventários
+            </button>
+        </header>
+
+        <!-- Barra de Filtros e Metadados -->
+        <section class="realizar-inv-filtros">
+            <div class="inv-campo">
+                <label for="select-local-conferencia">Local da Conferência:</label>
+                <select id="select-local-conferencia">
+                    <option value="todos">Todos os locais</option>
+                </select>
+            </div>
+
+            <div class="inv-campo">
+                <label for="input-responsavel-inv">Responsável:</label>
+                <input type="text" id="input-responsavel-inv" readonly />
+            </div>
+
+            <div class="inv-campo">
+                <label for="input-data-inicio-inv">Data de Início:</label>
+                <input type="text" id="input-data-inicio-inv" readonly />
+            </div>
+
+            <div class="inv-campo inv-campo-busca">
+                <label for="input-busca-ingrediente">&nbsp;</label>
+                <div class="inv-busca-box">
+                    <input type="text" id="input-busca-ingrediente" placeholder="Buscar ingrediente..." />
+                    <span class="inv-busca-icon">🔍</span>
+                </div>
+            </div>
+
+            <div class="inv-campo-acao">
+                <button type="button" id="btn-confirmar-sem-divergencia" class="btn-confirmar-todos">
+                    Confirmar Todos sem Divergência
+                </button>
+            </div>
+        </section>
+
+        <!-- 3 Cards de Indicadores (KPIs) -->
+        <section class="realizar-inv-kpis">
+            <div class="inv-kpi-card">
+                <span>Total de Produtos no Local:</span>
+                <strong id="kpi-total-produtos">0</strong>
+            </div>
+
+            <div class="inv-kpi-card">
+                <span>Produtos Conferidos:</span>
+                <strong id="kpi-produtos-conferidos" class="inv-pill inv-pill-green">0 / 0 (0%)</strong>
+            </div>
+
+            <div class="inv-kpi-card">
+                <span>Divergências Encontradas:</span>
+                <strong id="kpi-divergencias-encontradas" class="inv-pill inv-pill-yellow">0</strong>
+            </div>
+        </section>
+
+        <!-- Tabela de Conferência -->
+        <section class="realizar-inv-tabela-card">
+            <div class="inv-tabela-scroll">
+                <table class="inv-tabela">
+                    <thead>
+                        <tr>
+                            <th>Insumo</th>
+                            <th>Categoria</th>
+                            <th>Local</th>
+                            <th>Saldo Digital</th>
+                            <th>Contagem Física</th>
+                            <th>Diferença</th>
+                            <th>Situação</th>
+                            <th>Observações / Justificativa</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-conferencia">
+                        <tr>
+                            <td colspan="8" class="inv-tabela-vazia">Carregando produtos do estoque...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="realizar-inv-footer">
+                <button type="button" id="btn-cancelar-conferencia" class="btn-inv-cancelar">
+                    Cancelar
+                </button>
+                <button type="button" id="btn-concluir-conferencia" class="btn-inv-concluir">
+                    ✓ Concluir Inventário
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/src/view/components/navbar.js"></script>
+    <script src="components/sidebar.auxiliar.js"></script>
+    <script type="module" src="./pages/realizarInventario.js"></script>
+</body>
+
+</html>
