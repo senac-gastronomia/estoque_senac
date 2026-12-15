@@ -1,41 +1,82 @@
-function criarTabelaMovimentacoes() {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'movimentacoes-wrapper';
+function obterTokenDashboard() {
+    return (
+        localStorage.getItem("token") ||
+        localStorage.getItem("authToken") ||
+        sessionStorage.getItem("token") ||
+        ""
+    );
+}
 
-    // Dados baseados na imagem, mas sem os ícones de comida
-    const dados = [
-        { produto: "Carne Bovina (patinho)", tipo: "Saida", qtd: "5 kg", responsavel: "Juliana A", horario: "10: 15" },
-        { produto: "Tomate", tipo: "Entrada", qtd: "20 kg", responsavel: "Juliana A", horario: "9: 40" },
-        { produto: "Arroz tipo 1", tipo: "Entrada", qtd: "30 kg", responsavel: "Henrique", horario: "9: 20" },
-        { produto: "Óleo de soja", tipo: "Saida", qtd: "2 unid", responsavel: "Henrique", horario: "8: 50" },
-        { produto: "Alface", tipo: "Entrada", qtd: "15 unid", responsavel: "Eduardo", horario: "8: 30" }
-    ];
+async function criarTabelaMovimentacoes() {
+    const wrapper = document.createElement("div");
+    wrapper.className = "movimentacoes-wrapper";
 
-    let linhasTabela = '';
+    let dados = [];
 
-    dados.forEach(item => {
-        const isEntrada = item.tipo === 'Entrada';
-        const corTexto = isEntrada ? '#16a34a' : '#dc2626';
-        const corFundo = isEntrada ? '#dcfce7' : '#fee2e2';
-        const iconeSeta = isEntrada ? '↑' : '↓';
+    try {
+        const resposta = await fetch("http://localhost:3600/relatorios/movimentacoes-recentes?limite=5", {
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${obterTokenDashboard()}`
+            }
+        });
 
-        linhasTabela += `
+        if (resposta.ok) {
+            dados = await resposta.json();
+        }
+    } catch (erro) {
+        console.error("Erro ao carregar movimentações recentes no dashboard:", erro);
+    }
+
+    let linhasTabela = "";
+
+    if (!Array.isArray(dados) || dados.length === 0) {
+        linhasTabela = `
             <tr class="tabela-linha">
-                <td class="tabela-celula font-bold">${item.produto}</td>
-                <td class="tabela-celula">
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="color: ${corTexto}; font-weight: bold; font-size: 16px;">${iconeSeta}</span>
-                        <span style="background-color: ${corFundo}; color: ${corTexto}; padding: 4px 16px; border-radius: 12px; font-weight: bold; font-size: 13px;">
-                            ${item.tipo}
-                        </span>
-                    </div>
+                <td colspan="5" class="tabela-celula" style="text-align: center; color: #64748b; padding: 28px;">
+                    Nenhuma movimentação registrada recentemente.
                 </td>
-                <td class="tabela-celula font-bold">${item.qtd}</td>
-                <td class="tabela-celula font-bold">${item.responsavel}</td>
-                <td class="tabela-celula font-bold">${item.horario}</td>
             </tr>
         `;
-    });
+    } else {
+        dados.forEach((item) => {
+            const tipoLower = String(item.movement || "").trim().toLowerCase();
+
+            let corTexto = "#dc2626";
+            let corFundo = "#fee2e2";
+            let iconeSeta = "↓";
+            let textoExibido = "Saída";
+
+            if (tipoLower === "entrada") {
+                corTexto = "#16a34a";
+                corFundo = "#dcfce7";
+                iconeSeta = "↑";
+                textoExibido = "Entrada";
+            } else if (tipoLower === "descarte") {
+                corTexto = "#ea580c";
+                corFundo = "#ffedd5";
+                iconeSeta = "✕";
+                textoExibido = "Descarte";
+            }
+
+            linhasTabela += `
+                <tr class="tabela-linha">
+                    <td class="tabela-celula font-bold">${item.product}</td>
+                    <td class="tabela-celula">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="color: ${corTexto}; font-weight: bold; font-size: 16px;">${iconeSeta}</span>
+                            <span style="background-color: ${corFundo}; color: ${corTexto}; padding: 4px 16px; border-radius: 12px; font-weight: bold; font-size: 13px;">
+                                ${textoExibido}
+                            </span>
+                        </div>
+                    </td>
+                    <td class="tabela-celula font-bold">${item.quantity}</td>
+                    <td class="tabela-celula font-bold">${item.responsible}</td>
+                    <td class="tabela-celula font-bold">${item.time}</td>
+                </tr>
+            `;
+        });
+    }
 
     wrapper.innerHTML = `
         <style>
@@ -115,8 +156,7 @@ function criarTabelaMovimentacoes() {
 
         <div class="movimentacoes-card">
             <div class="movimentacoes-header">
-                <!-- Ícone de setas opostas laranja (pode ajustar o caminho se tiver a imagem real) -->
-                <img src="/public/assets/transferir.png" alt="Movimentações" style="width: 24px; object-fit: contain;" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\\'color:#f97316;font-size:20px;font-weight:bold;\\'>⇄</span>' + this.parentNode.innerHTML;">
+                <img src="/public/assets/transferir.png" alt="Movimentações" style="width: 24px; object-fit: contain;" onerror="this.style.display='none';">
                 <h2>Movimentações recentes</h2>
             </div>
 
@@ -127,8 +167,8 @@ function criarTabelaMovimentacoes() {
                             <th>Produtos</th>
                             <th>Movimentações</th>
                             <th>Quantidade</th>
-                            <th>Responsavel</th>
-                            <th>Horário</th>
+                            <th>Responsável</th>
+                            <th>Data / Horário</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -138,20 +178,27 @@ function criarTabelaMovimentacoes() {
             </div>
 
             <div class="movimentacoes-footer">
-                <button class="btn-ver-todas">
+                <button class="btn-ver-todas" type="button">
                     Ver todas as movimentações <span>›</span>
                 </button>
             </div>
         </div>
     `;
 
+    const btnVerTodas = wrapper.querySelector(".btn-ver-todas");
+    if (btnVerTodas) {
+        btnVerTodas.addEventListener("click", () => {
+            window.location.href = "/src/view/relatoriosAuxiliar.html";
+        });
+    }
+
     return wrapper;
 }
 
-
-document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById('movimentacoes-container');
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("movimentacoes-container");
     if (container) {
-        container.appendChild(criarTabelaMovimentacoes());
+        const tabela = await criarTabelaMovimentacoes();
+        container.appendChild(tabela);
     }
 });

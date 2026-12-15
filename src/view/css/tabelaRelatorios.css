@@ -237,21 +237,6 @@ select {
     margin-bottom: 10px;
 }
 
-.table-footer {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 25px;
-}
-
-.table-footer a {
-    color: #68748a;
-    text-decoration: none;
-    font-size: 12px;
-}
-
-.table-footer a:hover {
-    color: #171e2e;
-}
 
 
 /* ======================================
@@ -466,4 +451,132 @@ select {
         justify-content: center;
     }
 
+}
+
+.chart-canvas-wrapper {
+    position: relative;
+    height: 250px;
+    width: 100%;
+    display: none;
+}
+
+.chart-canvas-wrapper.ativo {
+    display: block;
+}
+
+.chart-placeholder.oculto {
+    display: none;
+}
+
+.dot.entry {
+    background: #16a34a;
+}
+
+.dot.exit {
+    background: #ef4444;
+}
+
+.badge-mov {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.mov-entrada {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.mov-saida {
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+
+.section-title h2,
+.products-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#distribution-chart-wrapper {
+    display: none;
+    height: 190px;
+}
+
+#distribution-chart-wrapper.ativo {
+    display: block;
+}
+
+#distribution-chart-empty.oculto {
+    display: none;
+}
+
+.mov-descarte {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+
+.products-placeholder.oculto,
+.most-used-list.oculto,
+.distribution-placeholder.oculto {
+    display: none !important;
+}
+
+.most-used-list {
+    list-style: none;
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.most-used-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.most-used-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #171e2e;
+}
+
+.most-used-rank {
+    font-weight: 700;
+    color: #ff741d;
+    margin-right: 6px;
+}
+
+.most-used-qtd {
+    font-weight: 700;
+    color: #606b7e;
+    font-size: 12px;
+}
+
+.most-used-bar-bg {
+    width: 100%;
+    height: 7px;
+    background-color: #f1f3f6;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.most-used-bar-fill {
+    height: 100%;
+    background-color: #ff741d;
+    border-radius: 999px;
+    transition: width 0.3s ease;
 }

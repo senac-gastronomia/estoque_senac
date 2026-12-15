@@ -14,7 +14,7 @@ import agendaRoutes from './src/routes/agendaRoutes.js';
 import insumoRoutes from './src/routes/insumoRoutes.js';
 import categoriaRoutes from './src/routes/categoriaRoutes.js';
 import localArmazenamentoRoutes from "./src/routes/localArmazenamentoRoutes.js";
-
+import relatorioRoutes from './src/routes/relatorioRoutes.js';
 
 
 dotenv.config();
@@ -62,6 +62,7 @@ app.use(agendaRoutes);
 app.use(insumoRoutes);
 app.use(categoriaRoutes);
 app.use(localArmazenamentoRoutes);
+app.use(relatorioRoutes);
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'src', 'view')));

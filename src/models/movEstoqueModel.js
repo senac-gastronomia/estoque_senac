@@ -30,6 +30,7 @@ class MovEstoqueModel {
                 data_hora,
                 motivo,
                 obs,
+                id_usuario,
                 insumo:fk_insumo (
                     id_insumo,
                     nome,
@@ -40,7 +41,34 @@ class MovEstoqueModel {
             .limit(limite);
 
         if (error) throw error;
-        return data;
+        return data || [];
+    }
+
+    static async listarPorPeriodo(dataInicioISO) {
+        let query = connAdmin
+            .from("mov_estoque")
+            .select(`
+                id_mov_estoque,
+                tipo_mov,
+                quantidade,
+                data_hora,
+                motivo,
+                fk_insumo,
+                insumo:fk_insumo (
+                    id_insumo,
+                    nome,
+                    unidade_medida
+                )
+            `)
+            .order("data_hora", { ascending: true });
+
+        if (dataInicioISO) {
+            query = query.gte("data_hora", dataInicioISO);
+        }
+
+        const { data, error } = await query;
+        if (error) throw error;
+        return data || [];
     }
 }
 

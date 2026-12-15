@@ -1,32 +1,6 @@
 function criarComponenteProdutosUtilizados() {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'produtos-utilizados-wrapper';
-
-    // Dados baseados na imagem
-    // O valor 'porcentagem' define o quão preenchida fica a barra laranja
-    const dadosProdutos = [
-        { nome: "Arroz tipo 1", qtd: "45 kg", porcentagem: 50 },
-        { nome: "Óleo de soja", qtd: "28 unid.", porcentagem: 35 },
-        { nome: "Peito de frango", qtd: "25 kg", porcentagem: 30 },
-        { nome: "Tomate", qtd: "22 kg", porcentagem: 25 },
-        { nome: "Alface", qtd: "18 unid.", porcentagem: 20 }
-    ];
-
-    let itensHTML = '';
-
-    dadosProdutos.forEach(item => {
-        itensHTML += `
-            <div class="produto-item">
-                <div class="produto-info">
-                    <span class="produto-nome">${item.nome}</span>
-                    <span class="produto-qtd">${item.qtd}</span>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill" style="width: ${item.porcentagem}%;"></div>
-                </div>
-            </div>
-        `;
-    });
+    const wrapper = document.createElement("div");
+    wrapper.className = "produtos-utilizados-wrapper";
 
     wrapper.innerHTML = `
         <style>
@@ -46,6 +20,7 @@ function criarComponenteProdutosUtilizados() {
                 justify-content: space-between;
                 align-items: center;
                 margin-bottom: 30px;
+                gap: 10px;
             }
             .produtos-titulo-container {
                 display: flex;
@@ -106,7 +81,7 @@ function criarComponenteProdutosUtilizados() {
                 overflow: hidden;
             }
             .progress-fill {
-                background: #f97316; /* Laranja */
+                background: #f97316;
                 height: 100%;
                 border-radius: 2px;
                 transition: width 0.5s ease-in-out;
@@ -138,35 +113,96 @@ function criarComponenteProdutosUtilizados() {
         <div class="produtos-card">
             <div class="produtos-header">
                 <div class="produtos-titulo-container">
-                    <!-- Ícone do gráfico -->
                     <img src="/public/assets/grafico.laranja.png" alt="Gráfico" style="width: 24px; object-fit: contain;" onerror="this.outerHTML='<span style=\\'color:#f97316;font-size:20px;font-weight:bold;\\'>📊</span>'">
                     <h2 class="produtos-titulo">Produtos Mais Utilizados</h2>
                 </div>
                 <select class="filtro-semana">
-                    <option>Esta semana</option>
-                    <option>Mês passado</option>
+                    <option value="week" selected>Esta semana</option>
+                    <option value="month">Este mês</option>
+                    <option value="year">Este ano</option>
                 </select>
             </div>
 
-            <div class="produtos-lista">
-                ${itensHTML}
-            </div>
+            <div class="produtos-lista"></div>
 
             <div class="produtos-footer">
-                <button class="btn-relatorio">
-                    Ver relatorio completo <span>›</span>
+                <button class="btn-relatorio" type="button">
+                    Ver relatório completo <span>›</span>
                 </button>
             </div>
         </div>
     `;
 
+    const listaEl = wrapper.querySelector(".produtos-lista");
+    const selectEl = wrapper.querySelector(".filtro-semana");
+    const btnRelatorio = wrapper.querySelector(".btn-relatorio");
+
+    async function atualizarLista(periodo = "week") {
+        const token =
+            localStorage.getItem("token") ||
+            localStorage.getItem("authToken") ||
+            sessionStorage.getItem("token") ||
+            "";
+
+        try {
+            const resposta = await fetch(
+                `http://localhost:3600/relatorios/produtos-mais-utilizados?periodo=${periodo}&limite=5`,
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            if (!resposta.ok) throw new Error("Erro ao carregar produtos mais utilizados.");
+
+            const dadosProdutos = await resposta.json();
+
+            if (!Array.isArray(dadosProdutos) || dadosProdutos.length === 0) {
+                listaEl.innerHTML = `
+                    <p style="text-align: center; color: #64748b; font-size: 13px; padding: 24px 0;">
+                        Sem dados de utilização neste período.
+                    </p>
+                `;
+                return;
+            }
+
+            listaEl.innerHTML = dadosProdutos
+                .map(
+                    (item) => `
+                    <div class="produto-item">
+                        <div class="produto-info">
+                            <span class="produto-nome">${item.nome}</span>
+                            <span class="produto-qtd">${item.quantidadeFormatada}</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: ${item.percentual}%;"></div>
+                        </div>
+                    </div>
+                `
+                )
+                .join("");
+        } catch (erro) {
+            console.error("Erro no ranking do dashboard:", erro);
+        }
+    }
+
+    selectEl.addEventListener("change", (e) => {
+        atualizarLista(e.target.value);
+    });
+
+    btnRelatorio.addEventListener("click", () => {
+        window.location.href = "/src/view/relatoriosAuxiliar.html";
+    });
+
+    atualizarLista(selectEl.value);
+
     return wrapper;
 }
 
-
 document.addEventListener("DOMContentLoaded", () => {
-
-    const container = document.getElementById('produtos-utilizados-container');
+    const container = document.getElementById("produtos-utilizados-container");
     if (container) {
         container.appendChild(criarComponenteProdutosUtilizados());
     }
