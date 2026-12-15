@@ -38,8 +38,6 @@ export function ModalNovoInsumo() {
 
                 <form id="form-novo-insumo">
 
-                    <input type="hidden" id="insumo-id">
-
                     <section class="form-secao">
 
                         <h3>Informações do insumo</h3>

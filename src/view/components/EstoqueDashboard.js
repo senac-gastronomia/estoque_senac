@@ -188,23 +188,20 @@ export function EstoqueDashboard({
                                     <td class="acoes-insumo">
 
                                         <button
+                                            type="button"
                                             class="acao-btn editar"
-                                            data-action="editar"
-                                            data-id="${item.id}"
                                             title="Editar insumo"
                                         >✎</button>
 
                                         <button
+                                            type="button"
                                             class="acao-btn entrada"
-                                            data-action="entrada"
-                                            data-id="${item.id}"
                                             title="Registrar entrada"
                                         >↪</button>
 
                                         <button
+                                            type="button"
                                             class="acao-btn saida"
-                                            data-action="saida"
-                                            data-id="${item.id}"
                                             title="Registrar saída"
                                         >➜</button>
 

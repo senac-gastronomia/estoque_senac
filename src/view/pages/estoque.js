@@ -63,8 +63,6 @@ function abrirModal() {
 
     form.reset();
 
-    document.querySelector("#insumo-id").value = "";
-
     document.querySelector("#titulo-modal").textContent = "Novo insumo";
 
     document.querySelector(".btn-cadastrar").innerHTML =
@@ -104,8 +102,6 @@ function fecharModal() {
     const form = document.querySelector("#form-novo-insumo");
 
     form.reset();
-
-    document.querySelector("#insumo-id").value = "";
 
     document.querySelector("#titulo-modal").textContent = "Novo insumo";
 
@@ -354,111 +350,7 @@ function coletarDadosFormulario() {
 }
 
 // ==========================================
-// EDITAR INSUMO
-// ==========================================
-
-function editarInsumo(id) {
-
-    const item = EstoqueController.buscar(id);
-
-    if (!item) return;
-
-    const modal = document.querySelector("#modal-estoque");
-
-    // Limpa o formulário
-    document.querySelector("#form-novo-insumo").reset();
-
-    document.querySelector("#lista-lotes").innerHTML = "";
-
-    // Altera o título
-    document.querySelector("#titulo-modal").textContent = "Editar insumo";
-
-    // Guarda o ID
-    document.querySelector("#insumo-id").value = item.id;
-
-    // Preenche os dados
-    document.querySelector("#nome-insumo").value = item.nome;
-
-    document.querySelector("#categoria-insumo").value = item.categoria;
-
-    document.querySelector("#unidade-insumo").value = item.unidade;
-
-    document.querySelector("#estoque-minimo").value = item.minimo;
-
-    document.querySelector("#descricao-insumo").value = "";
-
-    document.querySelector("#motivo-insumo").value = "Atualização cadastral";
-
-    document.querySelector("#observacao-insumo").value = "";
-
-    // Preenche a data
-    document.querySelector("#data-recebimento").value = obterDataAtual();
-
-    // Oculta recebimento inicial durante a edição
-    document.querySelector(".recebimento-secao").style.display = "none";
-
-    // Altera o botão
-    document.querySelector(".btn-cadastrar").innerHTML =
-        "<span>✓</span> Salvar alterações";
-
-    modal.classList.add("ativo");
-
-    document.body.classList.add("modal-aberto");
-}
-
-// ==========================================
-// REGISTRAR ENTRADA OU SAÍDA
-// ==========================================
-
-function registrarMovimentacao(id, tipo) {
-
-    const item = EstoqueController.buscar(id);
-
-    if (!item) return;
-
-    const quantidadeTexto = prompt(
-        `${tipo} de ${item.nome}\n` +
-        `Saldo atual: ${item.saldo} ${item.unidade}\n\n` +
-        "Informe a quantidade:"
-    );
-
-    if (quantidadeTexto === null) return;
-
-    const quantidade = Number(
-        quantidadeTexto.replace(",", ".")
-    );
-
-    if (!Number.isFinite(quantidade) || quantidade <= 0) {
-
-        alert("Informe uma quantidade válida.");
-
-        return;
-    }
-
-    const motivo = prompt("Informe o motivo da movimentação:");
-
-    if (motivo === null || !motivo.trim()) return;
-
-    try {
-
-        EstoqueController.movimentar(
-            id,
-            tipo,
-            quantidade,
-            motivo.trim()
-        );
-
-        renderizarDashboard();
-
-    } catch (erro) {
-
-        alert(erro.message);
-
-    }
-}
-
-// ==========================================
-// SALVAR INSUMO (CADASTRO E EDIÇÃO)
+// SALVAR NOVO INSUMO
 // ==========================================
 
 function salvarInsumo(event) {
@@ -471,55 +363,15 @@ function salvarInsumo(event) {
 
     try {
 
-        const id = document.querySelector("#insumo-id").value;
+        const dados = coletarDadosFormulario();
 
-        // ==================================
-        // EDIÇÃO
-        // ==================================
+        EstoqueController.cadastrar(dados);
 
-        if (id) {
+        fecharModal();
 
-            const dados = {
+        renderizarDashboard();
 
-                nome: document.querySelector("#nome-insumo").value.trim(),
-
-                categoria: document.querySelector("#categoria-insumo").value,
-
-                unidade: document.querySelector("#unidade-insumo").value,
-
-                minimo: Number(
-                    document.querySelector("#estoque-minimo").value
-                )
-
-            };
-
-            EstoqueController.editar(id, dados);
-
-            fecharModal();
-
-            renderizarDashboard();
-
-            alert("Insumo atualizado com sucesso!");
-
-        }
-
-        // ==================================
-        // NOVO CADASTRO
-        // ==================================
-
-        else {
-
-            const dados = coletarDadosFormulario();
-
-            EstoqueController.cadastrar(dados);
-
-            fecharModal();
-
-            renderizarDashboard();
-
-            alert("Insumo cadastrado com sucesso!");
-
-        }
+        alert("Insumo cadastrado com sucesso!");
 
     } catch (erro) {
 
@@ -539,8 +391,6 @@ function tratarClique(event) {
     if (!botao) return;
 
     const acao = botao.dataset.action;
-
-    const id = botao.dataset.id;
 
     switch (acao) {
 
@@ -613,24 +463,6 @@ function tratarClique(event) {
 
             break;
         }
-
-        case "editar":
-
-            editarInsumo(id);
-
-            break;
-
-        case "entrada":
-
-            registrarMovimentacao(id, "Entrada");
-
-            break;
-
-        case "saida":
-
-            registrarMovimentacao(id, "Saída");
-
-            break;
 
         case "ordenar":
 
