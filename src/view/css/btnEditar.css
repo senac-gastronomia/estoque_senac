@@ -1,0 +1,302 @@
+
+/* =====================================
+   1. CONTAINER E OVERLAY
+===================================== */
+
+.modal-saida-container {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.3s ease,
+                visibility 0.3s ease;
+}
+
+.overlay.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =====================================
+   2. POPUP
+===================================== */
+
+.popup {
+    background: #fff;
+
+    width: 90%;
+    max-width: 550px;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+
+    transform: translateY(15px);
+    transition: transform 0.3s ease;
+}
+
+.overlay.ativo .popup {
+    transform: translateY(0);
+}
+
+/* =====================================
+   3. CABEÇALHO
+===================================== */
+
+.popupHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    margin-bottom: 25px;
+}
+
+.headerText h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+
+    margin: 0 0 5px 0;
+
+    color: #222;
+}
+
+.headerText p {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+
+    margin: 0;
+
+    color: #777;
+}
+
+.btnFechar {
+    background: transparent;
+    border: none;
+
+    font-size: 23px;
+    color: #777;
+
+    cursor: pointer;
+}
+
+/* =====================================
+   4. CAMPOS DO FORMULÁRIO
+===================================== */
+
+.tabelaCampos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.linhaCampos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.campo label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    color: #333;
+}
+
+/* =====================================
+   5. INPUTS E SELECTS
+===================================== */
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 9px 10px;
+
+    border: 1px solid #d4d4d4;
+    border-radius: 5px;
+
+    background: #fff;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+
+    color: #333;
+
+    outline: none;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #8b5cf6;
+
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.12);
+}
+
+/* =====================================
+   6. DESCRIÇÃO
+===================================== */
+
+.campo textarea {
+    resize: vertical;
+    min-height: 58px;
+}
+
+/* =====================================
+   7. SALDO ATUAL
+===================================== */
+
+.campo input.saldoAtual {
+    background: #e9eaf0;
+
+    color: #414d65;
+
+    font-weight: 800;
+    font-size: 13px;
+
+    cursor: not-allowed;
+}
+
+/* =====================================
+   8. AVISO
+===================================== */
+
+.aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    background: #edf5ff;
+
+    border: 1px solid #d6e7ff;
+    border-radius: 7px;
+
+    padding: 12px;
+
+    margin-top: 20px;
+
+    color: #2862ad;
+}
+
+.aviso span {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.aviso p {
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   9. RODAPÉ E BOTÕES
+===================================== */
+
+.rodape {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.rodape button {
+    padding: 10px 18px;
+
+    border-radius: 6px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+/* Botão cancelar */
+
+.btnCancelar {
+    background: #fff;
+
+    border: 1px solid #ccc;
+
+    color: #444;
+}
+
+.btnCancelar:hover {
+    background: #f3f3f3;
+}
+
+/* Botão salvar */
+
+.btnSalvar {
+    background: #f28c28;
+
+    border: 1px solid #f28c28;
+
+    color: #fff;
+}
+
+.btnSalvar:hover {
+    background: #dc7818;
+}
+
+/* =====================================
+   10. RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 550px) {
+
+    .popup {
+        width: 90%;
+        padding: 18px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .linhaCampos {
+        grid-template-columns: 1fr;
+    }
+
+    .rodape {
+        flex-direction: column-reverse;
+    }
+
+    .rodape button {
+        width: 100%;
+    }
+
+}
+

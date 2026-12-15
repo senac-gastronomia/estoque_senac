@@ -1,5 +1,6 @@
 import { renderSaida } from "./renderSaida.js";
 import { renderNovoInsumo } from "./renderNovoInsumo.js";
+import { editar } from "./editar.js";
 
 export function criarAcoesRapidas() {
     const wrapper = document.createElement('div');
@@ -126,6 +127,16 @@ export function criarAcoesRapidas() {
                         <span class="acao-subtitle">Retirar produto do estoque</span>
                     </div>
                 </button>
+                <!-- Botão roxo: Editar -->
+                <button type="button" id="editar" class="btnEditar">
+                    <div class="acao-icon-wrapper">
+                       
+                    </div>
+                    <div class="acao-text-group">
+                        <span class="acao-title">Editar</span>
+                        <span class="acao-subtitle">edite produto do estoque</span>
+                    </div>
+                </button>
             </div>
         </div>
     `;
@@ -192,6 +203,7 @@ export function criarAcoesRapidas() {
     buttonSaida.addEventListener("click", (e) => {
         e.preventDefault();
 
+
         // Remove modal anterior caso já esteja aberto para não duplicar
         const modalExistente = document.querySelector('.modal-saida-container');
         if (modalExistente) modalExistente.remove();
@@ -202,6 +214,24 @@ export function criarAcoesRapidas() {
             document.body.appendChild(modalSaida);
         }
     });
+
+    // Evento do botão Registrar Saída
+    const btnEditar = wrapper.querySelector("#editar");
+    btnEditar.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        // Remove modal anterior caso já esteja aberto para não duplicar
+        const modalExistencia = document.querySelector('.modal-fechar-container');
+        if (modalExistencia) modalExistencia.remove();
+
+        // Cria e injeta o modal na tela
+        const modalEditar = editar();
+        if (modalEditar) {
+            document.body.appendChild(modalEditar);
+        }
+    });
+
+
 
     return wrapper;
 }
