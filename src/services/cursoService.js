@@ -21,6 +21,25 @@ class CursoService {
         });
     }
 
+    static async editar(id_curso, dados) {
+        const { titulo, cargaHoraria, modalidade, formato } = dados;
+
+        const tituloLimpo = titulo?.trim();
+        const modalidadeLimpa = modalidade?.trim();
+        const formatoLimpo = formato?.trim();
+
+        if (!tituloLimpo || !cargaHoraria || !modalidadeLimpa || !formatoLimpo) {
+            throw new Error("Todos os campos são obrigatórios!");
+        }
+
+        return await CursoModel.atualizar(id_curso, {
+            titulo: tituloLimpo,
+            cargaHoraria,
+            modalidade: modalidadeLimpa,
+            formato: formatoLimpo
+        });
+    }
+
     static async listar() {
         return await CursoModel.listarTodos();
     }

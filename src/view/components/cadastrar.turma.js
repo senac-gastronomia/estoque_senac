@@ -612,31 +612,35 @@ function criarTelaCadastroTurmaCurso() {
         btnSalvar.disabled = true;
 
         const ehTurma = tipoSelecionado === 'Turma';
-        const endpoint = ehTurma ? '/cadastrar/turma' : '/cadastrar/curso';
+        const endpoint = idEmEdicao
+            ? (ehTurma ? `/turmas/${idEmEdicao}` : `/cursos/${idEmEdicao}`)
+            : (ehTurma ? '/cadastrar/turma' : '/cadastrar/curso');
+        const metodoHttp = idEmEdicao ? 'PUT' : 'POST';
+
         const diasSelecionados = checkboxesDias
             .filter(({ checkbox }) => checkbox.checked)
             .map(({ checkbox }) => checkbox.value);
 
         const payload = ehTurma
             ? {
-                  fk_curso: Number(selectCurso.value),
-                  cod_oferta: Number(inputCodigo.value.trim()),
-                  dataInicio: inputDataInicio.value,
-                  dataPrevisaoConclusao: inputDataPrevisaoConclusao.value,
-                  periodo: selectTurno.value,
-                  fk_docente: selectDocente.value || null,
-                  diasSemana: diasSelecionados
-              }
+                fk_curso: Number(selectCurso.value),
+                cod_oferta: Number(inputCodigo.value.trim()),
+                dataInicio: inputDataInicio.value,
+                dataPrevisaoConclusao: inputDataPrevisaoConclusao.value,
+                periodo: selectTurno.value,
+                fk_docente: selectDocente.value || null,
+                diasSemana: diasSelecionados
+            }
             : {
-                  titulo: inputNome.value.trim(),
-                  cargaHoraria: Number(inputCargaHoraria.value),
-                  modalidade: selectModalidade.value,
-                  formato: selectFormato.value
-              };
+                titulo: inputNome.value.trim(),
+                cargaHoraria: Number(inputCargaHoraria.value),
+                modalidade: selectModalidade.value,
+                formato: selectFormato.value
+            };
 
         try {
             const res = await fetch(endpoint, {
-                method: 'POST',
+                method: metodoHttp,
                 headers: {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${token}`
@@ -647,7 +651,10 @@ function criarTelaCadastroTurmaCurso() {
             const dados = await res.json();
             if (!res.ok) throw new Error(dados.erro || 'Erro ao salvar.');
 
-            mostrarFeedback(dados.mensagem || `${tipoSelecionado} cadastrado(a) com sucesso!`, 'sucesso');
+            mostrarFeedback(
+                dados.mensagem || (idEmEdicao ? `${tipoSelecionado} atualizado(a) com sucesso!` : `${tipoSelecionado} cadastrado(a) com sucesso!`),
+                'sucesso'
+            );
             sairModoEdicao();
             await carregarDadosDoBanco();
         } catch (erro) {

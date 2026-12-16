@@ -5,7 +5,7 @@ class CursoModel {
         const { data, error } = await connAdmin.from("curso").insert({
             id_usuario: id_usuario,
             titulo: dados.titulo,
-            cargaHoraria: dados.cargaHoraria,
+            cargahoraria: dados.cargaHoraria || dados.cargahoraria,
             modalidade: dados.modalidade,
             formato: dados.formato
         }).select().single();
@@ -33,6 +33,21 @@ class CursoModel {
         return data;
     }
 
+    static async atualizar(id_curso, dados) {
+        const { data, error } = await connAdmin.from("curso").update({
+            titulo: dados.titulo,
+            cargahoraria: dados.cargaHoraria || dados.cargahoraria,
+            modalidade: dados.modalidade,
+            formato: dados.formato
+        })
+        .eq("id_curso", id_curso)
+        .select()
+        .single();
+
+        if (error) throw error;
+        return data;
+    }
+
     static async remover(id_curso) {
         const { error } = await connAdmin.from("curso")
             .delete()
@@ -41,6 +56,7 @@ class CursoModel {
         if (error) throw error;
         return true;
     }
+
 }
 
 export default CursoModel;

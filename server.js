@@ -145,7 +145,7 @@ app.get('/turma', (req, res) => {
 });
 
 app.get('/teste', (req, res) => {
-    res.sendFile(path.join(__dirname, 'teste', 'teste.html'));
+    res.sendFile(path.join(__dirname, 'teste.html'));
 });
 
 app.get('/auxiliar_relatorio', (req, res) => {

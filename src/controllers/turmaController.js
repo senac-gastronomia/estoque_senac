@@ -63,6 +63,20 @@ class TurmaController {
         }
     }
 
+    static async editar(req, res) {
+        try {
+            const turmaAtualizada = await TurmaService.editar(req.params.id, req.body);
+            return res.status(200).json({
+                mensagem: "Turma atualizada com sucesso",
+                turma: turmaAtualizada
+            });
+        } catch (erro) {
+            return res.status(400).json({
+                erro: `Falha ao atualizar turma: ${erro.message}`
+            });
+        }
+    }
+
     static async remover(req, res) {
         try {
             await TurmaService.remover(req.params.id);

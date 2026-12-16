@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Modais - Estoque</title>
+    <link rel="stylesheet" href="/css/novoInsumo.css">
+    <link rel="stylesheet" href="/css/btnEditar.css">
+    <link rel="stylesheet" href="/css/registrarEntrada.css">
+    <link rel="stylesheet" href="/css/registrarSaida.css">
+    <link rel="stylesheet" href="/css/estoque.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 32px;
+            color: #1f2937;
+        }
+
+        .painel-teste {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .bloco-teste {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .bloco-teste h1, .bloco-teste h2 {
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .botoes-individuais {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-teste {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-teste:hover {
+            filter: brightness(0.92);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="painel-teste">
+        <div class="bloco-teste">
+            <h1>Testador Individual de Modais</h1>
+            <div class="botoes-individuais">
+                <button type="button" class="btn-teste" id="btn-testar-novo-insumo">1. Modal Novo Insumo</button>
+                <button type="button" class="btn-teste" id="btn-testar-entrada">2. Modal Registrar Entrada</button>
+                <button type="button" class="btn-teste" id="btn-testar-saida-lotes">3. Modal Registrar Saída (Lotes)</button>
+                <button type="button" class="btn-teste" id="btn-testar-saida-simples">4. Modal Saída Simples</button>
+                <button type="button" class="btn-teste" id="btn-testar-editar">5. Modal Editar Insumo</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { ModalNovoInsumo } from '/components/ModalNovoInsumo.js';
+        import { renderRegistrarEntrada } from '/components/renderRegistrarEntrada.js';
+        import { renderRegistrarSaida } from '/components/renderRegistrarSaida.js';
+        import { renderSaida } from '/components/renderSaida.js';
+        import { editar } from '/components/editar.js';
+
+        const insumoExemplo = {
+            id_insumo: 1,
+            nome: 'Farinha de trigo',
+            categoria: 'Farináceos',
+            unidade_medida: 'kg',
+            quantidade_disponivel: 15
+        };
+
+        // 1. Modal Novo Insumo
+        document.getElementById('btn-testar-novo-insumo').addEventListener('click', () => {
+            const anterior = document.getElementById('modal-estoque');
+            if (anterior) anterior.remove();
+
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = ModalNovoInsumo();
+            const modalEl = wrapper.firstElementChild;
+
+            modalEl.style.display = 'flex';
+            modalEl.style.opacity = '1';
+            modalEl.style.visibility = 'visible';
+            modalEl.classList.add('ativo', 'aberto');
+
+            modalEl.querySelectorAll('[data-action="fechar-modal"]').forEach((btn) => {
+                btn.addEventListener('click', () => modalEl.remove());
+            });
+
+            modalEl.addEventListener('click', (e) => {
+                if (e.target === modalEl) modalEl.remove();
+            });
+
+            document.body.appendChild(modalEl);
+        });
+
+        // 2. Registrar Entrada
+        document.getElementById('btn-testar-entrada').addEventListener('click', () => {
+            document.body.appendChild(renderRegistrarEntrada(insumoExemplo));
+        });
+
+        // 3. Registrar Saída (Lotes)
+        document.getElementById('btn-testar-saida-lotes').addEventListener('click', () => {
+            document.body.appendChild(renderRegistrarSaida(insumoExemplo));
+        });
+
+        // 4. Saída Simples
+        document.getElementById('btn-testar-saida-simples').addEventListener('click', () => {
+            document.body.appendChild(renderSaida());
+        });
+
+        // 5. Editar Insumo
+        document.getElementById('btn-testar-editar').addEventListener('click', () => {
+            document.body.appendChild(editar());
+        });
+    </script>
+</body>
+</html>

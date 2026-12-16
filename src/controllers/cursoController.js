@@ -24,6 +24,20 @@ class CursoController {
         }
     }
 
+    static async editar(req, res) {
+        try {
+            const cursoAtualizado = await CursoService.editar(req.params.id, req.body);
+            return res.status(200).json({
+                mensagem: "Curso atualizado com sucesso",
+                curso: cursoAtualizado
+            });
+        } catch (erro) {
+            return res.status(400).json({
+                erro: `Falha ao atualizar curso: ${erro.message}`
+            });
+        }
+    }
+
     static async remover(req, res) {
         try {
             await CursoService.remover(req.params.id);

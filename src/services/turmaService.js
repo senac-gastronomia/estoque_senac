@@ -56,6 +56,49 @@ class TurmaService {
         }));
     }
 
+    static async editar(id_turma, dados) {
+        const {
+            cod_oferta,
+            dataInicio,
+            dataPrevisaoConclusao,
+            periodo,
+            fk_curso,
+            fk_docente,
+            diasSemana
+        } = dados;
+        const periodoLimpo = periodo?.trim();
+
+        if (!cod_oferta || !dataInicio || !dataPrevisaoConclusao || !periodoLimpo || !fk_curso) {
+            throw new Error("Todos os campos são obrigatórios!");
+        }
+
+        if (dataPrevisaoConclusao < dataInicio) {
+            throw new Error("A data de previsão de conclusão não pode ser anterior à data de início!");
+        }
+
+        if (!Array.isArray(diasSemana) || diasSemana.length === 0) {
+            throw new Error("Selecione pelo menos um dia da semana para a turma!");
+        }
+
+        const turma = await TurmaModel.atualizar(id_turma, {
+            cod_oferta,
+            dataInicio,
+            dataPrevisaoConclusao,
+            periodo: periodoLimpo,
+            fk_curso
+        });
+
+        await TurmaModel.removerAgendaPorTurma(id_turma);
+        await TurmaModel.vincularAgenda(id_turma, diasSemana);
+
+        await Turma_Docente.removerPorTurma(id_turma);
+        if (fk_docente) {
+            await Turma_Docente.vincular(id_turma, fk_docente);
+        }
+
+        return turma;
+    }
+
     static async remover(id_turma) {
         await TurmaModel.removerAgendaPorTurma(id_turma);
         await Turma_Docente.removerPorTurma(id_turma);
