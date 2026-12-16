@@ -2490,3 +2490,1059 @@ td {
     background-color: #dbeafe;
     border-color: #93c5fd;
 }
+
+
+/* =====================================================
+   NOVO: SISTEMA GLOBAL DE TEMAS
+   ===================================================== */
+
+/* TEMA CLARO - mantém as cores originais como padrão */
+
+:root {
+    --tema-fundo: #f4f4f4;
+    --tema-superficie: #ffffff;
+    --tema-texto: #333333;
+    --tema-texto-secundario: #666666;
+    --tema-borda: #eeeeee;
+    --tema-navbar: #ffffff;
+    --tema-input: #ffffff;
+    --tema-hover: #f4f4f4;
+}
+
+/* TEMA ESCURO */
+
+html[data-theme="dark"] {
+    --tema-fundo: #171a21;
+    --tema-superficie: #242832;
+    --tema-texto: #f1f1f1;
+    --tema-texto-secundario: #b5bac5;
+    --tema-borda: #3b414d;
+    --tema-navbar: #20242d;
+    --tema-input: #282e39;
+    --tema-hover: #343a46;
+}
+
+/* Aplicação das cores globais */
+
+html[data-theme="dark"] body {
+    background-color: var(--tema-fundo);
+    background-image: none;
+    color: var(--tema-texto);
+}
+
+/* Navbar */
+
+html[data-theme="dark"] .navbar-container {
+    background-color: var(--tema-navbar);
+    color: var(--tema-texto);
+}
+
+html[data-theme="dark"] .navbar-title,
+html[data-theme="dark"] .navbar-date-main,
+html[data-theme="dark"] .navbar-user-name {
+    color: var(--tema-texto);
+}
+
+html[data-theme="dark"] .navbar-subtitle,
+html[data-theme="dark"] .navbar-date-sub,
+html[data-theme="dark"] .navbar-user-role {
+    color: var(--tema-texto-secundario);
+}
+
+/* Botão de tema */
+
+.navbar-theme-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border: 1px solid var(--tema-borda);
+    border-radius: 50%;
+    background-color: var(--tema-superficie);
+    color: var(--tema-texto);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.25s ease;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.navbar-theme-btn:hover {
+    background-color: var(--tema-hover);
+    transform: scale(1.08);
+}
+
+.navbar-theme-btn:focus-visible {
+    outline: 2px solid #3498db;
+    outline-offset: 3px;
+}
+
+/* Componentes de superfície */
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .chart-box,
+html[data-theme="dark"] .summary-box,
+html[data-theme="dark"] .grafico-card,
+html[data-theme="dark"] .resumo-mes-card,
+html[data-theme="dark"] .table-section,
+html[data-theme="dark"] .turma-selector-box,
+html[data-theme="dark"] .solicitacao-box,
+html[data-theme="dark"] .config-card,
+html[data-theme="dark"] .alertas-card,
+html[data-theme="dark"] .form-produto,
+html[data-theme="dark"] .upload-card,
+html[data-theme="dark"] .codigo-turma-card,
+html[data-theme="dark"] .ns-busca-card,
+html[data-theme="dark"] .ns-resumo-card,
+html[data-theme="dark"] .ns-enviar-card {
+    background-color: var(--tema-superficie);
+    color: var(--tema-texto);
+    border-color: var(--tema-borda);
+}
+
+/* Textos */
+
+html[data-theme="dark"] .header h1,
+html[data-theme="dark"] .dashboard-title,
+html[data-theme="dark"] .cadastro-page-header h1,
+html[data-theme="dark"] .cadastro-section-header,
+html[data-theme="dark"] .config-header h2,
+html[data-theme="dark"] .section-title h3,
+html[data-theme="dark"] .turma-header h3,
+html[data-theme="dark"] .solicitacao-header h3,
+html[data-theme="dark"] .aviso-header h3,
+html[data-theme="dark"] .table-header h3 {
+    color: var(--tema-texto);
+}
+
+html[data-theme="dark"] .header p,
+html[data-theme="dark"] .dashboard-subtitle,
+html[data-theme="dark"] .cadastro-page-header p,
+html[data-theme="dark"] .config-subtitle,
+html[data-theme="dark"] .turma-label {
+    color: var(--tema-texto-secundario);
+}
+
+html[data-theme="dark"] .apoio-dashboard-welcome {
+    background: var(--tema-superficie) !important;
+    border: 1px solid var(--tema-borda) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Campos de formulário */
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .produto-form-control,
+html[data-theme="dark"] .custom-select-trigger,
+html[data-theme="dark"] .ns-item-obs-input {
+    background-color: var(--tema-input);
+    color: var(--tema-texto);
+    border-color: var(--tema-borda);
+}
+
+/* Tabelas */
+
+html[data-theme="dark"] th {
+    background-color: var(--tema-hover);
+    color: var(--tema-texto);
+    border-color: var(--tema-borda);
+}
+
+html[data-theme="dark"] td {
+    color: var(--tema-texto);
+    border-color: var(--tema-borda);
+}
+
+html[data-theme="dark"] .ns-tabela thead th,
+html[data-theme="dark"] .ns-tabela tbody td {
+    background-color: var(--tema-superficie);
+    color: var(--tema-texto);
+    border-color: var(--tema-borda);
+}
+
+/* Menus e seletores */
+
+html[data-theme="dark"] .turma-select-selected,
+html[data-theme="dark"] .turma-select-items,
+html[data-theme="dark"] .custom-select-options,
+html[data-theme="dark"] .ns-busca-resultados {
+    background-color: var(--tema-superficie);
+    color: var(--tema-texto);
+    border-color: var(--tema-borda);
+}
+
+html[data-theme="dark"] .turma-select-items div,
+html[data-theme="dark"] .turma-opcao,
+html[data-theme="dark"] .ns-busca-item {
+    color: var(--tema-texto);
+    border-color: var(--tema-borda);
+}
+
+html[data-theme="dark"] .turma-select-items div:hover,
+html[data-theme="dark"] .turma-opcao:hover,
+html[data-theme="dark"] .ns-busca-item:hover {
+    background-color: var(--tema-hover);
+}
+
+/* Transição */
+
+body,
+.navbar-container,
+.card,
+.stat-card,
+.chart-box,
+.summary-box,
+.table-section,
+input,
+select,
+textarea {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =========================================================
+   TEMA ESCURO - COMPLEMENTO GLOBAL
+   NÃO REMOVA O CSS ORIGINAL
+   ========================================================= */
+
+body.dark-theme {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Textos gerais */
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme h4,
+body.dark-theme p,
+body.dark-theme span,
+body.dark-theme label,
+body.dark-theme strong,
+body.dark-theme td,
+body.dark-theme th,
+body.dark-theme div {
+    color: inherit;
+}
+
+/* Cabeçalhos e títulos */
+body.dark-theme .header h1,
+body.dark-theme .dashboard-title,
+body.dark-theme .cadastro-page-header h1,
+body.dark-theme .cadastro-section-header,
+body.dark-theme .config-header h2,
+body.dark-theme .section-title h3,
+body.dark-theme .turma-header h3,
+body.dark-theme .solicitacao-header h3,
+body.dark-theme .aviso-header h3 {
+    color: #f1f1f1 !important;
+}
+
+/* Navbar */
+body.dark-theme .navbar-container {
+    background-color: #1e1e1e !important;
+}
+
+body.dark-theme .navbar-title,
+body.dark-theme .navbar-date-main,
+body.dark-theme .navbar-user-name {
+    color: #ffffff !important;
+}
+
+body.dark-theme .navbar-subtitle,
+body.dark-theme .navbar-date-sub,
+body.dark-theme .navbar-user-role {
+    color: #bdbdbd !important;
+}
+
+/* Cards e caixas */
+body.dark-theme .card,
+body.dark-theme .stat-card,
+body.dark-theme .chart-box,
+body.dark-theme .summary-box,
+body.dark-theme .grafico-card,
+body.dark-theme .resumo-mes-card,
+body.dark-theme .table-section,
+body.dark-theme .turma-selector-box,
+body.dark-theme .solicitacao-box,
+body.dark-theme .config-card,
+body.dark-theme .acoes-rapidas-box,
+body.dark-theme .alertas-card,
+body.dark-theme .form-produto,
+body.dark-theme .upload-card,
+body.dark-theme .codigo-turma-card,
+body.dark-theme .ns-busca-card,
+body.dark-theme .ns-resumo-card,
+body.dark-theme .ns-enviar-card,
+body.dark-theme .apoio-welcome-banner {
+    background-color: #1e1e1e !important;
+    border-color: #383838 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Textos dentro dos cards */
+body.dark-theme .card-title,
+body.dark-theme .card-value,
+body.dark-theme .card-value span,
+body.dark-theme .card-desc,
+body.dark-theme .stat-title,
+body.dark-theme .stat-value,
+body.dark-theme .stat-unit,
+body.dark-theme .stat-desc,
+body.dark-theme .summary-item,
+body.dark-theme .resumo-item,
+body.dark-theme .quick-actions h3,
+body.dark-theme .acoes-rapidas-box h3,
+body.dark-theme .action-card p,
+body.dark-theme .apoio-welcome-banner h2,
+body.dark-theme .apoio-welcome-banner p {
+    color: #e0e0e0 !important;
+}
+
+/* Tabelas */
+body.dark-theme table th,
+body.dark-theme .ns-tabela thead th {
+    background-color: #292929 !important;
+    color: #ffffff !important;
+    border-color: #444 !important;
+}
+
+body.dark-theme table td,
+body.dark-theme .ns-tabela tbody td {
+    color: #e0e0e0 !important;
+    border-color: #383838 !important;
+}
+
+body.dark-theme .ns-tabela tbody tr:hover {
+    background-color: #303030 !important;
+}
+
+/* Formulários e campos */
+body.dark-theme input,
+body.dark-theme textarea,
+body.dark-theme select,
+body.dark-theme .produto-form-control,
+body.dark-theme .input-with-icon input,
+body.dark-theme .input-subgroup input,
+body.dark-theme .ns-item-obs-input,
+body.dark-theme .ns-busca-input-box input {
+    background-color: #292929 !important;
+    color: #ffffff !important;
+    border-color: #555 !important;
+}
+
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+    color: #aaaaaa !important;
+}
+
+body.dark-theme .produto-form-label,
+body.dark-theme .form-label,
+body.dark-theme .input-group label,
+body.dark-theme .input-subgroup label,
+body.dark-theme .codigo-turma-label {
+    color: #e0e0e0 !important;
+}
+
+/* Selects personalizados */
+body.dark-theme .turma-select-selected,
+body.dark-theme .turma-select-items,
+body.dark-theme .custom-select-trigger,
+body.dark-theme .custom-select-options,
+body.dark-theme .turma-opcao,
+body.dark-theme .ns-busca-resultados,
+body.dark-theme .ns-busca-item {
+    background-color: #292929 !important;
+    color: #ffffff !important;
+    border-color: #444 !important;
+}
+
+body.dark-theme .turma-opcao:hover,
+body.dark-theme .ns-busca-item:hover {
+    background-color: #383838 !important;
+}
+
+/* Botões e cartões de ação */
+body.dark-theme .action-card {
+    background-color: #292929 !important;
+    border-color: #444 !important;
+}
+
+body.dark-theme .acao-btn {
+    background-color: #292929 !important;
+    color: #ffffff !important;
+    border-color: #555 !important;
+}
+
+body.dark-theme .type-btn {
+    background-color: #292929 !important;
+    border-color: #444 !important;
+}
+
+body.dark-theme .type-btn-text {
+    color: #ffffff !important;
+}
+
+/* Textos auxiliares */
+body.dark-theme .dashboard-subtitle,
+body.dark-theme .config-subtitle,
+body.dark-theme .cadastro-page-header p,
+body.dark-theme .ns-page-header p,
+body.dark-theme .modal-group-label,
+body.dark-theme .upload-hint,
+body.dark-theme .upload-status,
+body.dark-theme .bar-label,
+body.dark-theme .bar-val {
+    color: #bdbdbd !important;
+}
+
+/* Modal */
+body.dark-theme .modal-sucesso-card,
+body.dark-theme .modal-sucesso-body {
+    background-color: #1e1e1e !important;
+}
+
+body.dark-theme .modal-sucesso-body p {
+    color: #e0e0e0 !important;
+}
+
+/* Alertas */
+body.dark-theme .alerta-item strong {
+    color: var(--tema-texto) !important;
+}
+
+/* Linhas e divisórias */
+body.dark-theme hr,
+body.dark-theme .summary-title,
+body.dark-theme .config-divider {
+    border-color: #444 !important;
+}
+
+/* Botão de alternar tema */
+body.dark-theme .navbar-theme-btn {
+    color: #ffffff !important;
+}
+
+/* Ajustes para componentes com cores próprias em outras telas */
+body.dark-theme .sidebar,
+body.dark-theme .sidebar-footer {
+    background-color: var(--tema-navbar) !important;
+    border-color: var(--tema-borda) !important;
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .sidebar button img {
+    background-color: transparent !important;
+}
+
+body.dark-theme .info {
+    background-color: var(--tema-hover) !important;
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .ep-page,
+body.dark-theme .mp-page,
+body.dark-theme .reports-page,
+body.dark-theme .realizar-inv-page,
+body.dark-theme .pagina-solicitacoes,
+body.dark-theme .conteudo-principal {
+    background-color: var(--tema-fundo) !important;
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .ep-info-item,
+body.dark-theme .ep-panel,
+body.dark-theme .ep-search,
+body.dark-theme .mp-panel,
+body.dark-theme .report-card,
+body.dark-theme .table-container,
+body.dark-theme .campo-pesquisa,
+body.dark-theme .solicitacao-card,
+body.dark-theme .solicitacao-detalhes,
+body.dark-theme .estado-vazio,
+body.dark-theme .card-filtro,
+body.dark-theme .card-tabela,
+body.dark-theme .tabela-container,
+body.dark-theme .topbar,
+body.dark-theme .indicador-card,
+body.dark-theme .campo-busca,
+body.dark-theme .movimentacoes-container,
+body.dark-theme .modal-novo-insumo,
+body.dark-theme .controle-quantidade,
+body.dark-theme .realizar-inv-filtros,
+body.dark-theme .inv-kpi-card,
+body.dark-theme .realizar-inv-tabela-card,
+body.dark-theme .realizar-inv-footer,
+body.dark-theme .novo-insumo-popup,
+body.dark-theme .popup {
+    background-color: var(--tema-superficie) !important;
+    border-color: var(--tema-borda) !important;
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .ep-panel-header,
+body.dark-theme .ep-counter,
+body.dark-theme .ep-table thead,
+body.dark-theme .mp-turma-icon,
+body.dark-theme .mp-empty-status,
+body.dark-theme .mp-view-button,
+body.dark-theme .chart-placeholder,
+body.dark-theme .distribution-placeholder,
+body.dark-theme .products-placeholder,
+body.dark-theme .custom-table thead,
+body.dark-theme .products-header select,
+body.dark-theme .complete-report-btn,
+body.dark-theme .card-tabela .tabela-base thead,
+body.dark-theme .tabela-estoque th,
+body.dark-theme .tabela-movimentacoes th,
+body.dark-theme .tabela-lotes th,
+body.dark-theme .realizar-inv-tabela-card thead,
+body.dark-theme .solicitacao-detalhes,
+body.dark-theme .solicitacao-rodape,
+body.dark-theme .listaOpcoes {
+    background-color: var(--tema-hover) !important;
+    border-color: var(--tema-borda) !important;
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .ep-header h1,
+body.dark-theme .ep-panel-header h2,
+body.dark-theme .ep-info-item strong,
+body.dark-theme .ep-ingredient-name,
+body.dark-theme .ep-table th,
+body.dark-theme .ep-table td,
+body.dark-theme .ep-unit,
+body.dark-theme .ep-btn-secondary,
+body.dark-theme .ep-btn-add,
+body.dark-theme .mp-page-header h1,
+body.dark-theme .mp-section-title h2,
+body.dark-theme .mp-table th,
+body.dark-theme .mp-table td,
+body.dark-theme .mp-turma-info strong,
+body.dark-theme .mp-view-button,
+body.dark-theme .page-header h1,
+body.dark-theme .card-header h3,
+body.dark-theme .section-title h2,
+body.dark-theme .custom-table th,
+body.dark-theme .custom-table td,
+body.dark-theme .most-used-info,
+body.dark-theme .products-header select,
+body.dark-theme .complete-report-btn,
+body.dark-theme .estoque-header h1,
+body.dark-theme .indicador-card strong,
+body.dark-theme .indicador-card span,
+body.dark-theme .tabela-estoque th,
+body.dark-theme .tabela-estoque td,
+body.dark-theme .tabela-movimentacoes th,
+body.dark-theme .tabela-movimentacoes td,
+body.dark-theme .tabela-lotes th,
+body.dark-theme .tabela-lotes td,
+body.dark-theme .nome-insumo,
+body.dark-theme .movimentacoes-header h2,
+body.dark-theme .movimentacoes-header button,
+body.dark-theme .modal-titulo h2,
+body.dark-theme .modal-fechar,
+body.dark-theme .form-secao h3,
+body.dark-theme .form-campo label,
+body.dark-theme .novo-insumo-titulo,
+body.dark-theme .novo-insumo-subtitulo,
+body.dark-theme .novo-insumo-secao-titulo,
+body.dark-theme .novo-insumo-campo label,
+body.dark-theme .novo-insumo-btn-fechar,
+body.dark-theme .total-recebido-label,
+body.dark-theme .total-recebido-valor,
+body.dark-theme .campo-busca span,
+body.dark-theme .pagina-header h1,
+body.dark-theme .solicitacao-docente h3,
+body.dark-theme .data-item strong,
+body.dark-theme .topbar-centro strong,
+body.dark-theme .usuario-info strong,
+body.dark-theme .titulo-sistema h1,
+body.dark-theme .cabecalho-pagina h2,
+body.dark-theme .campo-grupo label,
+body.dark-theme .card-tabela-titulo h3,
+body.dark-theme .tabela-base th,
+body.dark-theme .tabela-base td,
+body.dark-theme .realizar-inv-header h1,
+body.dark-theme .inv-campo label,
+body.dark-theme .inv-kpi-card,
+body.dark-theme .inv-tabela th,
+body.dark-theme .inv-tabela td {
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .ep-header p,
+body.dark-theme .ep-panel-header p,
+body.dark-theme .ep-info-label,
+body.dark-theme .ep-empty,
+body.dark-theme .mp-page-header p,
+body.dark-theme .mp-section-title p,
+body.dark-theme .mp-turma-info small,
+body.dark-theme .mp-panel-footer,
+body.dark-theme .page-header p,
+body.dark-theme .chart-legend,
+body.dark-theme .placeholder-content p,
+body.dark-theme .products-placeholder p,
+body.dark-theme .placeholder-content small,
+body.dark-theme .table-empty-content p,
+body.dark-theme .table-empty-content small,
+body.dark-theme .most-used-qtd,
+body.dark-theme .estoque-header p,
+body.dark-theme .pagina-header p,
+body.dark-theme .solicitacao-docente span,
+body.dark-theme .data-item span,
+body.dark-theme .pedido-observacoes p,
+body.dark-theme .topbar-centro small,
+body.dark-theme .usuario-info small,
+body.dark-theme .cabecalho-pagina p,
+body.dark-theme .card-grupo label,
+body.dark-theme .campo-grupo label,
+body.dark-theme .tabela-vazia,
+body.dark-theme .realizar-inv-header p,
+body.dark-theme .inv-tabela-vazia {
+    color: var(--tema-texto-secundario) !important;
+}
+
+body.dark-theme .ep-info-item,
+body.dark-theme .ep-panel,
+body.dark-theme .ep-table th,
+body.dark-theme .ep-table td,
+body.dark-theme .mp-panel,
+body.dark-theme .mp-table th,
+body.dark-theme .mp-table td,
+body.dark-theme .report-card,
+body.dark-theme .custom-table th,
+body.dark-theme .custom-table td,
+body.dark-theme .card-filtro,
+body.dark-theme .card-tabela,
+body.dark-theme .tabela-base th,
+body.dark-theme .tabela-base td,
+body.dark-theme .realizar-inv-filtros,
+body.dark-theme .realizar-inv-tabela-card,
+body.dark-theme .inv-tabela th,
+body.dark-theme .inv-tabela td,
+body.dark-theme .solicitacao-rodape,
+body.dark-theme .solicitacao-detalhes,
+body.dark-theme .solicitacao-detalhes li {
+    border-color: var(--tema-borda) !important;
+}
+
+body.dark-theme .ep-table tbody tr:hover,
+body.dark-theme .mp-turma-row:hover,
+body.dark-theme .custom-table tbody tr:hover:not(:has(.table-empty-content)),
+body.dark-theme .tabela-base tbody tr:hover {
+    background-color: var(--tema-hover) !important;
+}
+
+body.dark-theme .btn-voltar-inv,
+body.dark-theme .btn-confirmar-todos,
+body.dark-theme .btn-inv-cancelar,
+body.dark-theme .btn-exportar,
+body.dark-theme .acao-btn,
+body.dark-theme .btnCancelar,
+body.dark-theme .btn-cancelar-insumo,
+body.dark-theme .btn-qtd-ajuste,
+body.dark-theme .btn-replicar,
+body.dark-theme .btn-replicar-linha,
+body.dark-theme .btn-adicionar-linha,
+body.dark-theme .controle-quantidade button,
+body.dark-theme .input-qtd-linhas,
+body.dark-theme .linha-lote input,
+body.dark-theme .linha-lote select,
+body.dark-theme .campo input,
+body.dark-theme .campo select,
+body.dark-theme .campo textarea,
+body.dark-theme .novo-insumo-campo input,
+body.dark-theme .novo-insumo-campo select,
+body.dark-theme .tabela-recebimento input,
+body.dark-theme .tabela-recebimento select {
+    background-color: var(--tema-input) !important;
+    border-color: var(--tema-borda) !important;
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .ep-quantity-input,
+body.dark-theme .ep-observation-input,
+body.dark-theme .ep-search input,
+body.dark-theme .campo-grupo input,
+body.dark-theme .campo-grupo select,
+body.dark-theme .inv-campo input,
+body.dark-theme .inv-campo select,
+body.dark-theme .input-contagem,
+body.dark-theme .input-justificativa {
+    background-color: var(--tema-input) !important;
+    border-color: var(--tema-borda) !important;
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+    color: var(--tema-texto-secundario) !important;
+}
+
+body.dark-theme .ep-btn-add,
+body.dark-theme .ep-btn-secondary,
+body.dark-theme .mp-view-button,
+body.dark-theme .btn-replicar,
+body.dark-theme .btn-adicionar-linha,
+body.dark-theme .btn-cancelar,
+body.dark-theme .btn-cancelar-insumo {
+    border-color: var(--tema-borda) !important;
+}
+
+body.dark-theme .total-recebido {
+    background-color: var(--tema-hover) !important;
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .navbar-container {
+    background-color: var(--tema-navbar) !important;
+    color: var(--tema-texto) !important;
+}
+
+/* Textos inline e componentes que injetam seus próprios estilos */
+body.dark-theme [style*="color: #111"],
+body.dark-theme [style*="color: #222"],
+body.dark-theme [style*="color: #333"],
+body.dark-theme [style*="color: #374151"],
+body.dark-theme [style*="color: #344054"],
+body.dark-theme [style*="color: #344258"],
+body.dark-theme [style*="color: #4b5563"],
+body.dark-theme [style*="color: #142d50"] {
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme [style*="color: #555"],
+body.dark-theme [style*="color: #666"],
+body.dark-theme [style*="color: #64748b"],
+body.dark-theme [style*="color: #6b7280"],
+body.dark-theme [style*="color: #788497"],
+body.dark-theme [style*="color: #94a3b8"] {
+    color: var(--tema-texto-secundario) !important;
+}
+
+body.dark-theme .agenda-stat-card,
+body.dark-theme .agenda-filtros-card,
+body.dark-theme .acoes-pedido-card,
+body.dark-theme .acoes-rapidas-card,
+body.dark-theme .info-pedido-card,
+body.dark-theme .movimentacoes-recentes-card,
+body.dark-theme .movimentacoes-card,
+body.dark-theme .produtos-card,
+body.dark-theme .estoque-card {
+    background-color: var(--tema-superficie) !important;
+    border-color: var(--tema-borda) !important;
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .agenda-stat-label,
+body.dark-theme .agenda-stat-valor,
+body.dark-theme .agenda-resumo-grid,
+body.dark-theme .agenda-filtros-card label,
+body.dark-theme .agenda-page-wrapper td,
+body.dark-theme .acoes-pedido-card h3,
+body.dark-theme .acao-pedido-texto,
+body.dark-theme .acoes-rapidas-card h2,
+body.dark-theme .acao-subtitle,
+body.dark-theme .info-pedido-header h2,
+body.dark-theme .info-label,
+body.dark-theme .info-obs-label,
+body.dark-theme .info-obs-box,
+body.dark-theme .info-valor-box,
+body.dark-theme .movimentacoes-recentes-card h2,
+body.dark-theme .responsavel-nome,
+body.dark-theme .produtos-titulo,
+body.dark-theme .produto-nome,
+body.dark-theme .produto-qtd,
+body.dark-theme .btn-relatorio,
+body.dark-theme .movimentacoes-card h2,
+body.dark-theme .movimentacoes-card .tabela-cabecalho th,
+body.dark-theme .movimentacoes-card .tabela-celula,
+body.dark-theme .btn-ver-todas,
+body.dark-theme .estoque-title-group h2,
+body.dark-theme .estoque-card .tabela-estoque-cabecalho th,
+body.dark-theme .estoque-card .tabela-estoque-celula,
+body.dark-theme .turma-select-selected span:not(.turma-arrow) {
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .agenda-stat-label,
+body.dark-theme .acao-subtitle,
+body.dark-theme .info-obs-label {
+    color: var(--tema-texto-secundario) !important;
+}
+
+body.dark-theme .agenda-dias-lista .agenda-dia-badge,
+body.dark-theme .agenda-situacao-andamento,
+body.dark-theme .agenda-situacao-agendada,
+body.dark-theme .agenda-situacao-concluida {
+    background-color: var(--tema-hover) !important;
+    border-color: var(--tema-borda) !important;
+}
+
+body.dark-theme .agenda-situacao-andamento,
+body.dark-theme .status-normal {
+    color: #86efac !important;
+}
+
+body.dark-theme .agenda-situacao-agendada,
+body.dark-theme .agenda-dias-lista .agenda-dia-badge {
+    color: #93c5fd !important;
+}
+
+body.dark-theme .agenda-situacao-concluida {
+    color: var(--tema-texto-secundario) !important;
+}
+
+body.dark-theme #stat-andamento {
+    color: #86efac !important;
+}
+
+body.dark-theme #stat-agendadas {
+    color: #93c5fd !important;
+}
+
+body.dark-theme #stat-concluidas {
+    color: var(--tema-texto-secundario) !important;
+}
+
+body.dark-theme .acoes-rapidas-card .btn-verde {
+    background-color: #1d3828 !important;
+}
+
+body.dark-theme .acoes-rapidas-card .btn-laranja {
+    background-color: #3b2d1f !important;
+}
+
+body.dark-theme .acoes-rapidas-card .btn-azul {
+    background-color: #1e3150 !important;
+}
+
+body.dark-theme .acoes-rapidas-card .acao-title {
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .info-valor-box,
+body.dark-theme .info-obs-box,
+body.dark-theme .produtos-card .produto-qtd,
+body.dark-theme .produtos-card .filtro-semana,
+body.dark-theme .produtos-card .btn-relatorio,
+body.dark-theme .movimentacoes-card .tabela-cabecalho,
+body.dark-theme .movimentacoes-card .tabela-linha,
+body.dark-theme .movimentacoes-card .btn-ver-todas,
+body.dark-theme .estoque-card .tabela-estoque-cabecalho,
+body.dark-theme .dia-semana-opcao {
+    background-color: var(--tema-hover) !important;
+    border-color: var(--tema-borda) !important;
+}
+
+body.dark-theme .info-valor-box,
+body.dark-theme .info-obs-box,
+body.dark-theme .produtos-card .filtro-semana,
+body.dark-theme .produtos-card .btn-relatorio,
+body.dark-theme .movimentacoes-card .btn-ver-todas,
+body.dark-theme .dia-semana-opcao {
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .acao-pedido-btn {
+    background-color: var(--tema-hover) !important;
+    border-color: var(--tema-borda) !important;
+}
+
+body.dark-theme .alerta-item {
+    background-color: var(--tema-hover) !important;
+    border-color: var(--tema-borda) !important;
+}
+
+body.dark-theme .dia-semana-opcao.selecionado {
+    background-color: #1e3150 !important;
+    border-color: #3b82f6 !important;
+    color: #bfdbfe !important;
+}
+
+body.dark-theme .tipo-badge.tipo-turma {
+    color: #93c5fd !important;
+}
+
+body.dark-theme .tipo-badge.tipo-curso {
+    color: #86efac !important;
+}
+
+body.dark-theme .movimentacoes-card [style*="color: #16a34a"] {
+    color: #86efac !important;
+}
+
+body.dark-theme .movimentacoes-card [style*="color: #dc2626"] {
+    color: #fca5a5 !important;
+}
+
+body.dark-theme .movimentacoes-card [style*="color: #ea580c"] {
+    color: #fdba74 !important;
+}
+
+body.dark-theme .movimentacoes-card [style*="background-color: #dcfce7"],
+body.dark-theme .movimentacoes-card [style*="background-color: #fee2e2"],
+body.dark-theme .movimentacoes-card [style*="background-color: #ffedd5"] {
+    background-color: var(--tema-hover) !important;
+}
+
+body.dark-theme .popup .headerText h2,
+body.dark-theme .popup .headerText a,
+body.dark-theme .popup .headerText p,
+body.dark-theme .popup .campo label,
+body.dark-theme .popup .btnFechar,
+body.dark-theme .popup .btnCancelar,
+body.dark-theme .modal-titulo p {
+    color: var(--tema-texto) !important;
+}
+
+body.dark-theme .popup .headerText a,
+body.dark-theme .popup .headerText p,
+body.dark-theme .popup .btnFechar,
+body.dark-theme .modal-titulo p {
+    color: var(--tema-texto-secundario) !important;
+}
+
+body.dark-theme .popup .aviso {
+    background-color: #1e3150 !important;
+    border-color: #334e73 !important;
+    color: #bfdbfe !important;
+}
+
+body.dark-theme .popup .campo input.saldoAtual {
+    background-color: var(--tema-hover) !important;
+    color: var(--tema-texto-secundario) !important;
+}
+
+body.dark-theme .estoque-card .status-normal,
+body.dark-theme .status-badge.normal,
+body.dark-theme .sit-concluido,
+body.dark-theme .inv-pill-green {
+    background-color: #1d3828 !important;
+    border-color: #315d3d !important;
+    color: #86efac !important;
+}
+
+body.dark-theme .estoque-card .status-alerta,
+body.dark-theme .status-badge.abaixo,
+body.dark-theme .inv-pill-yellow {
+    background-color: #3b2d1f !important;
+    border-color: #644a2d !important;
+    color: #fdba74 !important;
+}
+
+body.dark-theme .estoque-card .status-vazio,
+body.dark-theme .status-badge.vazio,
+body.dark-theme .sit-divergente {
+    background-color: #451e26 !important;
+    border-color: #6b2e39 !important;
+    color: #fca5a5 !important;
+}
+
+body.dark-theme .inv-pill-green,
+body.dark-theme .sit-concluido,
+body.dark-theme .status-pendente,
+body.dark-theme .status-concluido,
+body.dark-theme .status-em-andamento,
+body.dark-theme .periodo-badge {
+    border-color: var(--tema-borda) !important;
+}
+
+body.dark-theme .status-pendente,
+body.dark-theme .periodo-badge {
+    background-color: #1e3150 !important;
+    color: #93c5fd !important;
+}
+
+body.dark-theme .status-em-andamento {
+    background-color: #3b2d1f !important;
+    color: #fdba74 !important;
+}
+
+body.dark-theme .status-concluido {
+    background-color: #1d3828 !important;
+    color: #86efac !important;
+}
+
+body.dark-theme .sit-pendente,
+body.dark-theme .agenda-situacao-concluida {
+    background-color: var(--tema-hover) !important;
+    color: var(--tema-texto-secundario) !important;
+}
+
+body.dark-theme .dif-positiva,
+body.dark-theme .quantidade-entrada {
+    color: #86efac !important;
+}
+
+body.dark-theme .dif-negativa,
+body.dark-theme .quantidade-saida {
+    color: #fca5a5 !important;
+}
+
+body.dark-theme .mov-entrada {
+    color: #86efac !important;
+}
+
+body.dark-theme .mov-descarte {
+    color: #fdba74 !important;
+}
+
+body.dark-theme .mov-saida {
+    color: #fca5a5 !important;
+}
+
+body.dark-theme .badge-mov.mov-entrada {
+    background-color: #1d3828 !important;
+    color: #86efac !important;
+}
+
+body.dark-theme .badge-mov.mov-saida {
+    background-color: #451e26 !important;
+    color: #fca5a5 !important;
+}
+
+body.dark-theme .badge-mov.mov-descarte {
+    background-color: #3b2d1f !important;
+    color: #fdba74 !important;
+}
+
+html[data-theme="dark"] img[src*="/adicionar-usuário.png"],
+html[data-theme="dark"] img[src*="/adicionar.caixa.png"],
+html[data-theme="dark"] img[src*="/balanca.png"],
+html[data-theme="dark"] img[src*="/barras.png"],
+html[data-theme="dark"] img[src*="/caixa_preta.png"],
+html[data-theme="dark"] img[src*="/calendario.png"],
+html[data-theme="dark"] img[src*="/carrinho.png"],
+html[data-theme="dark"] img[src*="/carrinho_deposito.png"],
+html[data-theme="dark"] img[src*="/docente.png"],
+html[data-theme="dark"] img[src*="/garrafa.png"],
+html[data-theme="dark"] img[src*="/grupo-auxiliar.png"],
+html[data-theme="dark"] img[src*="/icons8-clipboard-50.png"],
+html[data-theme="dark"] img[src*="/icons8-graph-axes-24.png"],
+html[data-theme="dark"] img[src*="/icons8-home-50.png"],
+html[data-theme="dark"] img[src*="/icons8-shopping-cart-50.png"],
+html[data-theme="dark"] img[src*="/inbox.exit.png"],
+html[data-theme="dark"] img[src*="/inbox.png"],
+html[data-theme="dark"] img[src*="/latas.png"],
+html[data-theme="dark"] img[src*="/lixeira.png"],
+html[data-theme="dark"] img[src*="/logo-SENAC.png"],
+html[data-theme="dark"] img[src*="/lupa.png"],
+html[data-theme="dark"] img[src*="/maco.png"],
+html[data-theme="dark"] img[src*="/peso.png"],
+html[data-theme="dark"] img[src*="/vidro.png"] {
+    filter: brightness(0) invert(1) !important;
+}
+
+html[data-theme="dark"] .sidebar button img[src*="/estoque.png"] {
+    filter: invert(1) !important;
+}

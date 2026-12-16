@@ -1,3 +1,9 @@
+const temaSalvo = localStorage.getItem('tema-aplicacao') === 'dark'
+    ? 'dark'
+    : 'light';
+document.documentElement.setAttribute('data-theme', temaSalvo);
+document.body.classList.toggle('dark-theme', temaSalvo === 'dark');
+
 const hashParams = new URLSearchParams(window.location.hash.substring(1));
 const accessToken = hashParams.get('access_token');
 

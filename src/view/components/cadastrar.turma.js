@@ -215,6 +215,7 @@ function criarTelaCadastroTurmaCurso() {
     const checkboxesDias = [];
     opcoesDias.forEach((dia) => {
         const labelCheck = document.createElement('label');
+        labelCheck.className = 'dia-semana-opcao';
         labelCheck.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; cursor: pointer; font-size: 13px; font-weight: 600; color: #374151; user-select: none;';
 
         const checkbox = document.createElement('input');
@@ -223,6 +224,7 @@ function criarTelaCadastroTurmaCurso() {
         checkbox.style.cursor = 'pointer';
 
         checkbox.addEventListener('change', () => {
+            labelCheck.classList.toggle('selecionado', checkbox.checked);
             labelCheck.style.background = checkbox.checked ? '#eff6ff' : '#f9fafb';
             labelCheck.style.borderColor = checkbox.checked ? '#2563eb' : '#d1d5db';
             labelCheck.style.color = checkbox.checked ? '#1d4ed8' : '#374151';
@@ -266,6 +268,7 @@ function criarTelaCadastroTurmaCurso() {
     function resetarCheckboxesDias(diasSelecionados = []) {
         checkboxesDias.forEach(({ checkbox, labelCheck }) => {
             checkbox.checked = diasSelecionados.includes(checkbox.value);
+            labelCheck.classList.toggle('selecionado', checkbox.checked);
             labelCheck.style.background = checkbox.checked ? '#eff6ff' : '#f9fafb';
             labelCheck.style.borderColor = checkbox.checked ? '#2563eb' : '#d1d5db';
             labelCheck.style.color = checkbox.checked ? '#1d4ed8' : '#374151';
@@ -492,6 +495,7 @@ function criarTelaCadastroTurmaCurso() {
 
             const tdTipo = document.createElement('td');
             const badgeTipo = document.createElement('strong');
+            badgeTipo.className = `tipo-badge ${item.tipo === 'Turma' ? 'tipo-turma' : 'tipo-curso'}`;
             badgeTipo.textContent = item.tipo;
             badgeTipo.style.color = item.tipo === 'Turma' ? '#0066ff' : '#16a34a';
             tdTipo.appendChild(badgeTipo);

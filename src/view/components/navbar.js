@@ -1,3 +1,4 @@
+
 function criarNavbar() {
   const navbar = document.createElement('header');
   navbar.className = 'navbar-container';
@@ -28,6 +29,18 @@ function criarNavbar() {
 
     <!-- Lado Direito: Perfil do Utilizador -->
     <div class="navbar-right">
+
+      <!-- NOVO: Botão de alternância de tema -->
+      <button
+        class="navbar-theme-btn"
+        id="navbar-theme-btn"
+        type="button"
+        title="Ativar tema escuro"
+        aria-label="Ativar tema escuro"
+      >
+        <span class="theme-icon">🌙</span>
+      </button>
+
       <div class="navbar-user-icon-box">
         <img src="/public/assets/icone.png" alt="Utilizador" class="navbar-user-img" />
       </div>
@@ -40,6 +53,86 @@ function criarNavbar() {
 
   return navbar;
 }
+
+
+// ============================================
+// NOVO: CONTROLE GLOBAL DE TEMA
+// ============================================
+
+const CHAVE_TEMA = 'tema-aplicacao';
+
+function atualizarTemaVisual(tema) {
+  document.documentElement.setAttribute('data-theme', tema);
+
+  if (document.body) {
+    document.body.classList.toggle('dark-theme', tema === 'dark');
+  }
+
+  atualizarIconeTema(tema);
+}
+
+// Aplica o tema escolhido
+function aplicarTema(tema) {
+
+  localStorage.setItem(CHAVE_TEMA, tema);
+
+  atualizarTemaVisual(tema);
+}
+
+// Atualiza o ícone do botão
+function atualizarIconeTema(tema) {
+
+  document.querySelectorAll('.navbar-theme-btn').forEach(botao => {
+
+    const icone = botao.querySelector('.theme-icon');
+
+    if (icone) {
+      icone.textContent = tema === 'dark' ? '☀️' : '🌙';
+    }
+
+    botao.title = tema === 'dark'
+      ? 'Ativar tema claro'
+      : 'Ativar tema escuro';
+
+    botao.setAttribute('aria-label', botao.title);
+
+  });
+}
+
+// Alterna entre os temas
+function alternarTema() {
+
+  const temaAtual = document.documentElement.getAttribute('data-theme');
+
+  const novoTema = temaAtual === 'dark' ? 'light' : 'dark';
+
+  aplicarTema(novoTema);
+}
+
+// Carrega o tema salvo
+function carregarTema() {
+
+  const temaSalvo = localStorage.getItem(CHAVE_TEMA) === 'dark'
+    ? 'dark'
+    : 'light';
+
+  atualizarTemaVisual(temaSalvo);
+}
+
+// Disponibiliza as funções globalmente
+window.aplicarTema = aplicarTema;
+window.alternarTema = alternarTema;
+
+
+// Sincroniza o tema entre abas
+window.addEventListener('storage', (evento) => {
+
+  if (evento.key === CHAVE_TEMA && evento.newValue) {
+    atualizarTemaVisual(evento.newValue === 'dark' ? 'dark' : 'light');
+  }
+
+});
+
 
 // Função para atualizar data e hora (sem segundos)
 function atualizarDataHora() {
@@ -108,10 +201,21 @@ async function carregarDadosUsuarioNavbar() {
 
 // Inicialização da Navbar
 document.addEventListener("DOMContentLoaded", () => {
+
+  // NOVO: Carrega o tema salvo
+  carregarTema();
+
   document.body.insertBefore(
     criarNavbar(),
     document.body.firstChild
   );
+
+  // NOVO: Configura o botão de tema
+  const botaoTema = document.getElementById('navbar-theme-btn');
+
+  if (botaoTema) {
+    botaoTema.addEventListener('click', alternarTema);
+  }
 
   atualizarDataHora();
   setInterval(atualizarDataHora, 1000);
