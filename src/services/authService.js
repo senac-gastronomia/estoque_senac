@@ -183,6 +183,16 @@ class AuthService {
             num_registro: usuarioDb.num_registro,
         };
     }
+    static async buscarPorIdUsuario(id_usuario) {
+        const { data, error } = await connAdmin
+            .from("usuario")
+            .select("*")
+            .eq("id_usuario", id_usuario)
+            .maybeSingle();
+
+        if (error) throw error;
+        return data;
+    }
 }
 
 export default AuthService;
