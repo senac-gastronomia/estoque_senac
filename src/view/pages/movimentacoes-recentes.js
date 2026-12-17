@@ -1,6 +1,6 @@
-import { criarKpisMovimentacao } from "../components/kpis.movimentacao.js";
-import { criarFiltrosMovimentacao } from "../components/filtros.movimentacao.js";
-import { criarHistoricoMovimentacoesTabela } from "../components/historico.movimentacoes.tabela.js";
+import { criarKpisMovimentacao } from "/src/view/components/kpis.movimentacao.js";
+import { criarFiltrosMovimentacao } from "/src/view/components/filtros.movimentacao.js";
+import { criarHistoricoMovimentacoesTabela } from "/src/view/components/historico.movimentacoes.tabela.js";
 
 const DADOS_MOVIMENTACOES = [
     { dataHora: '15/12/2026 18:42', tipo: 'Entrada', insumo: 'Farinha de Trigo Tipo 1', categoria: 'Secos', quantidade: 50, unidade: 'kg', local: 'Despensa Central', motivo: 'Recebimento Fornecedor - NF #4412', responsavel: 'Gustavo Busch' },
@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!document.querySelector('link[href*="movimentacoesRecentes.css"]')) {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = '../view/css/movimentacoesRecentes.css';
+        link.href = '/src/view/css/movimentacoesRecentes.css';
         document.head.appendChild(link);
     }
 

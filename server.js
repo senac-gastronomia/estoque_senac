@@ -17,6 +17,7 @@ import categoriaRoutes from './src/routes/categoriaRoutes.js';
 import localArmazenamentoRoutes from "./src/routes/localArmazenamentoRoutes.js";
 import relatorioRoutes from './src/routes/relatorioRoutes.js';
 import inventarioRoutes from "./src/routes/inventarioRoutes.js";
+import movimentacoesRoutes from './src/routes/movimentacoesRoutes.js';
 
 
 
@@ -67,6 +68,7 @@ app.use(categoriaRoutes);
 app.use(localArmazenamentoRoutes);
 app.use(relatorioRoutes);
 app.use(inventarioRoutes);
+app.use(movimentacoesRoutes);
 
 
 app.get("/src/controllers/EstoqueController.js", (req, res) => {

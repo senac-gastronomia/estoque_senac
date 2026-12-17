@@ -1,6 +1,7 @@
 const menuItems = [
   { icon: '/public/assets/icons8-home-50.png', alt: 'Home Icon', text: 'Dashboard', className: 'btn-dashboard', url: '/src/view/auxiliar.dashboard.html' },
   { icon: '/public/assets/estoque.png', alt: 'Estoque Icon', text: 'Estoque', className: '', url: 'estoque.html' },
+  { icon: '/public/assets/transferir.png', alt: 'Movimentações Icon', text: 'Movimentações', className: '', url: '/movimentacoes-recentes' },
   { icon: '/public/assets/adicionar.caixa.png', alt: 'Adicionar Caixa Icon', text: 'Adicionar Produto', className: '', url: 'cadastro.produto.html' },
   { icon: '/public/assets/carrinho_deposito.png', alt: 'Inventario Icon', text: 'Inventário', className: '', url: 'InventarioEstoque.html' },
   { icon: '/public/assets/icons8-clipboard-50.png', alt: 'Solicitacoes Icon', text: 'Solicitações', className: '', url: '/src/view/solicitacoes-cozinha.html' },
