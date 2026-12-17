@@ -264,3 +264,29 @@ html,
         }
     }
 }
+body.dark-theme,
+body.dark-theme #app {
+    background-color: #171a21;
+}
+
+body.dark-theme .containerLeft,
+body.dark-theme .estoqueCard {
+    background-color: #242832;
+    border-color: #3b414d;
+    color: #f1f1f1;
+}
+
+body.dark-theme .logoSenacContainer p,
+body.dark-theme .suportContainer b,
+body.dark-theme .suportContainer p {
+    color: #d3d7df;
+}
+
+body.dark-theme .estoqueCard p,
+body.dark-theme .containerLeft .textLogoB {
+    color: #f1f1f1;
+}
+
+html[data-theme="dark"] img[src*="/caixa_preta.png"] {
+    filter: brightness(0) invert(1);
+}

@@ -169,4 +169,17 @@
     .sidebar-footer {
         display: none !important;
     }
+
+    html[data-theme="dark"] .sidebar button>span {
+        background-color: #171a21 !important;
+        background-image: none !important;
+    }
+}
+
+html[data-theme="dark"] .sidebar button>span {
+    background-image: linear-gradient(to right, #171a21 45px, transparent 45px) !important;
+}
+
+html[data-theme="dark"] .sidebar button img {
+    background-color: transparent !important;
 }
