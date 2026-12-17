@@ -26,13 +26,21 @@ function criarCampoSaida(labelTexto, inputEl, obrigatorio = false) {
     return wrapper;
 }
 
-function criarCardResumoSaida(classeExtra, iconeTexto, rotuloTexto) {
+function criarCardResumoSaida(classeExtra, iconeValor, rotuloTexto) {
     const card = document.createElement('div');
     card.className = `saida-resumo-card ${classeExtra || ''}`.trim();
 
-    const icone = document.createElement('span');
-    icone.className = 'saida-resumo-icone';
-    icone.textContent = iconeTexto;
+    let icone;
+    if (iconeValor.endsWith('.png')) {
+        icone = document.createElement('img');
+        icone.src = iconeValor;
+        icone.alt = rotuloTexto;
+        icone.className = 'saida-resumo-icone-img';
+    } else {
+        icone = document.createElement('span');
+        icone.className = 'saida-resumo-icone';
+        icone.textContent = iconeValor;
+    }
 
     const info = document.createElement('div');
     const label = document.createElement('div');
@@ -59,9 +67,9 @@ export const renderRegistrarSaida = (insumo = {}) => {
     const unidade = insumo.unidade_medida || 'kg';
 
     const lotesPadrao = [
-        { marca: 'Dona Benta', lote: 'FT001', validade: '20/01/2027', local: 'Despensa 01', disponivel: 5, selecionado: true, retirar: 5 },
-        { marca: 'Renata', lote: 'FT002', validade: '15/03/2027', local: 'Despensa 02', disponivel: 5, selecionado: false, retirar: 2 },
-        { marca: 'Renata', lote: 'FT003', validade: '20/06/2027', local: 'Despensa 02', disponivel: 5, selecionado: false, retirar: 0 }
+        { marca: 'Dona Benta', validade: '20/01/2027', local: 'Despensa 01', disponivel: 5, selecionado: true, retirar: 5 },
+        { marca: 'Renata', validade: '15/03/2027', local: 'Despensa 02', disponivel: 5, selecionado: false, retirar: 2 },
+        { marca: 'Renata', validade: '20/06/2027', local: 'Despensa 02', disponivel: 5, selecionado: false, retirar: 0 }
     ];
 
     const itensDisponiveis = Array.isArray(insumo.itens) && insumo.itens.length > 0
@@ -122,9 +130,10 @@ export const renderRegistrarSaida = (insumo = {}) => {
     const bannerEsq = document.createElement('div');
     bannerEsq.className = 'saida-insumo-esq';
 
-    const bannerIcone = document.createElement('span');
-    bannerIcone.className = 'saida-insumo-icone';
-    bannerIcone.textContent = '📦';
+    const bannerIcone = document.createElement('img');
+    bannerIcone.src = '/public/assets/caixa.png';
+    bannerIcone.alt = 'Insumo';
+    bannerIcone.className = 'saida-insumo-icone-img';
 
     const bannerTextos = document.createElement('div');
     const bannerNome = document.createElement('div');
@@ -178,7 +187,6 @@ export const renderRegistrarSaida = (insumo = {}) => {
     [
         { texto: 'Selecionar', classe: 'col-centro' },
         { texto: 'Marca', classe: '' },
-        { texto: 'Lote', classe: '' },
         { texto: 'Validade', classe: '' },
         { texto: 'Local', classe: '' },
         { texto: `Disponível (${unidade})`, classe: 'col-direita' },
@@ -210,9 +218,6 @@ export const renderRegistrarSaida = (insumo = {}) => {
         const tdMarca = document.createElement('td');
         tdMarca.textContent = item.marca || '';
 
-        const tdLote = document.createElement('td');
-        tdLote.textContent = item.lote || '';
-
         const tdValidade = document.createElement('td');
         tdValidade.textContent = item.validade || '';
 
@@ -236,7 +241,6 @@ export const renderRegistrarSaida = (insumo = {}) => {
 
         tr.appendChild(tdSel);
         tr.appendChild(tdMarca);
-        tr.appendChild(tdLote);
         tr.appendChild(tdValidade);
         tr.appendChild(tdLocal);
         tr.appendChild(tdDisp);
@@ -299,7 +303,7 @@ export const renderRegistrarSaida = (insumo = {}) => {
     resumoGrid.className = 'saida-resumo-grid';
 
     const cardRetirar = criarCardResumoSaida('total-retirar', '➔', 'Total a retirar');
-    const cardFinal = criarCardResumoSaida('saldo-final', '📚', 'Saldo final');
+    const cardFinal = criarCardResumoSaida('saldo-final', '/public/assets/caixa.png', 'Saldo final');
 
     resumoGrid.appendChild(cardRetirar.card);
     resumoGrid.appendChild(cardFinal.card);
@@ -381,7 +385,6 @@ export const renderRegistrarSaida = (insumo = {}) => {
             .filter(({ checkbox, inputRetirar }) => checkbox.checked && (parseFloat(inputRetirar.value) || 0) > 0)
             .map(({ item, inputRetirar }) => ({
                 marca: item.marca,
-                lote: item.lote,
                 validade: item.validade,
                 local: item.local,
                 quantidade_retirada: Number(inputRetirar.value)

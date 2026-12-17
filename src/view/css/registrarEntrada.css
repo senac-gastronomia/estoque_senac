@@ -387,6 +387,15 @@
     cursor: pointer;
 }
 
+.insumo-resumo-icone-img,
+.entrada-saldo-icone-img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
 @media (max-width: 700px) {
     .entrada-grid-2,
     .entrada-saldos-grid {

@@ -15,7 +15,9 @@ export function ModalNovoInsumo() {
 
                     <div class="modal-titulo">
 
-                        <span class="modal-icone">▱</span>
+                       <span class="modal-icone">
+    <img src="/public/assets/caixa.png" alt="Novo insumo" class="modal-icone-img">
+</span>
 
                         <div>
                             <h2 id="titulo-modal">Novo insumo</h2>
@@ -198,7 +200,7 @@ export function ModalNovoInsumo() {
 
                             <div class="total-recebido">
 
-                                <span>▱</span>
+                                <img src="/public/assets/caixa.png" alt="Total recebido" class="total-recebido-img">
 
                                 <div>
                                     <small>Total recebido</small>
@@ -217,7 +219,6 @@ export function ModalNovoInsumo() {
                                     <tr>
                                         <th>#</th>
                                         <th>Marca <span>*</span></th>
-                                        <th>Lote <span>*</span></th>
                                         <th>Validade <span>*</span></th>
                                         <th>Quantidade <span>*</span></th>
                                         <th>Local de armazenamento <span>*</span></th>
@@ -239,15 +240,6 @@ export function ModalNovoInsumo() {
                                                     type="text"
                                                     class="lote-marca"
                                                     value="${numero === 3 ? "Garoto" : "Nestlé"}"
-                                                    required
-                                                >
-                                            </td>
-
-                                            <td>
-                                                <input
-                                                    type="text"
-                                                    class="lote-codigo"
-                                                    value="${numero === 3 ? "GT001" : `CH00${numero}`}"
                                                     required
                                                 >
                                             </td>

@@ -79,7 +79,7 @@
     opacity: 0.85 !important;
 }
 
-.sidebar button.btn-dashboard {
+.sidebar button.active {
     background-color: #f39c12 !important;
 }
 

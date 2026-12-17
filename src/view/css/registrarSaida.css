@@ -320,7 +320,17 @@
     cursor: pointer;
 }
 
+.saida-insumo-icone-img,
+.saida-resumo-icone-img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
 @media (max-width: 720px) {
+
     .saida-grid-3,
     .saida-resumo-grid {
         grid-template-columns: 1fr;

@@ -329,8 +329,16 @@
 }
 
 @media (max-width: 700px) {
+
     .novo-insumo-grid-2,
     .novo-insumo-grid-3 {
         grid-template-columns: 1fr;
     }
+}
+
+.novo-insumo-icone-img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
 }

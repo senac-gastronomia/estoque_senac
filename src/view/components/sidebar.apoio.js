@@ -25,6 +25,18 @@ menuItems.forEach(item => {
   const button = document.createElement('button');
   if (item.className) button.className = item.className;
 
+  if (item.url) {
+    const paginaAtual = window.location.pathname.split('/').pop().toLowerCase();
+    const paginaItem = item.url.split('/').pop().toLowerCase();
+
+    if (
+      window.location.pathname === item.url ||
+      (paginaItem && paginaAtual === paginaItem)
+    ) {
+      button.classList.add('active');
+    }
+  }
+
   button.addEventListener('click', () => {
     if (item.url) {
       window.location.href = item.url;

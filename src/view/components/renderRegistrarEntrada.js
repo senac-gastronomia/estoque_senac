@@ -26,13 +26,21 @@ function criarCampoEntrada(labelTexto, inputEl, obrigatorio = false) {
     return wrapper;
 }
 
-function criarCardSaldo(classeExtra, iconeTexto, rotuloTexto) {
+function criarCardSaldo(classeExtra, iconeValor, rotuloTexto) {
     const card = document.createElement('div');
     card.className = `entrada-saldo-card ${classeExtra || ''}`.trim();
 
-    const icone = document.createElement('span');
-    icone.className = 'entrada-saldo-icone';
-    icone.textContent = iconeTexto;
+    let icone;
+    if (iconeValor.endsWith('.png')) {
+        icone = document.createElement('img');
+        icone.src = iconeValor;
+        icone.alt = rotuloTexto;
+        icone.className = 'entrada-saldo-icone-img';
+    } else {
+        icone = document.createElement('span');
+        icone.className = 'entrada-saldo-icone';
+        icone.textContent = iconeValor;
+    }
 
     const info = document.createElement('div');
     const label = document.createElement('div');
@@ -108,9 +116,10 @@ export const renderRegistrarEntrada = (insumo = {}) => {
     const resumoEsq = document.createElement('div');
     resumoEsq.className = 'insumo-resumo-esq';
 
-    const resumoIcone = document.createElement('span');
-    resumoIcone.className = 'insumo-resumo-icone';
-    resumoIcone.textContent = '📦';
+    const resumoIcone = document.createElement('img');
+    resumoIcone.src = '/public/assets/caixa.png';
+    resumoIcone.alt = 'Insumo';
+    resumoIcone.className = 'insumo-resumo-icone-img';
 
     const resumoTextos = document.createElement('div');
     const resumoNome = document.createElement('div');
@@ -219,7 +228,6 @@ export const renderRegistrarEntrada = (insumo = {}) => {
     [
         { texto: '#', centro: true },
         { texto: 'Marca *', centro: false },
-        { texto: 'Lote *', centro: false },
         { texto: 'Validade *', centro: false },
         { texto: `Quantidade (${unidade}) *`, centro: false },
         { texto: 'Local de armazenamento *', centro: false },
@@ -278,9 +286,9 @@ export const renderRegistrarEntrada = (insumo = {}) => {
     const saldosGrid = document.createElement('div');
     saldosGrid.className = 'entrada-saldos-grid';
 
-    const cardAnterior = criarCardSaldo('', '📚', 'Saldo anterior');
+    const cardAnterior = criarCardSaldo('', '/public/assets/caixa.png', 'Saldo anterior');
     const cardEntrada = criarCardSaldo('total-entrada', '➔', 'Entrada total');
-    const cardFinal = criarCardSaldo('saldo-final', '📦', 'Saldo final');
+    const cardFinal = criarCardSaldo('saldo-final', '/public/assets/caixa.png', 'Saldo final');
 
     cardAnterior.valorEl.textContent = `${saldoAtual} ${unidade}`;
     cardEntrada.valorEl.textContent = `+ 0,000 ${unidade}`;
@@ -351,15 +359,6 @@ export const renderRegistrarEntrada = (insumo = {}) => {
         inputMarca.value = dados.marca || '';
         tdMarca.appendChild(inputMarca);
 
-        const tdLote = document.createElement('td');
-        const inputLote = document.createElement('input');
-        inputLote.type = 'text';
-        inputLote.className = 'entrada-item-lote';
-        inputLote.required = true;
-        inputLote.placeholder = 'Lote';
-        inputLote.value = dados.lote || '';
-        tdLote.appendChild(inputLote);
-
         const tdValidade = document.createElement('td');
         const inputValidade = document.createElement('input');
         inputValidade.type = 'date';
@@ -411,7 +410,6 @@ export const renderRegistrarEntrada = (insumo = {}) => {
 
         tr.appendChild(tdIdx);
         tr.appendChild(tdMarca);
-        tr.appendChild(tdLote);
         tr.appendChild(tdValidade);
         tr.appendChild(tdQtd);
         tr.appendChild(tdLocal);
@@ -437,7 +435,6 @@ export const renderRegistrarEntrada = (insumo = {}) => {
         if (!primeira) return;
         criarLinha({
             marca: primeira.querySelector('.entrada-item-marca').value,
-            lote: primeira.querySelector('.entrada-item-lote').value,
             validade: primeira.querySelector('.entrada-item-validade').value,
             quantidade: primeira.querySelector('.entrada-item-qtd').value,
             local: primeira.querySelector('.entrada-item-local').value
@@ -464,7 +461,6 @@ export const renderRegistrarEntrada = (insumo = {}) => {
 
         const itens = [...tbody.querySelectorAll('tr')].map((tr) => ({
             marca: tr.querySelector('.entrada-item-marca').value.trim(),
-            lote: tr.querySelector('.entrada-item-lote').value.trim(),
             validade: tr.querySelector('.entrada-item-validade').value,
             quantidade: Number(tr.querySelector('.entrada-item-qtd').value),
             local_armazenamento: tr.querySelector('.entrada-item-local').value

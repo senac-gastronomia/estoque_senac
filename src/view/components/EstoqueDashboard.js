@@ -56,7 +56,7 @@ export function EstoqueDashboard({
 
             </header>
 
-            <sec<section class="estoque-indicadores">
+            <section class="estoque-indicadores">
 
                 <article class="indicador-card">
 
@@ -198,18 +198,24 @@ export function EstoqueDashboard({
                                         <button
                                             type="button"
                                             class="acao-btn editar"
+                                            data-action="editar-insumo"
+                                            data-id="${item.id_insumo ?? item.id ?? item.nome}"
                                             title="Editar insumo"
                                         >✎</button>
 
                                         <button
                                             type="button"
                                             class="acao-btn entrada"
+                                            data-action="registrar-entrada"
+                                            data-id="${item.id_insumo ?? item.id ?? item.nome}"
                                             title="Registrar entrada"
                                         >↪</button>
 
                                         <button
                                             type="button"
                                             class="acao-btn saida"
+                                            data-action="registrar-saida"
+                                            data-id="${item.id_insumo ?? item.id ?? item.nome}"
                                             title="Registrar saída"
                                         >➜</button>
 

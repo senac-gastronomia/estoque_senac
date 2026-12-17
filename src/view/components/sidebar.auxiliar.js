@@ -1,8 +1,7 @@
 const menuItems = [
   { icon: '/public/assets/icons8-home-50.png', alt: 'Home Icon', text: 'Dashboard', className: 'btn-dashboard', url: '/src/view/auxiliar.dashboard.html' },
   { icon: '/public/assets/estoque.png', alt: 'Estoque Icon', text: 'Estoque', className: '', url: 'estoque.html' },
-  { icon: '/public/assets/transferir.png', alt: 'Movimentações Icon', text: 'Movimentações', className: '', url: '/movimentacoes-recentes' },
-  { icon: '/public/assets/adicionar.caixa.png', alt: 'Adicionar Caixa Icon', text: 'Adicionar Produto', className: '', url: 'cadastro.produto.html' },
+  { icon: '/public/assets/transferir.preto.png', alt: 'Movimentações Icon', text: 'Movimentações', className: '', url: '/movimentacoes-recentes' },
   { icon: '/public/assets/carrinho_deposito.png', alt: 'Inventario Icon', text: 'Inventário', className: '', url: 'InventarioEstoque.html' },
   { icon: '/public/assets/icons8-clipboard-50.png', alt: 'Solicitacoes Icon', text: 'Solicitações', className: '', url: '/src/view/solicitacoes-cozinha.html' },
   { icon: '/public/assets/icons8-graph-axes-24.png', alt: 'Relatório Icon', text: 'Relatório', className: '', url: '/src/view/relatoriosAuxiliar.html' },
@@ -29,10 +28,24 @@ menuItems.forEach(item => {
   if (item.className) button.className = item.className;
 
   if (item.url) {
-    button.addEventListener('click', () => {
-      window.location.href = item.url;
-    });
+    const paginaAtual = window.location.pathname.split('/').pop().toLowerCase();
+    const paginaItem = item.url.split('/').pop().toLowerCase();
+
+    if (
+      window.location.pathname === item.url ||
+      (paginaItem && paginaAtual === paginaItem)
+    ) {
+      button.classList.add('active');
+    }
   }
+
+  button.addEventListener('click', () => {
+    if (item.url) {
+      window.location.href = item.url;
+    } else {
+      console.warn('URL não definida para este botão.');
+    }
+  });
 
   const outerSpan = document.createElement('span');
 

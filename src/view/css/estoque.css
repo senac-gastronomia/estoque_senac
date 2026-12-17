@@ -838,3 +838,17 @@ body.modal-aberto {
     object-fit: contain;
     display: block;
 }
+
+.modal-icone .modal-icone-img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    display: block;
+}
+
+.total-recebido .total-recebido-img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+}

@@ -1,17 +1,15 @@
-
 import { EstoqueDashboard } from "../../view/components/EstoqueDashboard.js";
 import { ModalNovoInsumo } from "../../view/components/ModalNovoInsumo.js";
 import { EstoqueController } from "../../controllers/EstoqueController.js";
+import { editar } from "../../view/components/editar.js";
+import { renderRegistrarEntrada } from "../../view/components/renderRegistrarEntrada.js";
+import { renderRegistrarSaida } from "../../view/components/renderRegistrarSaida.js";
 
 const app = document.querySelector("#app");
 
 let termoBusca = "";
 let filtroStatus = "todos";
 let ordemAlfabetica = false;
-
-// ==========================================
-// RENDERIZAÇÃO DO DASHBOARD
-// ==========================================
 
 function renderizarDashboard() {
 
@@ -30,17 +28,13 @@ function renderizarDashboard() {
 
     app.innerHTML = `
         ${EstoqueDashboard({
-            ...dados,
-            insumos: insumosFiltrados
-        })}
+        ...dados,
+        insumos: insumosFiltrados
+    })}
 
         ${ModalNovoInsumo()}
     `;
 }
-
-// ==========================================
-// DATA ATUAL
-// ==========================================
 
 function obterDataAtual() {
 
@@ -50,10 +44,6 @@ function obterDataAtual() {
         hoje.getTime() - hoje.getTimezoneOffset() * 60000
     ).toISOString().split("T")[0];
 }
-
-// ==========================================
-// ABRIR MODAL
-// ==========================================
 
 function abrirModal() {
 
@@ -72,10 +62,8 @@ function abrirModal() {
 
     document.querySelector("#data-recebimento").value = obterDataAtual();
 
-    // Limpa os lotes anteriores
     document.querySelector("#lista-lotes").innerHTML = "";
 
-    // Cria três linhas iniciais
     for (let i = 0; i < 3; i++) {
         adicionarLote();
     }
@@ -86,10 +74,6 @@ function abrirModal() {
 
     atualizarTotal();
 }
-
-// ==========================================
-// FECHAR MODAL
-// ==========================================
 
 function fecharModal() {
 
@@ -113,9 +97,12 @@ function fecharModal() {
     document.querySelector("#lista-lotes").innerHTML = "";
 }
 
-// ==========================================
-// ADICIONAR LOTE
-// ==========================================
+function buscarInsumoPorId(id) {
+    const dados = EstoqueController.obterDados();
+    return dados.insumos.find(
+        item => String(item.id_insumo ?? item.id ?? item.nome) === String(id)
+    ) || {};
+}
 
 function adicionarLote(dados = {}) {
 
@@ -137,16 +124,6 @@ function adicionarLote(dados = {}) {
                 class="lote-marca"
                 value="${dados.marca || ""}"
                 placeholder="Marca"
-                required
-            >
-        </td>
-
-        <td>
-            <input
-                type="text"
-                class="lote-codigo"
-                value="${dados.codigo || ""}"
-                placeholder="Nº do lote"
                 required
             >
         </td>
@@ -204,7 +181,7 @@ function adicionarLote(dados = {}) {
                 type="button"
                 class="btn-excluir-lote"
                 data-action="excluir-lote"
-                title="Excluir lote"
+                title="Excluir linha"
             >▤</button>
         </td>
     `;
@@ -215,10 +192,6 @@ function adicionarLote(dados = {}) {
 
     atualizarTotal();
 }
-
-// ==========================================
-// ATUALIZAR NUMERAÇÃO DOS LOTES
-// ==========================================
 
 function atualizarNumeracao() {
 
@@ -232,10 +205,6 @@ function atualizarNumeracao() {
 
     document.querySelector("#quantidade-lotes").value = linhas.length;
 }
-
-// ==========================================
-// CALCULAR TOTAL RECEBIDO
-// ==========================================
 
 function atualizarTotal() {
 
@@ -258,10 +227,6 @@ function atualizarTotal() {
         })} ${unidade}`;
 }
 
-// ==========================================
-// REPLICAR PRIMEIRA LINHA
-// ==========================================
-
 function replicarPrimeiraLinha() {
 
     const primeira = document.querySelector(".linha-lote");
@@ -271,8 +236,6 @@ function replicarPrimeiraLinha() {
     const dados = {
 
         marca: primeira.querySelector(".lote-marca").value,
-
-        codigo: primeira.querySelector(".lote-codigo").value,
 
         validade: primeira.querySelector(".lote-validade").value,
 
@@ -287,18 +250,12 @@ function replicarPrimeiraLinha() {
     adicionarLote(dados);
 }
 
-// ==========================================
-// COLETAR DADOS DO FORMULÁRIO
-// ==========================================
-
 function coletarDadosFormulario() {
 
     const lotes = [...document.querySelectorAll(".linha-lote")].map(
         linha => ({
 
             marca: linha.querySelector(".lote-marca").value.trim(),
-
-            codigo: linha.querySelector(".lote-codigo").value.trim(),
 
             validade: linha.querySelector(".lote-validade").value,
 
@@ -313,7 +270,6 @@ function coletarDadosFormulario() {
 
     if (lotes.some(lote =>
         !lote.marca ||
-        !lote.codigo ||
         !lote.validade ||
         !lote.local ||
         !Number.isFinite(lote.quantidade) ||
@@ -321,7 +277,7 @@ function coletarDadosFormulario() {
     )) {
 
         throw new Error(
-            "Preencha corretamente todas as informações dos lotes."
+            "Preencha corretamente todas as informações dos itens."
         );
 
     }
@@ -348,10 +304,6 @@ function coletarDadosFormulario() {
 
     };
 }
-
-// ==========================================
-// SALVAR NOVO INSUMO
-// ==========================================
 
 function salvarInsumo(event) {
 
@@ -380,10 +332,6 @@ function salvarInsumo(event) {
     }
 }
 
-// ==========================================
-// TRATAR CLIQUES
-// ==========================================
-
 function tratarClique(event) {
 
     const botao = event.target.closest("[data-action]");
@@ -406,6 +354,33 @@ function tratarClique(event) {
 
             break;
 
+        case "editar-insumo": {
+
+            const insumo = buscarInsumoPorId(botao.dataset.id);
+
+            document.body.appendChild(editar(insumo));
+
+            break;
+        }
+
+        case "registrar-entrada": {
+
+            const insumo = buscarInsumoPorId(botao.dataset.id);
+
+            document.body.appendChild(renderRegistrarEntrada(insumo));
+
+            break;
+        }
+
+        case "registrar-saida": {
+
+            const insumo = buscarInsumoPorId(botao.dataset.id);
+
+            document.body.appendChild(renderRegistrarSaida(insumo));
+
+            break;
+        }
+
         case "adicionar-lote":
 
             adicionarLote();
@@ -418,7 +393,7 @@ function tratarClique(event) {
 
             if (linhas.length <= 1) {
 
-                alert("É necessário manter pelo menos um lote.");
+                alert("É necessário manter pelo menos um item.");
 
                 return;
             }
@@ -441,7 +416,7 @@ function tratarClique(event) {
         case "aumentar-lotes":
 
             if (document.querySelectorAll(".linha-lote").length >= 30) {
-                alert("Limite máximo de 30 lotes.");
+                alert("Limite máximo de 30 itens.");
                 return;
             }
 
@@ -482,10 +457,6 @@ function tratarClique(event) {
     }
 }
 
-// ==========================================
-// TRATAR PESQUISA E FILTROS
-// ==========================================
-
 function tratarMudancas(event) {
 
     if (
@@ -514,7 +485,6 @@ function tratarMudancas(event) {
         document.querySelector("#filtro-status").value = filtroStatus;
     }
 
-    // Atualiza total dos lotes
     if (
         event.target.matches(".lote-quantidade") ||
         event.target.matches("#unidade-insumo")
@@ -524,10 +494,6 @@ function tratarMudancas(event) {
 
     }
 }
-
-// ==========================================
-// EVENTOS
-// ==========================================
 
 app.addEventListener("click", tratarClique);
 
@@ -545,7 +511,6 @@ app.addEventListener("submit", event => {
 
 });
 
-// Fechar modal clicando fora
 app.addEventListener("click", event => {
 
     const overlay = document.querySelector("#modal-estoque");
@@ -558,7 +523,6 @@ app.addEventListener("click", event => {
 
 });
 
-// Fechar modal com ESC
 document.addEventListener("keydown", event => {
 
     const modal = document.querySelector("#modal-estoque");
@@ -573,9 +537,5 @@ document.addEventListener("keydown", event => {
     }
 
 });
-
-// ==========================================
-// INICIALIZAÇÃO
-// ==========================================
 
 renderizarDashboard();

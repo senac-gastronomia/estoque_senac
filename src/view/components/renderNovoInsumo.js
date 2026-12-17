@@ -54,7 +54,13 @@ export const renderNovoInsumo = () => {
 
     const badge = document.createElement('div');
     badge.className = 'novo-insumo-icone-badge';
-    badge.textContent = '+';
+
+    const iconeBadge = document.createElement('img');
+    iconeBadge.src = '/public/assets/caixa.png';
+    iconeBadge.alt = 'Novo insumo';
+    iconeBadge.className = 'novo-insumo-icone-img';
+
+    badge.appendChild(iconeBadge);
 
     const textosHeader = document.createElement('div');
     const titulo = document.createElement('h2');
