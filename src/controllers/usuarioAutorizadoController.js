@@ -20,6 +20,17 @@ class UsuarioAutorizadoController {
         }
     }
 
+    static async atualizar(req, res) {
+        try {
+            const { emailOriginal } = req.params;
+            const { email, perfil, num_registro } = req.body;
+            const registro = await UsuarioAutorizadoService.atualizar(emailOriginal, { email, perfil, num_registro });
+            return res.status(200).json(registro);
+        } catch (erro) {
+            return res.status(400).json({ erro: erro.message });
+        }
+    }
+
     static async remover(req, res) {
         try {
             const { email } = req.params;

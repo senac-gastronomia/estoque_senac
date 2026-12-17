@@ -9,6 +9,7 @@ function criarTelaCadastroUsuario() {
 
     const token = localStorage.getItem('token');
     let perfilSelecionado = 'Docente';
+    let emailEmEdicao = null;
 
     const container = document.createElement('div');
     container.className = 'container cadastro-page-container';
@@ -21,7 +22,7 @@ function criarTelaCadastroUsuario() {
     subtitulo.textContent = 'Cadastre um usuário para acesso ao sistema.';
     header.append(titulo, subtitulo);
 
-const sectionHeader = document.createElement('div');
+    const sectionHeader = document.createElement('div');
     sectionHeader.className = 'cadastro-card-header';
     sectionHeader.innerHTML = `
         <img src="/public/assets/adicionar-usuário.png" alt="Novo Usuário" class="cadastro-card-icon">
@@ -48,9 +49,17 @@ const sectionHeader = document.createElement('div');
 
     const botoesTipo = [];
 
+    function selecionarPerfilVisual(perfil) {
+        perfilSelecionado = perfil;
+        botoesTipo.forEach((b) => {
+            b.classList.toggle('selected', b.dataset.perfil === perfil);
+        });
+    }
+
     perfis.forEach((p) => {
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.dataset.perfil = p.valor;
         btn.className = `type-btn ${p.classe}${p.valor === perfilSelecionado ? ' selected' : ''}`;
         btn.innerHTML = `
             <span class="type-btn-circle">
@@ -59,11 +68,7 @@ const sectionHeader = document.createElement('div');
             <span class="type-btn-text">${p.valor}</span>
         `;
 
-        btn.addEventListener('click', () => {
-            perfilSelecionado = p.valor;
-            botoesTipo.forEach((b) => b.classList.remove('selected'));
-            btn.classList.add('selected');
-        });
+        btn.addEventListener('click', () => selecionarPerfilVisual(p.valor));
 
         botoesTipo.push(btn);
         opcoesContainer.appendChild(btn);
@@ -115,7 +120,14 @@ const sectionHeader = document.createElement('div');
     btnSalvar.type = 'submit';
     btnSalvar.className = 'btn-cadastro-acao btn-cadastrar';
     btnSalvar.textContent = 'Cadastrar Usuário';
-    acoesBox.appendChild(btnSalvar);
+
+    const btnCancelar = document.createElement('button');
+    btnCancelar.type = 'button';
+    btnCancelar.className = 'btn-cadastro-acao btn-cancelar';
+    btnCancelar.textContent = 'Cancelar Edição';
+    btnCancelar.hidden = true;
+
+    acoesBox.append(btnSalvar, btnCancelar);
 
     form.append(sectionHeader, grupoTipo, grupoEmail, grupoRegistro, bannerAtencao, feedbackBox, acoesBox);
 
@@ -142,6 +154,16 @@ const sectionHeader = document.createElement('div');
     const tbody = document.createElement('tbody');
     table.appendChild(tbody);
     tableSection.append(tableHeader, table);
+
+    function resetarModoEdicao() {
+        emailEmEdicao = null;
+        form.reset();
+        selecionarPerfilVisual('Docente');
+        btnSalvar.textContent = 'Cadastrar Usuário';
+        btnCancelar.hidden = true;
+    }
+
+    btnCancelar.addEventListener('click', resetarModoEdicao);
 
     function mostrarFeedback(texto, tipo) {
         feedbackBox.textContent = texto;
@@ -184,6 +206,22 @@ const sectionHeader = document.createElement('div');
                 tdReg.textContent = item.num_registro;
 
                 const tdAcao = document.createElement('td');
+
+                const btnEditar = document.createElement('button');
+                btnEditar.type = 'button';
+                btnEditar.className = 'btn-editar-usuario';
+                btnEditar.textContent = 'Editar';
+
+                btnEditar.addEventListener('click', () => {
+                    emailEmEdicao = item.email;
+                    inputEmail.value = item.email;
+                    inputRegistro.value = item.num_registro;
+                    selecionarPerfilVisual(item.perfil);
+                    btnSalvar.textContent = 'Salvar Alterações';
+                    btnCancelar.hidden = false;
+                    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+
                 const btnRemover = document.createElement('button');
                 btnRemover.type = 'button';
                 btnRemover.className = 'btn-remover-usuario';
@@ -196,12 +234,13 @@ const sectionHeader = document.createElement('div');
                         headers: { Authorization: `Bearer ${token}` }
                     });
                     if (resDel.ok) {
+                        if (emailEmEdicao === item.email) resetarModoEdicao();
                         mostrarFeedback('Acesso removido com sucesso.', 'sucesso');
                         carregarLista();
                     }
                 });
 
-                tdAcao.appendChild(btnRemover);
+                tdAcao.append(btnEditar, btnRemover);
                 tr.append(tdEmail, tdPerfil, tdReg, tdAcao);
                 tbody.appendChild(tr);
             });
@@ -214,9 +253,15 @@ const sectionHeader = document.createElement('div');
         e.preventDefault();
         btnSalvar.disabled = true;
 
+        const estaEditando = Boolean(emailEmEdicao);
+        const url = estaEditando
+            ? `/usuarios-autorizados/${encodeURIComponent(emailEmEdicao)}`
+            : '/usuarios-autorizados';
+        const method = estaEditando ? 'PUT' : 'POST';
+
         try {
-            const res = await fetch('/usuarios-autorizados', {
-                method: 'POST',
+            const res = await fetch(url, {
+                method,
                 headers: {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${token}`
@@ -229,10 +274,15 @@ const sectionHeader = document.createElement('div');
             });
 
             const dados = await res.json();
-            if (!res.ok) throw new Error(dados.erro || 'Erro ao cadastrar usuário.');
+            if (!res.ok) throw new Error(dados.erro || 'Erro ao salvar usuário.');
 
-            form.reset();
-            mostrarFeedback(`Usuário ${dados.email} autorizado como ${dados.perfil}!`, 'sucesso');
+            resetarModoEdicao();
+            mostrarFeedback(
+                estaEditando
+                    ? `Usuário ${dados.email} atualizado com sucesso!`
+                    : `Usuário ${dados.email} autorizado como ${dados.perfil}!`,
+                'sucesso'
+            );
             carregarLista();
         } catch (erro) {
             mostrarFeedback(erro.message, 'erro');

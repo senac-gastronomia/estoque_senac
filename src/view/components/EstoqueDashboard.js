@@ -56,11 +56,13 @@ export function EstoqueDashboard({
 
             </header>
 
-            <section class="estoque-indicadores">
+            <sec<section class="estoque-indicadores">
 
                 <article class="indicador-card">
 
-                    <div class="indicador-icone azul">▢</div>
+                    <div class="indicador-icone azul">
+                        <img src="/public/assets/caixa.azul.png" alt="Insumos cadastrados" class="indicador-img">
+                    </div>
 
                     <div>
                         <strong>${indicadores.cadastrados}</strong>
@@ -71,7 +73,9 @@ export function EstoqueDashboard({
 
                 <article class="indicador-card">
 
-                    <div class="indicador-icone azul">▣</div>
+                    <div class="indicador-icone azul">
+                        <img src="/public/assets/carrinho_deposito.azul.png" alt="Itens físicos" class="indicador-img">
+                    </div>
 
                     <div>
                         <strong>${indicadores.itensFisicos}</strong>
@@ -82,7 +86,9 @@ export function EstoqueDashboard({
 
                 <article class="indicador-card">
 
-                    <div class="indicador-icone laranja">⚠</div>
+                    <div class="indicador-icone laranja">
+                        <img src="/public/assets/warning.laranja.png" alt="Abaixo do mínimo" class="indicador-img">
+                    </div>
 
                     <div>
                         <strong class="numero-alerta">
@@ -95,7 +101,9 @@ export function EstoqueDashboard({
 
                 <article class="indicador-card">
 
-                    <div class="indicador-icone vermelho">▣</div>
+                    <div class="indicador-icone vermelho">
+                        <img src="/public/assets/estoque.falta.png" alt="Estoque vazio" class="indicador-img">
+                    </div>
 
                     <div>
                         <strong class="numero-alerta">
@@ -157,9 +165,9 @@ export function EstoqueDashboard({
 
                         ${insumos.map(item => {
 
-                            const status = obterStatus(item);
+        const status = obterStatus(item);
 
-                            return `
+        return `
                                 <tr>
                                     <td class="nome-insumo">
                                         ${item.nome}
@@ -209,7 +217,7 @@ export function EstoqueDashboard({
                                 </tr>
                             `;
 
-                        }).join("")}
+    }).join("")}
 
                         ${insumos.length === 0 ? `
                             <tr>

@@ -75,8 +75,8 @@ app.get("/src/controllers/EstoqueController.js", (req, res) => {
     res.sendFile(path.join(__dirname, "src", "controllers", "EstoqueController.js"));
 });
 
-app.get("/src/models/EstoqueModel.js", (req, res) => {
-    res.sendFile(path.join(__dirname, "src", "models", "EstoqueModel.js"));
+app.get("/src/models/estoqueModel.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "src", "models", "estoqueModel.js"));
 });
 
 app.use('/public', express.static(path.join(__dirname, 'public')));

@@ -2490,3 +2490,44 @@ td {
     background-color: #dbeafe;
     border-color: #93c5fd;
 }
+
+.btn-editar-usuario {
+    background-color: #ffffff;
+    color: #0056b3;
+    border: 1px solid #0056b3;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-editar-usuario:hover {
+    background-color: #0056b3;
+    color: #ffffff;
+}
+
+.btn-cancelar {
+    background-color: #e5e7eb;
+    color: #374151;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-cancelar:hover {
+    background-color: #d1d5db;
+}
+
+.cadastro-acoes {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}

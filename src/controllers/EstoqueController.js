@@ -1,5 +1,5 @@
 
-import { EstoqueModel } from "../models/EstoqueModel.js";
+import { EstoqueModel } from "../models/estoqueModel.js";
 
 export const EstoqueController = {
 
