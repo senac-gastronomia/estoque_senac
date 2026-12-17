@@ -33,6 +33,263 @@ function criarTituloSecao(texto) {
     return h3;
 }
 
+function abrirModalGerenciador({
+    titulo,
+    subtitulo,
+    nomeSecao,
+    placeholder,
+    itens,
+    permitirSelecao = false,
+    textoConfirmar = 'Concluir',
+    textoInfo,
+    aoAlterar,
+    aoConfirmar
+}) {
+    let itensAtuais = [...itens];
+    let selecionado = permitirSelecao ? '' : null;
+
+    const overlay = document.createElement('div');
+    overlay.className = 'gerenciador-insumo-overlay';
+
+    const popup = document.createElement('div');
+    popup.className = 'gerenciador-insumo-popup';
+
+    const header = document.createElement('div');
+    header.className = 'gerenciador-insumo-header';
+
+    const tituloBox = document.createElement('div');
+
+    const h2 = document.createElement('h2');
+    h2.textContent = titulo;
+
+    const descricao = document.createElement('p');
+    descricao.textContent = subtitulo;
+
+    tituloBox.append(h2, descricao);
+
+    const fechar = document.createElement('button');
+    fechar.type = 'button';
+    fechar.className = 'gerenciador-insumo-fechar';
+    fechar.textContent = '×';
+
+    header.append(tituloBox, fechar);
+
+    const secao = document.createElement('div');
+
+    const secaoTitulo = document.createElement('h3');
+    secaoTitulo.className = 'gerenciador-insumo-secao-titulo';
+    secaoTitulo.textContent = nomeSecao;
+
+    const campo = document.createElement('div');
+    campo.className = 'gerenciador-insumo-campo';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = placeholder;
+
+    const btnAdicionar = document.createElement('button');
+    btnAdicionar.type = 'button';
+    btnAdicionar.className = 'gerenciador-insumo-btn-adicionar';
+    btnAdicionar.textContent = '+ Adicionar';
+
+    campo.append(input, btnAdicionar);
+
+    const listaTitulo = document.createElement('div');
+    listaTitulo.className = 'gerenciador-insumo-lista-titulo';
+    listaTitulo.textContent = permitirSelecao
+        ? 'Categorias existentes'
+        : 'Locais cadastrados';
+
+    const lista = document.createElement('div');
+    lista.className = 'gerenciador-insumo-lista';
+
+    secao.append(secaoTitulo, campo, listaTitulo, lista);
+
+    const info = document.createElement('div');
+    info.className = 'gerenciador-insumo-info';
+    info.textContent = textoInfo;
+
+    const footer = document.createElement('div');
+    footer.className = 'gerenciador-insumo-footer';
+
+    const cancelar = document.createElement('button');
+    cancelar.type = 'button';
+    cancelar.className = 'gerenciador-insumo-btn-cancelar';
+    cancelar.textContent = 'Cancelar';
+
+    const confirmar = document.createElement('button');
+    confirmar.type = 'button';
+    confirmar.className = 'gerenciador-insumo-btn-confirmar';
+    confirmar.textContent = permitirSelecao
+        ? 'Confirmar seleção'
+        : textoConfirmar;
+
+    footer.append(cancelar, confirmar);
+
+    popup.append(header, secao, info, footer);
+    overlay.appendChild(popup);
+    document.body.appendChild(overlay);
+
+    const fecharModal = () => {
+        overlay.classList.remove('ativo');
+        setTimeout(() => overlay.remove(), 250);
+    };
+
+    const renderizarLista = () => {
+        lista.innerHTML = '';
+
+        if (itensAtuais.length === 0) {
+            const vazio = document.createElement('div');
+            vazio.className = 'gerenciador-insumo-vazio';
+            vazio.textContent = 'Nenhum registro cadastrado.';
+            lista.appendChild(vazio);
+            return;
+        }
+
+        itensAtuais.forEach((nome) => {
+            const item = document.createElement('div');
+            item.className = 'gerenciador-insumo-item';
+
+            if (selecionado === nome) {
+                item.classList.add('selecionado');
+            }
+
+            const nomeItem = document.createElement('span');
+            nomeItem.className = 'gerenciador-insumo-item-nome';
+            nomeItem.textContent = nome;
+
+            const acoes = document.createElement('div');
+            acoes.className = 'gerenciador-insumo-acoes';
+
+            const editar = document.createElement('button');
+            editar.type = 'button';
+            editar.className = 'gerenciador-insumo-btn-editar';
+            editar.textContent = '✎ Editar';
+
+            editar.addEventListener('click', (e) => {
+                e.stopPropagation();
+
+                const novoNome = prompt('Digite o novo nome:', nome);
+
+                if (!novoNome || !novoNome.trim()) return;
+
+                const valor = novoNome.trim();
+
+                if (itensAtuais.some(
+                    item => item.toLowerCase() === valor.toLowerCase()
+                    && item !== nome
+                )) {
+                    alert('Este nome já está cadastrado.');
+                    return;
+                }
+
+                itensAtuais = itensAtuais.map(
+                    item => item === nome ? valor : item
+                );
+
+                if (selecionado === nome) selecionado = valor;
+
+                aoAlterar?.([...itensAtuais]);
+                renderizarLista();
+            });
+
+            const excluir = document.createElement('button');
+            excluir.type = 'button';
+            excluir.className = 'gerenciador-insumo-btn-excluir';
+            excluir.textContent = '♜';
+
+            excluir.addEventListener('click', (e) => {
+                e.stopPropagation();
+
+                if (!confirm(`Deseja excluir "${nome}"?`)) return;
+
+                itensAtuais = itensAtuais.filter(
+                    item => item !== nome
+                );
+
+                if (selecionado === nome) selecionado = '';
+
+                aoAlterar?.([...itensAtuais]);
+                renderizarLista();
+            });
+
+            acoes.append(editar, excluir);
+            item.append(nomeItem, acoes);
+
+            item.addEventListener('click', () => {
+                if (!permitirSelecao) return;
+
+                selecionado = nome;
+                renderizarLista();
+            });
+
+            lista.appendChild(item);
+        });
+    };
+
+    const adicionar = () => {
+        const nome = input.value.trim();
+
+        if (!nome) {
+            alert('Digite um nome antes de adicionar.');
+            input.focus();
+            return;
+        }
+
+        if (itensAtuais.some(
+            item => item.toLowerCase() === nome.toLowerCase()
+        )) {
+            alert('Este registro já existe.');
+            return;
+        }
+
+        itensAtuais.push(nome);
+        input.value = '';
+
+        aoAlterar?.([...itensAtuais]);
+        renderizarLista();
+        input.focus();
+    };
+
+    btnAdicionar.addEventListener('click', adicionar);
+
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            adicionar();
+        }
+    });
+
+    fechar.addEventListener('click', fecharModal);
+    cancelar.addEventListener('click', fecharModal);
+
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) fecharModal();
+    });
+
+    confirmar.addEventListener('click', () => {
+        if (permitirSelecao && !selecionado) {
+            alert('Selecione uma categoria da lista.');
+            return;
+        }
+
+        aoConfirmar?.({
+            itens: [...itensAtuais],
+            selecionado
+        });
+
+        fecharModal();
+    });
+
+    renderizarLista();
+
+    requestAnimationFrame(() => {
+        overlay.classList.add('ativo');
+    });
+
+    return overlay;
+}
+
 export const renderNovoInsumo = () => {
     garantirEstiloNovoInsumo();
 
@@ -122,6 +379,23 @@ export const renderNovoInsumo = () => {
         { value: 'Condimentos', label: 'Condimentos' }
     ];
 
+
+    // Categorias e locais gerenciáveis
+    let categoriasGerenciadas = categorias
+        .filter(c => c.value !== '')
+        .map(c => c.value);
+
+    let locaisArmazenamento = [
+        'Despensa 01',
+        'Despensa 02',
+        'Câmara Fria',
+        'Refrigerador 01',
+        'Freezer 01',
+        'Prateleira de Secos',
+        'Estoque Central'
+    ];
+
+
     categorias.forEach(({ value, label }) => {
         const opt = document.createElement('option');
         opt.value = value;
@@ -149,6 +423,71 @@ export const renderNovoInsumo = () => {
     inputEstoqueMin.required = true;
 
     linha2.appendChild(criarCampo('Categoria', selectCategoria, true));
+
+
+    // Botão para abrir gerenciamento de categorias
+    const campoCategoria = linha2.children[0];
+    const labelCategoria = campoCategoria.querySelector('label');
+
+    const linhaLabelCategoria = document.createElement('div');
+    linhaLabelCategoria.className = 'novo-insumo-label-com-acao';
+
+    campoCategoria.insertBefore(
+        linhaLabelCategoria,
+        selectCategoria
+    );
+
+    linhaLabelCategoria.appendChild(labelCategoria);
+
+    const btnCategorias = document.createElement('button');
+    btnCategorias.type = 'button';
+    btnCategorias.className = 'btn-abrir-gerenciador';
+    btnCategorias.textContent = '+';
+    btnCategorias.title = 'Gerenciar categorias';
+
+    linhaLabelCategoria.appendChild(btnCategorias);
+
+    const atualizarCategorias = () => {
+        const valorAtual = selectCategoria.value;
+
+        selectCategoria.innerHTML = '';
+
+        const opcaoInicial = document.createElement('option');
+        opcaoInicial.value = '';
+        opcaoInicial.textContent = 'Selecione...';
+        selectCategoria.appendChild(opcaoInicial);
+
+        categoriasGerenciadas.forEach(nome => {
+            const opcao = document.createElement('option');
+            opcao.value = nome;
+            opcao.textContent = nome;
+            selectCategoria.appendChild(opcao);
+        });
+
+        if (categoriasGerenciadas.includes(valorAtual)) {
+            selectCategoria.value = valorAtual;
+        }
+    };
+
+    btnCategorias.addEventListener('click', () => {
+        abrirModalGerenciador({
+            titulo: 'Categorias de insumos',
+            subtitulo: 'Selecione, adicione novas ou edite as categorias existentes.',
+            nomeSecao: 'Nova categoria',
+            placeholder: 'Digite o nome da categoria...',
+            itens: categoriasGerenciadas,
+            permitirSelecao: true,
+            textoInfo: 'Selecione uma categoria da lista ou salve as alterações para concluir.',
+            aoAlterar: (novasCategorias) => {
+                categoriasGerenciadas = novasCategorias;
+                atualizarCategorias();
+            },
+            aoConfirmar: ({ selecionado }) => {
+                selectCategoria.value = selecionado;
+            }
+        });
+    });
+
     linha2.appendChild(criarCampo('Unidade de medida', selectUnidade, true));
     linha2.appendChild(criarCampo('Estoque mínimo', inputEstoqueMin, true));
 
@@ -256,6 +595,61 @@ export const renderNovoInsumo = () => {
         if (centro) th.className = 'col-centro';
         trHead.appendChild(th);
     });
+
+
+    // Botão para gerenciar locais de armazenamento
+    const thLocal = trHead.children[5];
+
+    const btnLocais = document.createElement('button');
+    btnLocais.type = 'button';
+    btnLocais.className = 'btn-adicionar-local-titulo';
+    btnLocais.textContent = '+';
+    btnLocais.title = 'Gerenciar locais de armazenamento';
+
+    thLocal.appendChild(btnLocais);
+
+    // Atualiza todos os selects de locais da tabela
+    const atualizarLocais = () => {
+        tbody.querySelectorAll('.item-local').forEach(select => {
+            const valorAtual = select.value;
+
+            select.innerHTML = '';
+
+            const opcaoInicial = document.createElement('option');
+            opcaoInicial.value = '';
+            opcaoInicial.textContent = 'Selecione...';
+            select.appendChild(opcaoInicial);
+
+            locaisArmazenamento.forEach(nome => {
+                const opcao = document.createElement('option');
+                opcao.value = nome;
+                opcao.textContent = nome;
+                select.appendChild(opcao);
+            });
+
+            if (locaisArmazenamento.includes(valorAtual)) {
+                select.value = valorAtual;
+            }
+        });
+    };
+
+    btnLocais.addEventListener('click', () => {
+        abrirModalGerenciador({
+            titulo: 'Locais de armazenamento',
+            subtitulo: 'Gerencie os locais, adicione novos ou edite os existentes.',
+            nomeSecao: 'Novo local de armazenamento',
+            placeholder: 'Ex.: Despensa 03, Câmara Fria 02, Prateleira B...',
+            itens: locaisArmazenamento,
+            permitirSelecao: false,
+            textoConfirmar: 'Concluir',
+            textoInfo: 'O local de armazenamento pode ser associado aos insumos durante o registro de entrada.',
+            aoAlterar: (novosLocais) => {
+                locaisArmazenamento = novosLocais;
+                atualizarLocais();
+            }
+        });
+    });
+
 
     thead.appendChild(trHead);
     const tbody = document.createElement('tbody');
@@ -394,6 +788,29 @@ export const renderNovoInsumo = () => {
             selectLocal.appendChild(opt);
         });
         tdLocal.appendChild(selectLocal);
+
+
+        // Atualiza as opções com os locais cadastrados
+        const valorLocalAtual = selectLocal.value;
+
+        selectLocal.innerHTML = '';
+
+        const opcaoLocalInicial = document.createElement('option');
+        opcaoLocalInicial.value = '';
+        opcaoLocalInicial.textContent = 'Selecione...';
+        selectLocal.appendChild(opcaoLocalInicial);
+
+        locaisArmazenamento.forEach(nome => {
+            const opcao = document.createElement('option');
+            opcao.value = nome;
+            opcao.textContent = nome;
+            selectLocal.appendChild(opcao);
+        });
+
+        if (locaisArmazenamento.includes(valorLocalAtual)) {
+            selectLocal.value = valorLocalAtual;
+        }
+
 
         const tdAcoes = document.createElement('td');
         tdAcoes.className = 'col-centro';
