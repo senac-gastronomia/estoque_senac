@@ -1,0 +1,378 @@
+/* Shared responsive baseline for every screen and viewport. */
+:root {
+    --app-gutter: clamp(12px, 2.5vw, 24px);
+}
+
+html,
+body {
+    max-width: 100%;
+    min-width: 0;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+svg,
+canvas,
+video {
+    max-width: 100%;
+}
+
+#app,
+main,
+section,
+article,
+aside,
+.container,
+.dashboard-container,
+.estoque-container,
+.cadastro-page-container,
+.meus-pedidos-container,
+.sc-page {
+    min-width: 0;
+    max-width: 100%;
+}
+
+#app,
+.dashboard-container,
+.estoque-container {
+    width: 100%;
+}
+
+.navbar-container {
+    width: 100%;
+    min-height: 68px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.navbar-left,
+.navbar-center,
+.navbar-right {
+    min-width: 0;
+}
+
+.navbar-brand,
+.navbar-date-info,
+.navbar-user-info {
+    min-width: 0;
+}
+
+.navbar-title,
+.navbar-subtitle,
+.navbar-date-main,
+.navbar-date-sub,
+.navbar-user-name,
+.navbar-user-role {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cards-grid,
+.apoio-layout,
+.apoio-main-layout,
+.apoio-content-grid,
+.bottom-grid,
+.dashboard-grid,
+.cadastro-layout,
+.cadastro-topo,
+.cadastro-corpo,
+.informacoes-grid,
+.tres-colunas,
+.movimentacao-grid,
+.recebimento-topo,
+.solicitacao-grid,
+.ns-grid,
+.ns-fields-grid,
+.filters-grid,
+.sc-filters {
+    min-width: 0;
+}
+
+.table-container,
+.tabela-container,
+.tabela-wrapper,
+.table-wrapper,
+.solicitacoes-list,
+.sc-grid {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+.modal-overlay,
+.novo-insumo-overlay,
+.modal-editar-overlay,
+.ns-overlay,
+.saida-overlay,
+.gerenciador-overlay {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100dvh;
+    padding: var(--app-gutter);
+}
+
+.modal,
+.modal-novo-insumo,
+.modal-editar,
+.ns-modal,
+.modal-sucesso,
+.saida-modal,
+.gerenciador-modal,
+.config-modal {
+    width: min(100%, 1050px);
+    max-width: 100%;
+    max-height: calc(100dvh - (2 * var(--app-gutter)));
+    overflow-y: auto;
+}
+
+@media (max-width: 1200px) {
+    .apoio-layout,
+    .apoio-main-layout,
+    .apoio-content-grid,
+    .bottom-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-grid {
+        display: grid;
+    }
+
+    .grid-col-left,
+    .grid-col-right {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .cards-grid,
+    #dashboard-container.cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)) !important;
+    }
+}
+
+@media (max-width: 920px) {
+    body {
+        margin-left: 0 !important;
+    }
+
+    #app,
+    .dashboard-container {
+        padding-left: var(--app-gutter);
+        padding-right: var(--app-gutter);
+    }
+
+    .navbar-container {
+        padding: 10px var(--app-gutter);
+    }
+
+    .navbar-center {
+        order: 3;
+        width: 100%;
+    }
+
+    .apoio-layout,
+    .apoio-main-layout,
+    .apoio-content-grid,
+    .bottom-grid,
+    .dashboard-grid,
+    .cadastro-layout,
+    .cadastro-topo,
+    .cadastro-corpo,
+    .informacoes-grid,
+    .tres-colunas,
+    .movimentacao-grid,
+    .recebimento-topo,
+    .solicitacao-grid,
+    .ns-grid,
+    .ns-fields-grid,
+    .filters-grid,
+    .sc-filters {
+        grid-template-columns: 1fr;
+        display: grid;
+    }
+
+    .apoio-col-left,
+    .apoio-col-right,
+    .apoio-left-column,
+    .apoio-right-column,
+    .cadastro-coluna-esquerda,
+    .cadastro-coluna-direita,
+    .coluna-esquerda,
+    .coluna-direita {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --app-gutter: clamp(10px, 3vw, 16px);
+    }
+
+    .navbar-container {
+        align-items: center;
+    }
+
+    .navbar-left {
+        flex: 1;
+    }
+
+    .navbar-subtitle,
+    .navbar-date-info,
+    .navbar-user-role {
+        display: none;
+    }
+
+    .navbar-user-name {
+        max-width: 110px;
+    }
+
+    .cards-grid,
+    #dashboard-container.cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)) !important;
+    }
+
+    .estoque-header,
+    .section-header,
+    .page-header,
+    .ns-header,
+    .modal-header,
+    .sc-header {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 12px;
+    }
+
+    .estoque-filtros,
+    .meus-pedidos-filtros,
+    .filtros-container,
+    .search-filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .produto-form-row,
+    .medidas-grid,
+    .form-row,
+    .ns-row {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-footer,
+    .ns-footer,
+    .sc-actions,
+    .footer-actions,
+    .botoes-acoes {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .modal-footer button,
+    .ns-footer button,
+    .sc-actions button,
+    .footer-actions button,
+    .botoes-acoes button {
+        width: 100%;
+    }
+}
+
+body.login-page,
+.loginScreen,
+.loginScreen #app {
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.loginScreen .division {
+    width: 100%;
+}
+
+@media (max-width: 480px) {
+    .navbar-logo-img {
+        display: none;
+    }
+
+    .navbar-title {
+        max-width: 145px;
+    }
+
+    .navbar-right {
+        gap: 6px;
+    }
+
+    .navbar-user-icon-box,
+    .navbar-user-info {
+        display: none;
+    }
+
+    .cards-grid,
+    #dashboard-container.cards-grid,
+    .estoque-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .estoque-header h1,
+    .dashboard-title,
+    .page-title {
+        font-size: clamp(18px, 7vw, 22px);
+    }
+
+    .indicador-card,
+    .card {
+        min-width: 0;
+    }
+
+    .modal-overlay,
+    .novo-insumo-overlay,
+    .modal-editar-overlay,
+    .ns-overlay,
+    .saida-overlay,
+    .gerenciador-overlay {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .modal,
+    .modal-novo-insumo,
+    .modal-editar,
+    .ns-modal,
+    .modal-sucesso,
+    .saida-modal,
+    .gerenciador-modal,
+    .config-modal {
+        width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
