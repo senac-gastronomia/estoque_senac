@@ -26,7 +26,7 @@ export function ModalGerenciadorLocais() {
 
                 <section class="gerenciador-estoque-secao">
                     <h3>Novo local de armazenamento</h3>
-                    <label for="novo-local">Nome do local</label>
+                    <label for="novo-local">Nome e tipo do local</label>
                     <div class="gerenciador-estoque-form">
                         <input
                             type="text"
@@ -35,6 +35,13 @@ export function ModalGerenciadorLocais() {
                             placeholder="Ex.: Despensa 03, Câmara Fria 02, Prateleira B..."
                             autocomplete="off"
                         >
+                        <select id="tipo-novo-local" class="gerenciador-estoque-input" required>
+                            <option value="">Tipo</option>
+                            <option value="Seco">Seco / Temperatura Ambiente</option>
+                            <option value="Refrigerado">Refrigerado</option>
+                            <option value="Congelado">Congelado</option>
+                            <option value="Outro">Outro</option>
+                        </select>
                         <button
                             type="button"
                             class="gerenciador-estoque-adicionar"

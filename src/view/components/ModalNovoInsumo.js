@@ -149,24 +149,6 @@ export function ModalNovoInsumo() {
                                 >
                             </div>
 
-                            <div class="form-campo quantidade-campo">
-                                <label for="quantidade-lotes">
-                                    Quantidade de itens recebidos <span>*</span>
-                                </label>
-
-                                <div class="controle-quantidade">
-                                    <button type="button" data-action="diminuir-lotes">−</button>
-                                    <input
-                                        type="number"
-                                        id="quantidade-lotes"
-                                        value="3"
-                                        min="1"
-                                        max="30"
-                                    >
-                                    <button type="button" data-action="aumentar-lotes">+</button>
-                                </div>
-                            </div>
-
                             <button
                                 type="button"
                                 class="btn-replicar"
@@ -179,7 +161,7 @@ export function ModalNovoInsumo() {
 
                                 <div>
                                     <small>Total recebido</small>
-                                    <strong id="total-recebido">3,000 kg</strong>
+                                    <strong id="total-recebido">3 kg</strong>
                                 </div>
                             </div>
                         </div>

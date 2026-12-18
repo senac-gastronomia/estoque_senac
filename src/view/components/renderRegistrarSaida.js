@@ -403,7 +403,7 @@ export const renderRegistrarSaida = (insumo = {}, onConfirmar) => {
             onConfirmar(payload);
         }
 
-        alert(`Saída de ${totalRetirar.toFixed(3).replace('.', ',')} ${unidade} confirmada para "${nomeInsumo}"!`);
+        //alert(`Saída de ${totalRetirar.toFixed(3).replace('.', ',')} ${unidade} confirmada para "${nomeInsumo}"!`);
         fecharModal();
     });
 

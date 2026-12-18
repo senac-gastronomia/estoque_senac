@@ -4,6 +4,7 @@ import { EstoqueController } from "../../controllers/estoqueController.js";
 import { editar } from "../../view/components/editar.js";
 import { renderRegistrarEntrada } from "../../view/components/renderRegistrarEntrada.js";
 import { renderRegistrarSaida } from "../../view/components/renderRegistrarSaida.js";
+import { renderVisualizarItens } from "../../view/components/visualizarItens.js";
 
 const app = document.querySelector("#app");
 
@@ -56,9 +57,6 @@ function renderizarDashboard() {
 
     app.innerHTML = `
         ${EstoqueDashboard({
-        ...dados,
-        insumos: insumosFiltrados
-    })}
         ...dados,
         insumos: insumosFiltrados
     })}
@@ -182,29 +180,7 @@ function adicionarLote(dados = {}) {
 
         <td>
             <select class="lote-local" required>
-
                 <option value="">Selecione</option>
-
-                <option value="Despensa 01"
-                    ${dados.local === "Despensa 01" ? "selected" : ""}>
-                    Despensa 01
-                </option>
-
-                <option value="Despensa 02"
-                    ${dados.local === "Despensa 02" ? "selected" : ""}>
-                    Despensa 02
-                </option>
-
-                <option value="Refrigerador 01"
-                    ${dados.local === "Refrigerador 01" ? "selected" : ""}>
-                    Refrigerador 01
-                </option>
-
-                <option value="Freezer 01"
-                    ${dados.local === "Freezer 01" ? "selected" : ""}>
-                    Freezer 01
-                </option>
-
             </select>
         </td>
 
@@ -226,22 +202,21 @@ function adicionarLote(dados = {}) {
 
     atualizarSelectsGerenciados();
 
+    if (dados.local) {
+        linha.querySelector(".lote-local").value = dados.local;
+    }
+
     atualizarNumeracao();
 
     atualizarTotal();
 }
 
 function atualizarNumeracao() {
-
     const linhas = document.querySelectorAll("#lista-lotes tr");
 
     linhas.forEach((linha, indice) => {
-
         linha.querySelector(".numero-lote").textContent = indice + 1;
-
     });
-
-    document.querySelector("#quantidade-lotes").value = linhas.length;
 }
 
 function atualizarTotal() {
@@ -285,61 +260,53 @@ function replicarPrimeiraLinha() {
 }
 
 function coletarDadosFormulario() {
+    const locais = EstoqueController.obterDados().locais || [];
 
-    const lotes = [...document.querySelectorAll(".linha-lote")].map(
-        linha => ({
-
-            marca: linha.querySelector(".lote-marca").value.trim(),
-
-            validade: linha.querySelector(".lote-validade").value,
-
-            quantidade: Number(
-                linha.querySelector(".lote-quantidade").value
-            ),
-
-            local: linha.querySelector(".lote-local").value
-
-        })
-    );
-
-    if (lotes.some(lote =>
-        !lote.marca ||
-        !lote.validade ||
-        !lote.local ||
-        !Number.isFinite(lote.quantidade) ||
-        lote.quantidade <= 0
-    )) {
-
-        throw new Error(
-            "Preencha corretamente todas as informações dos itens."
+    const itens = [...document.querySelectorAll(".linha-lote")].map((linha) => {
+        const localValor = linha.querySelector(".lote-local").value;
+        const localEncontrado = locais.find(
+            (l) => String(l.id_local) === String(localValor) || l.nome === localValor
         );
 
+        return {
+            marca: linha.querySelector(".lote-marca").value.trim(),
+            data_validade: linha.querySelector(".lote-validade").value,
+            quant_medida: Number(linha.querySelector(".lote-quantidade").value),
+            fk_local: localEncontrado ? Number(localEncontrado.id_local) : Number(localValor)
+        };
+    });
+
+    if (
+        itens.some(
+            (item) =>
+                !item.marca ||
+                !item.data_validade ||
+                !item.fk_local ||
+                !Number.isFinite(item.quant_medida) ||
+                item.quant_medida <= 0
+        )
+    ) {
+        throw new Error("Preencha corretamente todas as informações dos itens.");
     }
 
+    const categoriaNome = document.querySelector("#categoria-insumo").value;
+
     return {
-
         nome: document.querySelector("#nome-insumo").value.trim(),
-
         descricao: document.querySelector("#descricao-insumo").value.trim(),
-
-        categoria: document.querySelector("#categoria-insumo").value,
-
-        unidade: document.querySelector("#unidade-insumo").value,
-
-        minimo: Number(document.querySelector("#estoque-minimo").value),
-
-        dataRecebimento: document.querySelector("#data-recebimento").value,
-
-        motivo: document.querySelector("#motivo-insumo").value.trim(),
-
-        observacao: document.querySelector("#observacao-insumo").value.trim(),
-
-        lotes
-
+        categoria: { nome: categoriaNome },
+        unidade_medida: document.querySelector("#unidade-insumo").value,
+        estoque_minimo: Number(document.querySelector("#estoque-minimo").value),
+        movimentacao: {
+            data_recebimento: document.querySelector("#data-recebimento").value,
+            motivo: document.querySelector("#motivo-insumo").value.trim(),
+            observacao: document.querySelector("#observacao-insumo").value.trim()
+        },
+        itens
     };
 }
 
-function salvarInsumo(event) {
+async function salvarInsumo(event) {
 
     event.preventDefault();
 
@@ -351,17 +318,17 @@ function salvarInsumo(event) {
 
         const dados = coletarDadosFormulario();
 
-        EstoqueController.cadastrar(dados);
+        await EstoqueController.cadastrar(dados);
 
         fecharModal();
 
         renderizarDashboard();
 
-        alert("Insumo cadastrado com sucesso!");
+        mostrarToast("Insumo cadastrado com sucesso!");
 
     } catch (erro) {
 
-        alert(erro.message);
+        mostrarToast(erro.message, "erro");
 
     }
 }
@@ -384,18 +351,19 @@ function atualizarSelectsGerenciados(opcaoRenomeada = null) {
         if (categoriasGerenciadas.includes(valorAtual)) categoriaSelect.value = valorAtual;
     }
 
+    const locaisBanco = EstoqueController.obterDados().locais || [];
+
     document.querySelectorAll(".lote-local").forEach(select => {
-        const valorAtual = opcaoRenomeada?.tipo === "local" &&
-            select.value === opcaoRenomeada.anterior
-            ? opcaoRenomeada.novo
-            : select.value;
+        const valorAtual = select.value;
 
         select.replaceChildren(
             new Option("Selecione", ""),
-            ...locaisGerenciados.map(local => new Option(local, local))
+            ...locaisBanco.map(local => new Option(local.nome, local.id_local))
         );
 
-        if (locaisGerenciados.includes(valorAtual)) select.value = valorAtual;
+        if (locaisBanco.some(local => String(local.id_local) === String(valorAtual))) {
+            select.value = valorAtual;
+        }
     });
 }
 
@@ -443,9 +411,10 @@ function fecharGerenciador() {
 function renderizarListaGerenciador() {
     if (!tipoGerenciadorAtual) return;
 
+    const locaisBanco = EstoqueController.obterDados().locais || [];
     const lista = tipoGerenciadorAtual === "categoria"
         ? categoriasGerenciadas
-        : locaisGerenciados;
+        : locaisBanco.map((local) => local.nome);
 
     const elemento = document.querySelector(
         tipoGerenciadorAtual === "categoria"
@@ -516,17 +485,10 @@ function renderizarListaGerenciador() {
         excluir.setAttribute("aria-label", `Excluir ${item}`);
         excluir.title = `Excluir ${item}`;
 
-        const iconeLixeira = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        iconeLixeira.setAttribute("viewBox", "0 0 18 18");
-        iconeLixeira.setAttribute("aria-hidden", "true");
-        iconeLixeira.classList.add("gerenciador-estoque-icone-lixeira");
-
-        const caminhoLixeira = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        caminhoLixeira.setAttribute(
-            "d",
-            "M3 5h12M7 5V3.5h4V5m2 0-.6 9.5H5.6L5 5m2.5 2.5v4m3-4v4"
-        );
-        iconeLixeira.appendChild(caminhoLixeira);
+        const iconeLixeira = document.createElement("img");
+        iconeLixeira.src = "/public/assets/lixeira.vermelha.png";
+        iconeLixeira.alt = `Excluir ${item}`;
+        iconeLixeira.className = "gerenciador-estoque-icone-lixeira";
         excluir.appendChild(iconeLixeira);
 
         acoes.append(editar, excluir);
@@ -535,7 +497,7 @@ function renderizarListaGerenciador() {
     });
 }
 
-function adicionarItemGerenciador() {
+async function adicionarItemGerenciador() {
     if (!tipoGerenciadorAtual) return;
 
     const input = document.querySelector(
@@ -549,6 +511,29 @@ function adicionarItemGerenciador() {
     if (!nome) {
         alert("Digite um nome antes de adicionar.");
         input.focus();
+        return;
+    }
+
+    if (tipoGerenciadorAtual === "local" && itemEmEdicao === null) {
+        const tipoSelect = document.querySelector("#tipo-novo-local");
+        const tipo = tipoSelect ? tipoSelect.value : "";
+
+        if (!tipo) {
+            mostrarToast("Selecione o tipo do local de armazenamento.", "erro");
+            tipoSelect?.focus();
+            return;
+        }
+
+        try {
+            await EstoqueController.cadastrarLocal({ nome, tipo });
+            input.value = "";
+            tipoSelect.value = "";
+            renderizarListaGerenciador();
+            atualizarSelectsGerenciados();
+            mostrarToast("Local de armazenamento cadastrado!");
+        } catch (erro) {
+            mostrarToast(erro.message, "erro");
+        }
         return;
     }
 
@@ -600,9 +585,10 @@ function adicionarItemGerenciador() {
 function editarItemGerenciador(indice) {
     if (!tipoGerenciadorAtual) return;
 
+    const locaisBanco = EstoqueController.obterDados().locais || [];
     const lista = tipoGerenciadorAtual === "categoria"
         ? categoriasGerenciadas
-        : locaisGerenciados;
+        : locaisBanco.map((local) => local.nome);
 
     const input = document.querySelector(
         tipoGerenciadorAtual === "categoria"
@@ -692,7 +678,7 @@ function excluirItemGerenciador(indice) {
 // TRATAR CLIQUES
 // ==========================================
 
-function tratarClique(event) {
+async function tratarClique(event) {
 
     const botao = event.target.closest("[data-action]");
 
@@ -717,10 +703,19 @@ function tratarClique(event) {
         case "editar-insumo": {
             const insumo = buscarInsumoPorId(botao.dataset.id);
             document.body.appendChild(
-                editar(insumo, (dadosAtualizados) => {
-                    EstoqueController.editar(insumo.id, dadosAtualizados);
-                    renderizarDashboard();
-                })
+                editar(
+                    insumo,
+                    async (dadosAtualizados) => {
+                        try {
+                            await EstoqueController.editar(insumo.id_insumo ?? insumo.id, dadosAtualizados);
+                            renderizarDashboard();
+                            mostrarToast("Insumo atualizado com sucesso!");
+                        } catch (erro) {
+                            mostrarToast(erro.message, "erro");
+                        }
+                    },
+                    categoriasGerenciadas
+                )
             );
             break;
         }
@@ -728,12 +723,13 @@ function tratarClique(event) {
         case "registrar-entrada": {
             const insumo = buscarInsumoPorId(botao.dataset.id);
             document.body.appendChild(
-                renderRegistrarEntrada(insumo, (payload) => {
+                renderRegistrarEntrada(insumo, async (payload) => {
                     try {
-                        EstoqueController.registrarEntrada(insumo.id, payload);
+                        await EstoqueController.registrarEntrada(insumo.id_insumo ?? insumo.id, payload);
                         renderizarDashboard();
+                        mostrarToast("Entrada registrada com sucesso!");
                     } catch (erro) {
-                        alert(erro.message);
+                        mostrarToast(erro.message, "erro");
                     }
                 })
             );
@@ -743,15 +739,35 @@ function tratarClique(event) {
         case "registrar-saida": {
             const insumo = buscarInsumoPorId(botao.dataset.id);
             document.body.appendChild(
-                renderRegistrarSaida(insumo, (payload) => {
+                renderRegistrarSaida(insumo, async (payload) => {
                     try {
-                        EstoqueController.registrarSaida(insumo.id, payload);
+                        await EstoqueController.registrarSaida(insumo.id_insumo ?? insumo.id, payload);
                         renderizarDashboard();
+                        mostrarToast("Saída registrada com sucesso!");
                     } catch (erro) {
-                        alert(erro.message);
+                        mostrarToast(erro.message, "erro");
                     }
                 })
             );
+            break;
+        }
+
+        case "ver-itens": {
+            const insumo = buscarInsumoPorId(botao.dataset.id);
+            const id = insumo.id_insumo ?? insumo.id;
+
+            if (!Array.isArray(insumo.estoqueItens) && id) {
+                try {
+                    const resposta = await EstoqueController.listarItensInsumo(id);
+                    insumo.estoqueItens = Array.isArray(resposta)
+                        ? resposta
+                        : resposta.itens || resposta.estoqueItens || [];
+                } catch (erro) {
+                    mostrarToast(erro.message, "erro");
+                }
+            }
+
+            document.body.appendChild(renderVisualizarItens(insumo));
             break;
         }
 
@@ -787,32 +803,6 @@ function tratarClique(event) {
 
             break;
 
-        case "aumentar-lotes":
-
-            if (document.querySelectorAll(".linha-lote").length >= 30) {
-                alert("Limite máximo de 30 itens.");
-                return;
-            }
-
-            adicionarLote();
-
-            break;
-
-        case "diminuir-lotes": {
-
-            const linhas = document.querySelectorAll(".linha-lote");
-
-            if (linhas.length <= 1) return;
-
-            linhas[linhas.length - 1].remove();
-
-            atualizarNumeracao();
-
-            atualizarTotal();
-
-            break;
-        }
-
         case "ordenar":
 
             ordemAlfabetica = !ordemAlfabetica;
@@ -822,11 +812,7 @@ function tratarClique(event) {
             break;
 
         case "ver-movimentacoes":
-
-            alert(
-                "A visualização completa das movimentações será integrada posteriormente."
-            );
-
+            window.location.href = "/movimentacoes-recentes";
             break;
 
         case "gerenciar-categorias":
@@ -862,6 +848,20 @@ function tratarClique(event) {
             excluirItemGerenciador(Number(botao.dataset.indice));
             break;
     }
+}
+
+function mostrarToast(mensagem, tipo = "sucesso") {
+    const toastAnterior = document.querySelector(".toast-notificacao");
+    if (toastAnterior) toastAnterior.remove();
+
+    const toast = document.createElement("div");
+    toast.className = `toast-notificacao ${tipo === "erro" ? "toast-erro" : "toast-sucesso"}`;
+    toast.textContent = mensagem;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
 }
 
 // ==========================================
@@ -963,4 +963,13 @@ document.addEventListener("keydown", event => {
 
 });
 
-renderizarDashboard();
+async function iniciarEstoque() {
+    try {
+        await EstoqueController.carregarDados();
+    } catch (erro) {
+        mostrarToast(erro.message, "erro");
+    }
+    renderizarDashboard();
+}
+
+iniciarEstoque();

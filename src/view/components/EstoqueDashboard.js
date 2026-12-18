@@ -5,25 +5,36 @@ export function EstoqueDashboard({
     movimentacoes
 }) {
 
-    const formatarQuantidade = (valor) => {
-        return Number.isInteger(valor)
-            ? valor
-            : valor.toLocaleString("pt-BR", {
-                minimumFractionDigits: 1,
-                maximumFractionDigits: 2
-            });
-    };
+    function formatarQuantidade(valor) {
+        return Number(valor ?? 0).toLocaleString("pt-BR", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 3
+        });
+    }
+
+    function formatarDataHora(dataISO) {
+        if (!dataISO) return "-";
+        const d = new Date(dataISO);
+        if (Number.isNaN(d.getTime())) return dataISO;
+        return d.toLocaleString("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        }).replace(",", "");
+    }
 
     const obterStatus = (item) => {
 
-        if (item.saldo <= 0) {
+        if (item.quantidade_disponivel <= 0) {
             return {
                 texto: "Vazio",
                 classe: "vazio"
             };
         }
 
-        if (item.saldo < item.minimo) {
+        if (item.quantidade_disponivel < item.estoque_minimo) {
             return {
                 texto: "Abaixo",
                 classe: "abaixo"
@@ -65,7 +76,7 @@ export function EstoqueDashboard({
                     </div>
 
                     <div>
-                        <strong>${indicadores.cadastrados}</strong>
+                        <strong>${indicadores.totalInsumos}</strong>
                         <span>Insumos cadastrados</span>
                     </div>
 
@@ -78,7 +89,7 @@ export function EstoqueDashboard({
                     </div>
 
                     <div>
-                        <strong>${indicadores.itensFisicos}</strong>
+                        <strong>${indicadores.totalItens}</strong>
                         <span>Itens físicos</span>
                     </div>
 
@@ -173,18 +184,18 @@ export function EstoqueDashboard({
                                         ${item.nome}
                                     </td>
 
-                                    <td>${item.categoria}</td>
+                                    <td>${item.categoria?.nome || "-"}</td>
 
-                                    <td>${item.itens}</td>
+                                    <td>${Array.isArray(item.itens) ? item.itens.length : (item.itens ?? 0)}</td>
 
                                     <td>
-                                        ${formatarQuantidade(item.saldo)}
-                                        ${item.unidade}
+                                        ${formatarQuantidade(item.quantidade_disponivel)}
+                                        ${item.unidade_medida}
                                     </td>
 
                                     <td>
-                                        ${formatarQuantidade(item.minimo)}
-                                        ${item.unidade}
+                                        ${formatarQuantidade(item.estoque_minimo)}
+                                        ${item.unidade_medida}
                                     </td>
 
                                     <td>
@@ -194,12 +205,11 @@ export function EstoqueDashboard({
                                     </td>
 
                                     <td class="acoes-insumo">
-
                                         <button
                                             type="button"
                                             class="acao-btn editar"
                                             data-action="editar-insumo"
-                                            data-id="${item.id_insumo ?? item.id ?? item.nome}"
+                                            data-id="${item.id_insumo}"
                                             title="Editar insumo"
                                         >✎</button>
 
@@ -207,7 +217,7 @@ export function EstoqueDashboard({
                                             type="button"
                                             class="acao-btn entrada"
                                             data-action="registrar-entrada"
-                                            data-id="${item.id_insumo ?? item.id ?? item.nome}"
+                                            data-id="${item.id_insumo}"
                                             title="Registrar entrada"
                                         >↪</button>
 
@@ -215,10 +225,17 @@ export function EstoqueDashboard({
                                             type="button"
                                             class="acao-btn saida"
                                             data-action="registrar-saida"
-                                            data-id="${item.id_insumo ?? item.id ?? item.nome}"
+                                            data-id="${item.id_insumo}"
                                             title="Registrar saída"
                                         >➜</button>
 
+                                        <button
+                                            type="button"
+                                            class="acao-btn visualizar"
+                                            data-action="ver-itens"
+                                            data-id="${item.id_insumo}"
+                                            title="Ver itens cadastrados"
+                                        >👁</button>
                                     </td>
                                 </tr>
                             `;
@@ -264,42 +281,37 @@ export function EstoqueDashboard({
                                 <th>Data e hora</th>
                                 <th>Movimentação</th>
                                 <th>Insumo</th>
-                                <th>Motivo</th>
+                                <th>Responsável</th>
                                 <th>Quantidade</th>
                             </tr>
                         </thead>
 
                         <tbody>
 
-                            ${movimentacoes.map(mov => `
-                                <tr>
+                            ${movimentacoes.map(mov => {
+                                const isEntrada = mov.movement === "Entrada";
+                                return `
+                                    <tr>
+                                        <td>
+                                            <span class="mov-icon ${isEntrada ? "mov-entrada" : "mov-saida"}">
+                                                ➜
+                                            </span>
+                                        </td>
 
-                                    <td>
-                                        <span class="mov-icon ${mov.tipo === "Entrada" ? "mov-entrada" : "mov-saida"}">
-                                            ${mov.tipo === "Entrada" ? "➜" : "➜"}
-                                        </span>
-                                    </td>
+                                        <td>${mov.time || "-"}</td>
 
-                                    <td>
-                                        ${mov.data} ${mov.hora}
-                                    </td>
+                                        <td>${mov.movement || "-"}</td>
 
-                                    <td>${mov.tipo}</td>
+                                        <td>${mov.product || "-"}</td>
 
-                                    <td>${mov.insumo}</td>
+                                        <td>${mov.responsible || "-"}</td>
 
-                                    <td>${mov.motivo}</td>
-
-                                    <td class="${mov.tipo === "Entrada" ? "quantidade-entrada" : "quantidade-saida"}">
-
-                                        ${mov.tipo === "Entrada" ? "+" : "-"}
-                                        ${formatarQuantidade(mov.quantidade)}
-                                        ${mov.unidade}
-
-                                    </td>
-
-                                </tr>
-                            `).join("")}
+                                        <td class="${isEntrada ? "quantidade-entrada" : "quantidade-saida"}">
+                                            ${isEntrada ? "+" : "-"} ${mov.quantity || "-"}
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join("")}
 
                             ${movimentacoes.length === 0 ? `
                                 <tr>

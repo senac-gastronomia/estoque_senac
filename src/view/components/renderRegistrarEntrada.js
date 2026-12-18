@@ -7,6 +7,13 @@ function garantirEstiloRegistrarEntrada() {
     }
 }
 
+function formatarNumero(valor) {
+    return Number(valor || 0).toLocaleString('pt-BR', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 3
+    });
+}
+
 function criarCampoEntrada(labelTexto, inputEl, obrigatorio = false) {
     const wrapper = document.createElement('div');
     wrapper.className = 'entrada-campo';
@@ -144,7 +151,7 @@ export const renderRegistrarEntrada = (insumo = {}, onConfirmar) => {
 
     const resumoSaldoValor = document.createElement('div');
     resumoSaldoValor.className = 'insumo-resumo-saldo-valor';
-    resumoSaldoValor.textContent = `${saldoAtual} ${unidade}`;
+    resumoSaldoValor.textContent = `${formatarNumero(saldoAtual)} ${unidade}`;
 
     resumoDir.appendChild(resumoSaldoLabel);
     resumoDir.appendChild(resumoSaldoValor);
@@ -290,9 +297,9 @@ export const renderRegistrarEntrada = (insumo = {}, onConfirmar) => {
     const cardEntrada = criarCardSaldo('total-entrada', '➔', 'Entrada total');
     const cardFinal = criarCardSaldo('saldo-final', '/public/assets/caixa.png', 'Saldo final');
 
-    cardAnterior.valorEl.textContent = `${saldoAtual} ${unidade}`;
-    cardEntrada.valorEl.textContent = `+ 0,000 ${unidade}`;
-    cardFinal.valorEl.textContent = `${saldoAtual.toFixed(3).replace('.', ',')} ${unidade}`;
+    cardAnterior.valorEl.textContent = `${formatarNumero(saldoAtual)} ${unidade}`;
+    cardEntrada.valorEl.textContent = `+ 0 ${unidade}`;
+    cardFinal.valorEl.textContent = `${formatarNumero(saldoAtual)} ${unidade}`;
 
     saldosGrid.appendChild(cardAnterior.card);
     saldosGrid.appendChild(cardEntrada.card);
@@ -340,8 +347,8 @@ export const renderRegistrarEntrada = (insumo = {}, onConfirmar) => {
         });
 
         const saldoFinal = saldoAtual + entradaTotal;
-        cardEntrada.valorEl.textContent = `+ ${entradaTotal.toFixed(3).replace('.', ',')} ${unidade}`;
-        cardFinal.valorEl.textContent = `${saldoFinal.toFixed(3).replace('.', ',')} ${unidade}`;
+        cardEntrada.valorEl.textContent = `+ ${formatarNumero(entradaTotal)} ${unidade}`;
+        cardFinal.valorEl.textContent = `${formatarNumero(saldoFinal)} ${unidade}`;
     };
 
     const criarLinha = (dados = {}) => {
@@ -374,7 +381,7 @@ export const renderRegistrarEntrada = (insumo = {}, onConfirmar) => {
         inputQtd.required = true;
         inputQtd.min = '0.001';
         inputQtd.step = 'any';
-        inputQtd.placeholder = '0,000';
+        inputQtd.placeholder = '0';
         inputQtd.value = dados.quantidade ?? '';
         inputQtd.addEventListener('input', atualizarSaldos);
         tdQtd.appendChild(inputQtd);
@@ -399,7 +406,13 @@ export const renderRegistrarEntrada = (insumo = {}, onConfirmar) => {
         btnRemover.type = 'button';
         btnRemover.className = 'entrada-btn-remover';
         btnRemover.title = 'Remover';
-        btnRemover.textContent = '🗑';
+
+        const iconeLixeira = document.createElement('img');
+        iconeLixeira.src = '/public/assets/lixeira.vermelha.png';
+        iconeLixeira.alt = 'Remover';
+        iconeLixeira.className = 'entrada-btn-remover-icone';
+        btnRemover.appendChild(iconeLixeira);
+
         btnRemover.addEventListener('click', () => {
             if (tbody.querySelectorAll('tr').length > 1) {
                 tr.remove();
@@ -481,7 +494,7 @@ export const renderRegistrarEntrada = (insumo = {}, onConfirmar) => {
         };
 
         console.log('Dados da entrada prontos para envio:', payload);
-        alert(`Entrada de +${entradaTotal} ${unidade} registrada para "${nomeInsumo}"!`);
+        //  alert(`Entrada de +${entradaTotal} ${unidade} registrada para "${nomeInsumo}"!`);
         if (typeof onConfirmar === 'function') {
             onConfirmar(payload);
         }

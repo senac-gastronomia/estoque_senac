@@ -291,6 +291,13 @@
     font-size: 15px;
 }
 
+.entrada-btn-remover-icone {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+}
+
 .entrada-btn-add-linha {
     margin-top: 10px;
     background: transparent;
@@ -397,6 +404,7 @@
 }
 
 @media (max-width: 700px) {
+
     .entrada-grid-2,
     .entrada-saldos-grid {
         grid-template-columns: 1fr;

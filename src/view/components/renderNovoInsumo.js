@@ -1,12 +1,3 @@
-function garantirEstiloNovoInsumo() {
-    if (!document.querySelector('link[href*="css/novoInsumo.css"]')) {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = 'css/novoInsumo.css';
-        document.head.appendChild(link);
-    }
-}
-
 function criarCampo(labelTexto, inputEl, obrigatorio = false) {
     const wrapper = document.createElement('div');
     wrapper.className = 'novo-insumo-campo';

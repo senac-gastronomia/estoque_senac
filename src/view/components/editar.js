@@ -7,7 +7,7 @@ function garantirEstiloEditar() {
     }
 }
 
-export const editar = (insumo = {}, onConfirmar) => {
+export const editar = (insumo = {}, onConfirmar, categoriasDisponiveis = null) => {
     garantirEstiloEditar();
 
     const container = document.createElement('div');
@@ -78,22 +78,32 @@ export const editar = (insumo = {}, onConfirmar) => {
     const campoDescricao = criarCampo('Descrição', descricao);
 
     const selectCategoria = document.createElement('select');
-    const categorias = [
-        'Proteínas Animais',
-        'FVL (Frutas, Legumes, Vegetais)',
-        'Laticínios',
-        'Bebidas',
+    const categoriasPadrao = [
         'Farináceos',
         'Confeitaria',
-        'Óleos e Gorduras',
-        'Condimentos'
+        'Laticínios',
+        'Óleos e gorduras',
+        'Hortifruti',
+        'Carnes',
+        'Temperos',
+        'Outros'
     ];
+
+    const categorias = Array.isArray(categoriasDisponiveis) && categoriasDisponiveis.length > 0
+        ? [...categoriasDisponiveis]
+        : categoriasPadrao;
+
+    const categoriaAtual = insumo.categoria?.nome ?? insumo.categoria ?? '';
+
+    if (categoriaAtual && !categorias.includes(categoriaAtual)) {
+        categorias.push(categoriaAtual);
+    }
 
     categorias.forEach(categoria => {
         const option = document.createElement('option');
         option.value = categoria;
         option.textContent = categoria;
-        if (insumo.categoria === categoria) option.selected = true;
+        if (categoriaAtual === categoria) option.selected = true;
         selectCategoria.appendChild(option);
     });
 
@@ -112,7 +122,7 @@ export const editar = (insumo = {}, onConfirmar) => {
         { value: 'cx', label: 'Caixa' }
     ];
 
-    const unidadeAtual = insumo.unidade || insumo.unidade_medida || 'kg';
+    const unidadeAtual = insumo.unidade_medida || insumo.unidade || 'kg';
 
     medidas.forEach(({ value, label }) => {
         const option = document.createElement('option');
@@ -128,12 +138,12 @@ export const editar = (insumo = {}, onConfirmar) => {
     inputQuantidade.type = 'number';
     inputQuantidade.min = '0';
     inputQuantidade.step = 'any';
-    inputQuantidade.value = insumo.minimo ?? 0;
+    inputQuantidade.value = insumo.estoque_minimo ?? insumo.minimo ?? 0;
     inputQuantidade.required = true;
 
     const campoQuantidade = criarCampo('Estoque mínimo *', inputQuantidade);
 
-    const saldoNum = insumo.saldo ?? insumo.quantidade_disponivel ?? 0;
+    const saldoNum = insumo.quantidade_disponivel ?? insumo.saldo ?? 0;
     const inputSaldo = document.createElement('input');
     inputSaldo.type = 'text';
     inputSaldo.value = `${saldoNum} ${unidadeAtual}`;
@@ -222,9 +232,9 @@ export const editar = (insumo = {}, onConfirmar) => {
         const dadosAtualizados = {
             nome: inputNome.value.trim(),
             descricao: descricao.value.trim(),
-            categoria: selectCategoria.value,
-            unidade: selectMedida.value,
-            minimo: Number(inputQuantidade.value)
+            categoria: { nome: selectCategoria.value },
+            unidade_medida: selectMedida.value,
+            estoque_minimo: Number(inputQuantidade.value)
         };
 
         if (typeof onConfirmar === 'function') {

@@ -538,12 +538,12 @@ body.modal-aberto {
 }
 
 .form-campo label span,
-.tabela-lotes th > span,
-.tabela-lotes th .cabecalho-local > span > span {
+.tabela-lotes th>span,
+.tabela-lotes th .cabecalho-local>span>span {
     color: #dc3030;
 }
 
-.cabecalho-local > span {
+.cabecalho-local>span {
     color: #111827;
 }
 
@@ -574,7 +574,7 @@ body.modal-aberto {
 
 .recebimento-topo {
     display: grid;
-    grid-template-columns: 160px 185px auto 1fr;
+    grid-template-columns: 160px auto 1fr;
     align-items: end;
     gap: 12px;
     margin-bottom: 15px;
@@ -695,6 +695,16 @@ body.modal-aberto {
     color: #df2929;
     font-size: 19px;
     padding: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icone-excluir-lote {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
 }
 
 .btn-adicionar-linha {
@@ -854,8 +864,8 @@ body.modal-aberto {
     margin-bottom: 0;
 }
 
-.tres-colunas > .form-campo > label,
-.tres-colunas > .form-campo > .campo-label-gerenciavel {
+.tres-colunas>.form-campo>label,
+.tres-colunas>.form-campo>.campo-label-gerenciavel {
     display: flex;
     align-items: center;
     min-height: 23px;
@@ -888,8 +898,8 @@ body.modal-aberto {
     gap: 9px;
 }
 
-body.dark-theme .cabecalho-local > span,
-html[data-theme="dark"] .cabecalho-local > span {
+body.dark-theme .cabecalho-local>span,
+html[data-theme="dark"] .cabecalho-local>span {
     color: #ffffff !important;
 }
 
@@ -912,4 +922,38 @@ html[data-theme="dark"] .cabecalho-local > span {
     height: 28px;
     object-fit: contain;
     display: block;
+}
+
+.toast-notificacao {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+}
+
+.toast-sucesso {
+    background-color: #16a34a;
+}
+
+.toast-erro {
+    background-color: #dc2626;
+}
+
+.acao-btn.visualizar {
+    color: #475569;
+    background: rgba(71, 85, 105, 0.12);
+}
+
+.modal-visualizar-itens {
+    max-width: 720px;
+}
+
+.modal-visualizar-itens .tabela-lotes td:first-child {
+    text-align: left;
 }

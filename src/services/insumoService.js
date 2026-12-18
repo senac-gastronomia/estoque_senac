@@ -118,23 +118,21 @@ class InsumoService {
 
         if (
             !nome ||
-            !descricao ||
             !unidade_medida ||
             estoque_minimo === undefined ||
             estoque_minimo === null ||
             estoque_minimo === ""
         ) {
-            throw new Error("Nome, descrição, unidade de medida e estoque mínimo são obrigatórios!");
+            throw new Error("Nome, unidade de medida e estoque mínimo são obrigatórios!");
         }
 
         const nomeLimpo = String(nome).trim();
-        const descricaoLimpa = String(descricao).trim();
+        const descricaoLimpa = descricao ? String(descricao).trim() : null;
         const unidadeMedidaLimpa = String(unidade_medida).trim();
         const estoqueMinimoNum = Number(estoque_minimo);
 
         if (
             !nomeLimpo ||
-            !descricaoLimpa ||
             !unidadeMedidaLimpa ||
             Number.isNaN(estoqueMinimoNum) ||
             estoqueMinimoNum < 0
@@ -205,13 +203,26 @@ class InsumoService {
     static async listarTodos() {
         const insumos = await InsumoModel.listarTodos();
 
-        return insumos.map((insumo) => ({
-            ...insumo,
-            status_estoque: this.calcularStatusEstoque(
-                insumo.quantidade_disponivel,
-                insumo.estoque_minimo
-            )
-        }));
+        const insumosComItens = await Promise.all(
+            insumos.map(async (insumo) => {
+                const itens = await ItemModel.listarPorInsumo(insumo.id_insumo);
+                const itensValidos = (itens || []).filter(
+                    (item) => item && Number(item.quant_medida) > 0
+                );
+
+                return {
+                    ...insumo,
+                    estoqueItens: itensValidos,
+                    quantidade_itens: itensValidos.length,
+                    status_estoque: this.calcularStatusEstoque(
+                        insumo.quantidade_disponivel,
+                        insumo.estoque_minimo
+                    )
+                };
+            })
+        );
+
+        return insumosComItens;
     }
 
     static async listarItensPorInsumo(id_insumo) {
@@ -464,9 +475,7 @@ class InsumoService {
         }
 
         if (dados.descricao !== undefined) {
-            const descricaoLimpa = String(dados.descricao).trim();
-            if (!descricaoLimpa) throw new Error("A descrição do insumo não pode ficar vazia!");
-            camposAtualizar.descricao = descricaoLimpa;
+            camposAtualizar.descricao = dados.descricao ? String(dados.descricao).trim() : null;
         }
 
         if (dados.unidade_medida !== undefined) {
