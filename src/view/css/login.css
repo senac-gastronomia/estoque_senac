@@ -9,8 +9,9 @@
 body,
 html,
 #app {
-    width: 100vw;
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     background-color: #f4f4f4;
 }
@@ -49,7 +50,7 @@ html,
         flex-direction: column;
         justify-content: space-between;
         align-items: center;
-        padding: 40px 60px;
+        padding: 40px clamp(20px, 4vw, 60px);
         box-shadow: 10px 0 25px rgba(0, 0, 0, 0.05);
         z-index: 3;
 
@@ -79,26 +80,35 @@ html,
         .estoqueCard {
             display: flex;
             align-items: center;
-            gap: 20%;
+            gap: clamp(8px, 2vw, 18px);
             background: #ffffff;
-            padding: 15px 40px;
+            padding: 15px clamp(14px, 2.4vw, 30px);
             border-radius: 16px;
             box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.61);
             border: 1px solid #f0f0f0;
-            width: 80%;
+            width: min(100%, 420px);
+            min-width: 0;
             justify-content: flex-start;
 
             .imgContainer {
+                flex: 0 0 clamp(48px, 6.5vw, 82px);
+
                 img {
-                    width: 100px;
+                    display: block;
+                    width: 100%;
+                    height: auto;
                 }
             }
 
             p {
-                font-size: 40px;
+                flex: 1 1 auto;
+                min-width: 0;
+                font-size: clamp(16px, 3.2vw, 38px);
                 font-weight: bold;
                 color: #004587;
+                line-height: 1.1;
                 margin: 0;
+                white-space: nowrap;
 
                 .textEstoqueB {
                     text-decoration: underline;
@@ -276,17 +286,150 @@ body.dark-theme .estoqueCard {
     color: #f1f1f1;
 }
 
-body.dark-theme .logoSenacContainer p,
-body.dark-theme .suportContainer b,
-body.dark-theme .suportContainer p {
+body.dark-theme .division .containerLeft .logoSenacContainer p,
+body.dark-theme .division .containerLeft .logoSenacContainer p .textLogoB,
+body.dark-theme .division .containerLeft .suportContainer b {
+    color: #f1f1f1;
+}
+
+body.dark-theme .division .containerLeft .suportContainer p {
     color: #d3d7df;
 }
 
-body.dark-theme .estoqueCard p,
+body.dark-theme .division .containerLeft .estoqueCard,
+body.dark-theme .division .containerLeft .estoqueCard p,
+body.dark-theme .division .containerLeft .estoqueCard .textEstoqueB,
 body.dark-theme .containerLeft .textLogoB {
     color: #f1f1f1;
 }
 
-html[data-theme="dark"] img[src*="/caixa_preta.png"] {
+body.dark-theme .division .containerLeft .estoqueCard {
+    background-color: #242832;
+    border-color: #3b414d;
+}
+
+body.dark-theme .division .containerRight .loginContainer {
+    background-color: #242832;
+    border: 1px solid #3b414d;
+}
+
+html[data-theme="dark"] .division .containerLeft .estoqueCard .imgContainer img {
     filter: brightness(0) invert(1);
+}
+
+.login-theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.login-theme-toggle:hover {
+    background: #f3f4f6;
+}
+
+.login-theme-icon {
+    font-size: 17px;
+    line-height: 1;
+}
+
+body.dark-theme .login-theme-toggle {
+    border-color: #4b5563;
+    background: #242832;
+    color: #f1f1f1;
+}
+
+body.dark-theme .login-theme-toggle:hover {
+    background: #343a46;
+}
+
+@media (max-width: 600px) {
+    .login-theme-toggle {
+        top: 12px;
+        right: 12px;
+        min-height: 38px;
+        padding: 0 11px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 900px) {
+    body,
+    html,
+    #app {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .loginScreen {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .background {
+        width: 100%;
+        height: 100%;
+    }
+
+    .division {
+        height: auto;
+        min-height: 100vh;
+        flex-direction: column;
+    }
+
+    .division .containerLeft {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 76px 20px 20px;
+        gap: 24px;
+        justify-content: center;
+    }
+
+    .division .containerLeft .logoSenacContainer {
+        margin-top: 0;
+    }
+
+    .division .containerLeft .logoSenacContainer .senacLogo {
+        width: min(280px, 70vw);
+    }
+
+    .division .containerLeft .estoqueCard {
+        width: min(100%, 420px);
+        padding: 14px clamp(12px, 4vw, 24px);
+    }
+
+    .division .containerLeft .suportContainer {
+        align-self: center;
+        margin-bottom: 0;
+    }
+
+    .division .containerRight {
+        width: 100%;
+        height: auto;
+        min-height: 500px;
+        padding: 24px 20px;
+    }
+
+    .division .containerRight .loginContainer {
+        width: min(100%, 440px);
+    }
 }

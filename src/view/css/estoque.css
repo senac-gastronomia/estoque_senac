@@ -538,8 +538,13 @@ body.modal-aberto {
 }
 
 .form-campo label span,
-.tabela-lotes th span {
+.tabela-lotes th > span,
+.tabela-lotes th .cabecalho-local > span > span {
     color: #dc3030;
+}
+
+.cabecalho-local > span {
+    color: #111827;
 }
 
 .form-campo input,
@@ -831,6 +836,61 @@ body.modal-aberto {
     .btn-cadastrar {
         width: 100%;
     }
+}
+
+
+/* =====================================
+   GERENCIADORES DE CATEGORIAS E LOCAIS
+===================================== */
+
+.campo-label-gerenciavel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.campo-label-gerenciavel label {
+    margin-bottom: 0;
+}
+
+.tres-colunas > .form-campo > label,
+.tres-colunas > .form-campo > .campo-label-gerenciavel {
+    display: flex;
+    align-items: center;
+    min-height: 23px;
+    margin-bottom: 0;
+}
+
+.btn-gerenciar {
+    width: 23px;
+    height: 23px;
+    border: none;
+    border-radius: 6px;
+    background: #fff0df;
+    color: #df6c00;
+    font-size: 19px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-gerenciar:hover {
+    background: #ffe0bd;
+}
+
+.cabecalho-local {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+}
+
+body.dark-theme .cabecalho-local > span,
+html[data-theme="dark"] .cabecalho-local > span {
+    color: #ffffff !important;
 }
 
 .indicador-icone .indicador-img {

@@ -71,6 +71,7 @@ function criarTabelaEstoque() {
                 display: flex;
                 align-items: center;
                 gap: 12px;
+                min-width: 0;
             }
             .estoque-title-group img {
                 width: 32px;
@@ -82,12 +83,16 @@ function criarTabelaEstoque() {
                 font-size: 20px;
                 color: #111111;
                 font-weight: bold;
+                overflow-wrap: anywhere;
             }
             /* Estilos da Barra de Pesquisa */
             .estoque-search {
                 position: relative;
                 display: flex;
                 align-items: center;
+                flex: 1 1 250px;
+                min-width: 0;
+                max-width: 100%;
             }
             .estoque-search input {
                 padding: 8px 35px 8px 12px;
@@ -96,7 +101,9 @@ function criarTabelaEstoque() {
                 font-size: 14px;
                 color: #333;
                 outline: none;
-                width: 250px;
+                width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
             }
             .estoque-search input::placeholder {
                 color: #999;
@@ -115,9 +122,12 @@ function criarTabelaEstoque() {
             .estoque-table-container {
                 overflow-x: auto;
                 width: 100%;
+                max-width: 100%;
+                -webkit-overflow-scrolling: touch;
             }
             .estoque-table {
                 width: 100%;
+                min-width: 650px;
                 border-collapse: collapse;
                 text-align: left;
             }
@@ -185,7 +195,7 @@ function criarTabelaEstoque() {
         <div class="estoque-card">
             <div class="estoque-header">
                 <div class="estoque-title-group">
-                    <img src="/public/assets/carrinho_deposito.laranja.png" alt="Ícone"
+                    <img src="/public/assets/carrinho_deposito.laranja.png" alt="Ícone">
                     <h2>Ingredientes e produtos em estoque</h2>
                 </div>
                 

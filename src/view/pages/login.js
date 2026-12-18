@@ -1,4 +1,5 @@
-const temaSalvo = localStorage.getItem('tema-aplicacao') === 'dark'
+const CHAVE_TEMA = 'tema-aplicacao';
+const temaSalvo = localStorage.getItem(CHAVE_TEMA) === 'dark'
     ? 'dark'
     : 'light';
 document.documentElement.setAttribute('data-theme', temaSalvo);
@@ -188,3 +189,52 @@ loginContainer.appendChild(microsoftWrapper);
 loginContainer.appendChild(alertaExclusivo);
 alertaExclusivo.appendChild(imgAlerta);
 alertaExclusivo.appendChild(alertaTxt);
+
+const botaoTema = document.createElement('button');
+botaoTema.type = 'button';
+botaoTema.className = 'login-theme-toggle';
+
+const iconeTema = document.createElement('span');
+iconeTema.className = 'login-theme-icon';
+iconeTema.setAttribute('aria-hidden', 'true');
+
+const textoTema = document.createElement('span');
+textoTema.className = 'login-theme-label';
+
+botaoTema.append(iconeTema, textoTema);
+loginScreen.appendChild(botaoTema);
+
+function atualizarBotaoTema(tema) {
+    const temaClaroAtivo = tema !== 'dark';
+
+    iconeTema.textContent = temaClaroAtivo ? '🌙' : '☀️';
+    textoTema.textContent = temaClaroAtivo ? 'Tema escuro' : 'Tema claro';
+    botaoTema.setAttribute(
+        'aria-label',
+        temaClaroAtivo ? 'Ativar tema escuro' : 'Ativar tema claro'
+    );
+    botaoTema.title = temaClaroAtivo ? 'Ativar tema escuro' : 'Ativar tema claro';
+}
+
+function alternarTemaLogin() {
+    const novoTema = document.documentElement.getAttribute('data-theme') === 'dark'
+        ? 'light'
+        : 'dark';
+
+    localStorage.setItem(CHAVE_TEMA, novoTema);
+    document.documentElement.setAttribute('data-theme', novoTema);
+    document.body.classList.toggle('dark-theme', novoTema === 'dark');
+    atualizarBotaoTema(novoTema);
+}
+
+botaoTema.addEventListener('click', alternarTemaLogin);
+atualizarBotaoTema(temaSalvo);
+
+window.addEventListener('storage', evento => {
+    if (evento.key !== CHAVE_TEMA) return;
+
+    const tema = evento.newValue === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', tema);
+    document.body.classList.toggle('dark-theme', tema === 'dark');
+    atualizarBotaoTema(tema);
+});
