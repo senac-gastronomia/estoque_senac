@@ -157,11 +157,39 @@
  /* RODAPÉ DO CARD */
 
  .solicitacao-rodape {
-     display: flex;
-     justify-content: flex-end;
-     padding: 12px 30px;
-     border-top: 1px solid #e5e5e5;
- }
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 10px;
+    margin-bottom: 5px;
+    margin-top: 0px;
+    margin-left: 0px;
+}
+
+.btn-concluir-pedido {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    background-color: #F7941D;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease;
+}
+
+.btn-concluir-pedido:hover:not(:disabled) {
+    background-color: #15803d;
+}
+
+.btn-concluir-pedido:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
 
  .btn-ver-pedido {
      display: flex;

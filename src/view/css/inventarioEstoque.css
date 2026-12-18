@@ -336,3 +336,147 @@ body {
   display: block;
 }
 
+.btn-ver-inventario {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #d0d5dd;
+  background: #ffffff;
+  color: #1d2939;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-ver-inventario i {
+  color: #1d2939;
+  font-size: 14px;
+  line-height: 1;
+}
+.btn-ver-inventario:hover {
+  background: #f2f4f7;
+  border-color: #98a2b3;
+}
+
+.inv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.inv-modal-box {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+.inv-modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #eaecf0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inv-modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #101828;
+}
+
+.inv-modal-fechar {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #667085;
+  padding: 4px 8px;
+}
+
+.inv-modal-fechar:hover {
+  color: #101828;
+}
+
+.inv-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.inv-resumo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.inv-resumo-card {
+  background: #f9fafb;
+  border: 1px solid #eaecf0;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.inv-resumo-label {
+  display: block;
+  font-size: 12px;
+  color: #667085;
+  margin-bottom: 4px;
+}
+
+.inv-resumo-valor {
+  font-size: 14px;
+  font-weight: 600;
+  color: #101828;
+}
+
+.inv-detalhes-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.inv-detalhes-tabela th,
+.inv-detalhes-tabela td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eaecf0;
+  text-align: left;
+}
+
+.inv-detalhes-tabela th {
+  background: #f9fafb;
+  color: #475467;
+  font-weight: 600;
+}
+
+.inv-diff-ok {
+  color: #067647;
+  font-weight: 600;
+}
+
+.inv-diff-alerta {
+  color: #b42318;
+  font-weight: 600;
+}
+
+.inv-modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #eaecf0;
+  display: flex;
+  justify-content: flex-end;
+}

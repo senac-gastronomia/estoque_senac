@@ -1,12 +1,85 @@
 import { criarFiltroInventario } from "../components/filtroInventario.js";
 import { criarTabela } from "../components/tabelaGenerica.js";
+import { abrirDetalhesInventario } from "../components/modalDetalhesInventario.js";
+
 
 const inventariosIniciais = [
-  { hora: "11:15", data: "20/5/2024", dataISO: "2024-05-20", local: "Câmara fria", conferidos: 50, total: 50, diferencas: 0, situacao: "Concluído", responsavel: "Fabio S" },
-  { hora: "16:33", data: "15/5/2024", dataISO: "2024-05-15", local: "DML", conferidos: 32, total: 50, diferencas: 18, situacao: "Não concluído", responsavel: "Henrique G" },
-  { hora: "14:30", data: "14/5/2024", dataISO: "2024-05-14", local: "Bebidas", conferidos: 62, total: 62, diferencas: 0, situacao: "Concluído", responsavel: "henrique G" },
-  { hora: "14:52", data: "11/5/2024", dataISO: "2024-05-11", local: "DML", conferidos: 198, total: 220, diferencas: 22, situacao: "Concluído", responsavel: "Juliana A" },
-  { hora: "17:10", data: "07/5/2024", dataISO: "2024-05-07", local: "Despensa seca", conferidos: 119, total: 119, diferencas: 0, situacao: "Não concluído", responsavel: "Mariana R" }
+  {
+    hora: "11:15",
+    data: "20/5/2024",
+    dataISO: "2024-05-20",
+    local: "Câmara fria",
+    conferidos: 50,
+    total: 50,
+    diferencas: 0,
+    situacao: "Concluído",
+    responsavel: "Fabio S",
+    itens: [
+      { produto: "Peito de Frango Resfriado", sistema: 30, contado: 30, unidade: "kg" },
+      { produto: "Linguiça Toscana", sistema: 20, contado: 20, unidade: "kg" }
+    ]
+  },
+  {
+    hora: "16:33",
+    data: "15/5/2024",
+    dataISO: "2024-05-15",
+    local: "DML",
+    conferidos: 32,
+    total: 50,
+    diferencas: 18,
+    situacao: "Não concluído",
+    responsavel: "Henrique G",
+    itens: [
+      { produto: "Detergente Neutro 5L", sistema: 15, contado: 12, unidade: "galão" },
+      { produto: "Água Sanitária 5L", sistema: 10, contado: 8, unidade: "galão" },
+      { produto: "Saco de Lixo 100L", sistema: 25, contado: 12, unidade: "pct" }
+    ]
+  },
+  {
+    hora: "14:30",
+    data: "14/5/2024",
+    dataISO: "2024-05-14",
+    local: "Bebidas",
+    conferidos: 62,
+    total: 62,
+    diferencas: 0,
+    situacao: "Concluído",
+    responsavel: "henrique G",
+    itens: [
+      { produto: "Água Mineral sem Gás 500ml", sistema: 40, contado: 40, unidade: "un" },
+      { produto: "Suco Integral Uva 1L", sistema: 22, contado: 22, unidade: "un" }
+    ]
+  },
+  {
+    hora: "14:52",
+    data: "11/5/2024",
+    dataISO: "2024-05-11",
+    local: "DML",
+    conferidos: 198,
+    total: 220,
+    diferencas: 22,
+    situacao: "Concluído",
+    responsavel: "Juliana A",
+    itens: [
+      { produto: "Pano Multiuso", sistema: 120, contado: 110, unidade: "un" },
+      { produto: "Esponja Dupla Face", sistema: 100, contado: 88, unidade: "un" }
+    ]
+  },
+  {
+    hora: "17:10",
+    data: "07/5/2024",
+    dataISO: "2024-05-07",
+    local: "Despensa seca",
+    conferidos: 119,
+    total: 119,
+    diferencas: 0,
+    situacao: "Não concluído",
+    responsavel: "Mariana R",
+    itens: [
+      { produto: "Farinha de Trigo Tipo 1", sistema: 60, contado: 60, unidade: "kg" },
+      { produto: "Açúcar Cristal", sistema: 59, contado: 59, unidade: "kg" }
+    ]
+  }
 ];
 
 function carregarInventarios() {
@@ -46,7 +119,27 @@ const colunasInventario = [
     label: "Situação",
     render: (row) => criarBadgeSituacao(row.situacao)
   },
-  { key: "responsavel", label: "Responsável" }
+  { key: "responsavel", label: "Responsável" },
+  {
+    key: "acoes",
+    label: "Ações",
+    render: (row) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-ver-inventario";
+      btn.setAttribute("aria-label", `Ver detalhes do inventário de ${row.local}`);
+      btn.setAttribute("title", "Ver detalhes do inventário");
+      btn.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      `;
+      btn.addEventListener("click", () => abrirDetalhesInventario(row));
+      return btn;
+    }
+  }
+
 ];
 
 function renderizarPagina() {
