@@ -1,9 +1,9 @@
 const menuItems = [
   { icon: '/public/assets/icons8-home-50.png', alt: 'Home Icon', text: 'Dashboard', className: 'btn-dashboard', url: 'apoio.dashboard.html' },
-  { icon: '/public/assets/icons8-clipboard-50.png', alt: 'Pedidos Icon', text: 'Pedidos', className: '', url: 'apoio.pedidos.html' },
-  { icon: '/public/assets/grupo-auxiliar.png', alt: 'Curso_Turma Icon', text: 'Novo Curso/Turma', className: '', url: 'cadastrar_turma.html' },
-  { icon: '/public/assets/grupo-auxiliar.png', alt: 'Cadastrar Usuário Icon', text: 'Cadastrar Usuário', className: '', url: 'cadastrar.usuario.html' },
   { icon: '/public/assets/calendario.png', alt: 'Agenda Icon', text: 'Agenda', className: '', url: 'apoio.agenda.html' },
+  { icon: '/public/assets/icons8-clipboard-50.png', alt: 'Pedidos Icon', text: 'Pedidos', className: '', url: 'apoio.pedidos.html' },
+  { icon: '/public/assets/docente.png', alt: 'Curso_Turma Icon', text: 'Novo Curso/Turma', className: '', url: 'cadastrar_turma.html' },
+  { icon: '/public/assets/grupo-auxiliar.png', alt: 'Cadastrar Usuário Icon', text: 'Cadastrar Usuário', className: '', url: 'cadastrar.usuario.html' },
 ];
 
 const aside = document.createElement('aside');

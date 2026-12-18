@@ -59,24 +59,19 @@ function criarCardResumoSaida(classeExtra, iconeValor, rotuloTexto) {
     return { card, valorEl: valor };
 }
 
-export const renderRegistrarSaida = (insumo = {}) => {
+export const renderRegistrarSaida = (insumo = {}, onConfirmar) => {
     garantirEstiloRegistrarSaida();
 
     const nomeInsumo = insumo.nome || 'Farinha de trigo';
     const categoriaInsumo = insumo.categoria || 'Farináceos';
-    const unidade = insumo.unidade_medida || 'kg';
+    const unidade = insumo.unidade || insumo.unidade_medida || 'kg';
 
-    const lotesPadrao = [
-        { marca: 'Dona Benta', validade: '20/01/2027', local: 'Despensa 01', disponivel: 5, selecionado: true, retirar: 5 },
-        { marca: 'Renata', validade: '15/03/2027', local: 'Despensa 02', disponivel: 5, selecionado: false, retirar: 2 },
-        { marca: 'Renata', validade: '20/06/2027', local: 'Despensa 02', disponivel: 5, selecionado: false, retirar: 0 }
-    ];
-
-    const itensDisponiveis = Array.isArray(insumo.itens) && insumo.itens.length > 0
-        ? insumo.itens
-        : lotesPadrao;
+    const itensDisponiveis = Array.isArray(insumo.estoqueItens)
+        ? insumo.estoqueItens
+        : [];
 
     const saldoAtual = Number(
+        insumo.saldo ??
         insumo.quantidade_disponivel ??
         itensDisponiveis.reduce((acc, item) => acc + (Number(item.disponivel) || 0), 0)
     );
@@ -90,7 +85,6 @@ export const renderRegistrarSaida = (insumo = {}) => {
     const popup = document.createElement('div');
     popup.className = 'popup registrar-saida-popup';
 
-    // Cabeçalho
     const header = document.createElement('div');
     header.className = 'registrar-saida-header';
 
@@ -166,11 +160,11 @@ export const renderRegistrarSaida = (insumo = {}) => {
     banner.appendChild(bannerEsq);
     banner.appendChild(bannerDir);
 
-    // Formulário
+
     const form = document.createElement('form');
     form.className = 'form-registrar-saida';
 
-    // Seção 1: Itens disponíveis para retirada
+
     const secItens = document.createElement('div');
     secItens.appendChild(document.createElement('h3')).className = 'saida-secao-titulo';
     secItens.lastElementChild.textContent = 'Itens disponíveis para retirada';
@@ -384,6 +378,7 @@ export const renderRegistrarSaida = (insumo = {}) => {
         const retiradas = linhasRefs
             .filter(({ checkbox, inputRetirar }) => checkbox.checked && (parseFloat(inputRetirar.value) || 0) > 0)
             .map(({ item, inputRetirar }) => ({
+                id: item.id,
                 marca: item.marca,
                 validade: item.validade,
                 local: item.local,
@@ -393,7 +388,7 @@ export const renderRegistrarSaida = (insumo = {}) => {
         const totalRetirar = retiradas.reduce((acc, r) => acc + r.quantidade_retirada, 0);
 
         const payload = {
-            id_insumo: insumo.id_insumo ?? null,
+            id_insumo: insumo.id ?? insumo.id_insumo ?? null,
             nome: nomeInsumo,
             data_retirada: inputDataRet.value,
             motivo: selectMotivo.value,
@@ -404,7 +399,10 @@ export const renderRegistrarSaida = (insumo = {}) => {
             itens: retiradas
         };
 
-        console.log('Dados da saída prontos para envio:', payload);
+        if (typeof onConfirmar === 'function') {
+            onConfirmar(payload);
+        }
+
         alert(`Saída de ${totalRetirar.toFixed(3).replace('.', ',')} ${unidade} confirmada para "${nomeInsumo}"!`);
         fecharModal();
     });

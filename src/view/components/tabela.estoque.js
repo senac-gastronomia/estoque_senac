@@ -1,4 +1,3 @@
-// Função de escape para evitar vulnerabilidades do tipo XSS
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",

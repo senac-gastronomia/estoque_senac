@@ -72,8 +72,8 @@ app.use(inventarioRoutes);
 app.use(movimentacoesRoutes);
 
 
-app.get("/src/controllers/EstoqueController.js", (req, res) => {
-    res.sendFile(path.join(__dirname, "src", "controllers", "EstoqueController.js"));
+app.get("/src/controllers/estoqueController.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "src", "controllers", "estoqueController.js"));
 });
 
 app.get("/src/models/estoqueModel.js", (req, res) => {

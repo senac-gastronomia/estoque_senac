@@ -7,7 +7,7 @@ function garantirEstiloEditar() {
     }
 }
 
-export const editar = (insumo = {}) => {
+export const editar = (insumo = {}, onConfirmar) => {
     garantirEstiloEditar();
 
     const container = document.createElement('div');
@@ -219,16 +219,17 @@ export const editar = (insumo = {}) => {
     form.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        alert(
-            `Insumo atualizado!\n\n` +
-            `Nome: ${inputNome.value}\n` +
-            `Descrição: ${descricao.value}\n` +
-            `Categoria: ${selectCategoria.value}\n` +
-            `Medida: ${selectMedida.value}\n` +
-            `Estoque mínimo: ${inputQuantidade.value}\n` +
-            `Saldo atual: ${inputSaldo.value}`
-        );
+        const dadosAtualizados = {
+            nome: inputNome.value.trim(),
+            descricao: descricao.value.trim(),
+            categoria: selectCategoria.value,
+            unidade: selectMedida.value,
+            minimo: Number(inputQuantidade.value)
+        };
 
+        if (typeof onConfirmar === 'function') {
+            onConfirmar(dadosAtualizados);
+        }
         fecharModal();
     });
 

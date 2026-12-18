@@ -59,13 +59,13 @@ function criarCardSaldo(classeExtra, iconeValor, rotuloTexto) {
     return { card, valorEl: valor };
 }
 
-export const renderRegistrarEntrada = (insumo = {}) => {
+export const renderRegistrarEntrada = (insumo = {}, onConfirmar) => {
     garantirEstiloRegistrarEntrada();
 
     const nomeInsumo = insumo.nome || 'Farinha de trigo';
     const categoriaInsumo = insumo.categoria || 'Farináceos';
-    const unidade = insumo.unidade_medida || 'kg';
-    const saldoAtual = Number(insumo.quantidade_disponivel ?? 40);
+    const unidade = insumo.unidade || insumo.unidade_medida || 'kg';
+    const saldoAtual = Number(insumo.saldo ?? insumo.quantidade_disponivel ?? 0);
 
     const container = document.createElement('div');
     container.className = 'modal-registrar-entrada-container';
@@ -482,6 +482,9 @@ export const renderRegistrarEntrada = (insumo = {}) => {
 
         console.log('Dados da entrada prontos para envio:', payload);
         alert(`Entrada de +${entradaTotal} ${unidade} registrada para "${nomeInsumo}"!`);
+        if (typeof onConfirmar === 'function') {
+            onConfirmar(payload);
+        }
         fecharModal();
     });
 

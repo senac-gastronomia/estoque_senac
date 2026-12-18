@@ -240,9 +240,19 @@ async function carregarMovimentacoesRecentes() {
                     </tbody>
                 </table>
             </div>
+            <button type="button" id="ver-mais-movimentacoes-btn" class="btn-ver-mais-movimentacoes">
+                Ver mais movimentações
+            </button>
         `;
+
     } catch (erro) {
         console.error("Erro ao carregar movimentações recentes:", erro);
+    }
+    const verMaisBtn = document.getElementById("ver-mais-movimentacoes-btn");
+    if (verMaisBtn) {
+        verMaisBtn.addEventListener("click", () => {
+            window.location.href = "/movimentacoes-recentes";
+        });
     }
 }
 

@@ -328,6 +328,21 @@
     cursor: pointer;
 }
 
+.btn-excluir-lote {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.icone-excluir-lote {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
 @media (max-width: 700px) {
 
     .novo-insumo-grid-2,

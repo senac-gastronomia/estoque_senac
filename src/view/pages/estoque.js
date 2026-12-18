@@ -1,6 +1,6 @@
-import { EstoqueDashboard } from "../../view/components/EstoqueDashboard.js";
-import { ModalNovoInsumo } from "../../view/components/ModalNovoInsumo.js";
-import { EstoqueController } from "../../controllers/EstoqueController.js";
+import { EstoqueDashboard } from "../components/estoqueDashboard.js";
+import { ModalNovoInsumo } from "../components/modalNovoInsumo.js";
+import { EstoqueController } from "../../controllers/estoqueController.js";
 import { editar } from "../../view/components/editar.js";
 import { renderRegistrarEntrada } from "../../view/components/renderRegistrarEntrada.js";
 import { renderRegistrarSaida } from "../../view/components/renderRegistrarSaida.js";
@@ -181,10 +181,14 @@ function adicionarLote(dados = {}) {
                 type="button"
                 class="btn-excluir-lote"
                 data-action="excluir-lote"
-                title="Excluir linha"
-            >▤</button>
+                title="Excluir linha">
+                <img
+                    src="/public/assets/lixeira.vermelha.png"
+                    alt="Excluir linha"
+                    class="icone-excluir-lote">
+            </button>
         </td>
-    `;
+            `;
 
     tbody.appendChild(linha);
 
@@ -207,22 +211,18 @@ function atualizarNumeracao() {
 }
 
 function atualizarTotal() {
-
     const quantidades = document.querySelectorAll(".lote-quantidade");
-
     let total = 0;
 
     quantidades.forEach(input => {
-
         total += Number(input.value) || 0;
-
     });
 
     const unidade = document.querySelector("#unidade-insumo").value;
 
     document.querySelector("#total-recebido").textContent =
         `${total.toLocaleString("pt-BR", {
-            minimumFractionDigits: 3,
+            minimumFractionDigits: 0,
             maximumFractionDigits: 3
         })} ${unidade}`;
 }
@@ -309,7 +309,7 @@ function salvarInsumo(event) {
 
     event.preventDefault();
 
-    const form = event.currentTarget;
+    const form = event.target;
 
     if (!form.reportValidity()) return;
 
@@ -355,29 +355,43 @@ function tratarClique(event) {
             break;
 
         case "editar-insumo": {
-
             const insumo = buscarInsumoPorId(botao.dataset.id);
-
-            document.body.appendChild(editar(insumo));
-
+            document.body.appendChild(
+                editar(insumo, (dadosAtualizados) => {
+                    EstoqueController.editar(insumo.id, dadosAtualizados);
+                    renderizarDashboard();
+                })
+            );
             break;
         }
 
         case "registrar-entrada": {
-
             const insumo = buscarInsumoPorId(botao.dataset.id);
-
-            document.body.appendChild(renderRegistrarEntrada(insumo));
-
+            document.body.appendChild(
+                renderRegistrarEntrada(insumo, (payload) => {
+                    try {
+                        EstoqueController.registrarEntrada(insumo.id, payload);
+                        renderizarDashboard();
+                    } catch (erro) {
+                        alert(erro.message);
+                    }
+                })
+            );
             break;
         }
 
         case "registrar-saida": {
-
             const insumo = buscarInsumoPorId(botao.dataset.id);
-
-            document.body.appendChild(renderRegistrarSaida(insumo));
-
+            document.body.appendChild(
+                renderRegistrarSaida(insumo, (payload) => {
+                    try {
+                        EstoqueController.registrarSaida(insumo.id, payload);
+                        renderizarDashboard();
+                    } catch (erro) {
+                        alert(erro.message);
+                    }
+                })
+            );
             break;
         }
 

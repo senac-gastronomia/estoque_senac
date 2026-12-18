@@ -281,7 +281,12 @@ export function ModalNovoInsumo() {
                                                     type="button"
                                                     class="btn-excluir-lote"
                                                     data-action="excluir-lote"
-                                                >▤</button>
+                                                    title="Excluir linha">
+                                                    <img
+                                                        src="/public/assets/lixeira.vermelha.png"
+                                                        alt="Excluir linha"
+                                                        class="icone-excluir-lote">
+                                                </button>
                                             </td>
 
                                         </tr>
