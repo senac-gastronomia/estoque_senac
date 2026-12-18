@@ -8,6 +8,7 @@
     left: 0 !important;
     width: 260px !important;
     height: 100vh !important;
+    height: 100dvh !important;
     background-color: #ffffff !important;
     box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1) !important;
     transition: transform 0.3s ease !important;
@@ -61,8 +62,9 @@
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
-    width: 100vw !important;
+    width: 100% !important;
     height: 100vh !important;
+    height: 100dvh !important;
     background-color: rgba(0, 0, 0, 0.5) !important;
     z-index: 999 !important;
     opacity: 0;
@@ -150,24 +152,22 @@
 
 @media (max-width: 920px) {
     .sidebar {
-        width: 75px !important;
-        padding: 20px 6px !important;
+        width: min(260px, 85vw) !important;
+        max-height: 100dvh !important;
+        overflow-y: auto !important;
+        padding: 20px 12px !important;
     }
 
     .logo-img {
-        width: 40px !important;
+        width: 130px !important;
     }
 
     .sidebar button img {
-        width: 100% !important;
+        width: 45px !important;
     }
 
     .sidebar button>span>span {
-        display: none !important;
-    }
-
-    .sidebar-footer {
-        display: none !important;
+        display: flex !important;
     }
 
     html[data-theme="dark"] .sidebar button>span {

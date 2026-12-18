@@ -32,85 +32,6 @@ function criarTelaAgenda() {
     const container = document.createElement('div');
     container.className = 'agenda-page-wrapper';
 
-    const styleTag = document.createElement('style');
-    styleTag.textContent = `
-        .agenda-resumo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-        .agenda-stat-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            padding: 16px 18px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-        }
-        .agenda-stat-label {
-            font-size: 13px;
-            color: #6b7280;
-            font-weight: 600;
-            display: block;
-            margin-bottom: 6px;
-        }
-        .agenda-stat-valor {
-            font-size: 24px;
-            font-weight: 700;
-            color: #111827;
-        }
-        .agenda-filtros-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            padding: 16px 20px;
-            margin-bottom: 20px;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 14px;
-            align-items: end;
-        }
-        @media (max-width: 768px) {
-            .agenda-filtros-card {
-                grid-template-columns: 1fr;
-            }
-        }
-        .agenda-dias-lista {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-        }
-        .agenda-dia-badge {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border: 1px solid #bfdbfe;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 2px 7px;
-            border-radius: 999px;
-        }
-        .agenda-situacao-badge {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-        .agenda-situacao-andamento {
-            background: #dcfce7;
-            color: #15803d;
-        }
-        .agenda-situacao-agendada {
-            background: #dbeafe;
-            color: #1d4ed8;
-        }
-        .agenda-situacao-concluida {
-            background: #f3f4f6;
-            color: #4b5563;
-        }
-    `;
-    container.appendChild(styleTag);
-
     // Cabeçalho
     const header = document.createElement('div');
     header.className = 'header cadastro-page-header';
@@ -181,24 +102,26 @@ function criarTelaAgenda() {
         <div class="table-header">
             <h3>Cronograma de Ofertas</h3>
         </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Oferta / Curso</th>
-                    <th>Turno</th>
-                    <th>Dias da Semana</th>
-                    <th>Início</th>
-                    <th>Conclusão</th>
-                    <th>Docente</th>
-                    <th>Situação</th>
-                </tr>
-            </thead>
-            <tbody id="agenda-tbody">
-                <tr>
-                    <td colspan="7">Carregando agenda...</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="agenda-tabela-wrapper" role="region" aria-label="Cronograma de ofertas" tabindex="0">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Oferta / Curso</th>
+                        <th>Turno</th>
+                        <th>Dias da Semana</th>
+                        <th>Início</th>
+                        <th>Conclusão</th>
+                        <th>Docente</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+                <tbody id="agenda-tbody">
+                    <tr>
+                        <td colspan="7">Carregando agenda...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     `;
 
     container.append(header, resumoGrid, filtrosCard, tableSection);

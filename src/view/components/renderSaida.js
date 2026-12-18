@@ -9,8 +9,9 @@ export const renderSaida = () => {
     container.style.position = 'fixed';
     container.style.top = '0';
     container.style.left = '0';
-    container.style.width = '100vw';
+    container.style.width = '100%';
     container.style.height = '100vh';
+    container.style.height = '100dvh';
     container.style.zIndex = '9999';
 
 

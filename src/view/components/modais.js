@@ -1,7 +1,10 @@
 function criarCardBase(titulo, textoMensagem, caminhoIcone, corFundo) {
     const card = document.createElement('div');
     card.className = 'modal-sucesso-card';
-    card.style.width = '340px'; // Largura fixa elegante para o pop-up
+    card.style.width = 'min(100%, 340px)';
+    card.style.maxHeight = 'calc(100vh - 24px)';
+    card.style.maxHeight = 'calc(100dvh - 24px)';
+    card.style.overflowY = 'auto';
 
     card.innerHTML = `
         <div class="modal-sucesso-header" style="background-color: ${corFundo};">
@@ -40,8 +43,12 @@ function exibirModalNaTela(modalCard) {
         position: fixed;
         top: 0;
         left: 0;
-        width: 100vw;
+        width: 100%;
         height: 100vh;
+        height: 100dvh;
+        padding: clamp(12px, 2.5vw, 24px);
+        box-sizing: border-box;
+        overflow-y: auto;
         background-color: rgba(0, 0, 0, 0.6);
         display: flex;
         align-items: center;
