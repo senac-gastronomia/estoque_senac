@@ -153,10 +153,14 @@
     outline: none;
 }
 
+.select :hover{
+    background: #1030e7;
+}
+
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
-    border-color: #8b5cf6;
+    border-color: #1030e7;
 
     box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.12);
 }
@@ -174,13 +178,15 @@
    7. SALDO ATUAL
 ===================================== */
 
-.campo input.saldoAtual {
+.saldoAtual {
     background: #e9eaf0;
 
     color: #414d65;
-
+    height: 35PX;
     font-weight: 800;
-    font-size: 13px;
+    font-size: 16px;
+    padding-top: 5px;
+    padding-left: 8px;
 
     cursor: not-allowed;
 }
