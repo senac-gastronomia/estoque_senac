@@ -12,8 +12,22 @@ header.className = 'sidebar-header';
 
 const logo = document.createElement('img');
 logo.className = 'logo-img';
-logo.src = '/public/assets/logo-SENAC.png';
 logo.alt = 'Logo Senac';
+
+function atualizarLogoSidebar() {
+  const tema = document.documentElement.getAttribute('data-theme');
+  logo.src = tema === 'dark'
+    ? '/public/assets/logo-SENAC.png'
+    : '/public/assets/senac.colorido.png';
+}
+
+atualizarLogoSidebar();
+
+const observadorTema = new MutationObserver(atualizarLogoSidebar);
+observadorTema.observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['data-theme']
+});
 
 header.appendChild(logo);
 

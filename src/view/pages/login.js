@@ -197,6 +197,14 @@ botaoTema.className = 'login-theme-toggle';
 const iconeTema = document.createElement('span');
 iconeTema.className = 'login-theme-icon';
 iconeTema.setAttribute('aria-hidden', 'true');
+iconeTema.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path class="bulb-glass" d="M9 17h6c0-1.3.5-2.3 1.4-3.1a5.8 5.8 0 1 0-8.8 0C8.5 14.7 9 15.7 9 17Z" />
+        <path d="M9 17h6m-5.5 2.5h5m-3.5 2.5h2" />
+        <path class="bulb-filament" d="m10 10.5 2 2 2-2" />
+        <path class="bulb-rays" d="M12 1.5v2m-7.2 1.3 1.4 1.4M2 12h2m16 0h2m-4.2-5.8 1.4-1.4" />
+    </svg>
+`;
 
 const textoTema = document.createElement('span');
 textoTema.className = 'login-theme-label';
@@ -207,7 +215,7 @@ loginScreen.appendChild(botaoTema);
 function atualizarBotaoTema(tema) {
     const temaClaroAtivo = tema !== 'dark';
 
-    iconeTema.textContent = temaClaroAtivo ? '🌙' : '☀️';
+    iconeTema.classList.toggle('is-on', temaClaroAtivo);
     textoTema.textContent = temaClaroAtivo ? 'Tema escuro' : 'Tema claro';
     botaoTema.setAttribute(
         'aria-label',
