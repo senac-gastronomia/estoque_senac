@@ -62,7 +62,9 @@ export const EstoqueController = {
         const indicadores = jsonInsumos.indicadores || {
             totalInsumos: listaInsumos.length,
             totalItens: listaInsumos.reduce((acc, i) => {
-                return acc + (Array.isArray(i.itens) ? i.itens.length : 0);
+                if (Array.isArray(i.itens)) return acc + i.itens.length;
+                if (Array.isArray(i.estoqueItens)) return acc + i.estoqueItens.length;
+                return acc + Number(i.quantidade_itens ?? 0);
             }, 0),
             abaixoMinimo: listaInsumos.filter((i) => {
                 const disp = Number(i.quantidade_disponivel ?? 0);

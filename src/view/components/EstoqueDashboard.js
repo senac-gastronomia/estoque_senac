@@ -186,7 +186,7 @@ export function EstoqueDashboard({
 
                                     <td>${item.categoria?.nome || "-"}</td>
 
-                                    <td>${Array.isArray(item.itens) ? item.itens.length : (item.itens ?? 0)}</td>
+                                    <td>${Array.isArray(item.itens) ? item.itens.length : (Array.isArray(item.estoqueItens) ? item.estoqueItens.length : (item.quantidade_itens ?? item.itens ?? 0))}</td>
 
                                     <td>
                                         ${formatarQuantidade(item.quantidade_disponivel)}
@@ -289,8 +289,8 @@ export function EstoqueDashboard({
                         <tbody>
 
                             ${movimentacoes.map(mov => {
-                                const isEntrada = mov.movement === "Entrada";
-                                return `
+        const isEntrada = mov.movement === "Entrada";
+        return `
                                     <tr>
                                         <td>
                                             <span class="mov-icon ${isEntrada ? "mov-entrada" : "mov-saida"}">
@@ -311,7 +311,7 @@ export function EstoqueDashboard({
                                         </td>
                                     </tr>
                                 `;
-                            }).join("")}
+    }).join("")}
 
                             ${movimentacoes.length === 0 ? `
                                 <tr>

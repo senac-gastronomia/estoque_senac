@@ -3644,6 +3644,208 @@ body.dark-theme .badge-mov.mov-descarte {
     color: #fdba74 !important;
 }
 
+.apoio-dashboard-welcome {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.apoio-dashboard-welcome h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.apoio-dashboard-welcome p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.turmas-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+}
+
+.turmas-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 4px solid #f97316;
+}
+
+.turmas-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.turmas-icone {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.turmas-titulo h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #1f2937;
+}
+
+.turmas-titulo p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.btn-ver-agenda {
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-ver-agenda:hover {
+    text-decoration: underline;
+}
+
+.turmas-tabela-wrapper {
+    overflow-x: auto;
+}
+
+.turmas-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.turmas-tabela thead th {
+    text-align: left;
+    padding: 10px 12px;
+    background: #f3f4f6;
+    color: #374151;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.turmas-tabela tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+    vertical-align: middle;
+}
+
+.turmas-tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.turma-curso {
+    font-weight: 600;
+    color: #111827;
+}
+
+.turma-subinfo {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+.turmas-dias-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.turmas-dia-badge {
+    background: #f3f4f6;
+    color: #374151;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.turmas-sem-dias {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.status-turma {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-turma.andamento {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-turma.agendada {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-turma.concluida {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.turmas-vazio {
+    text-align: center;
+    color: #6b7280;
+    padding: 24px 12px;
+}
+
+.turmas-vazio.erro {
+    color: #dc2626;
+}
+
+.apoio-card-laranja {
+    border-left: none;
+    border-bottom: 3px solid #f97316;
+    background-color: #f9731615;
+}
+
+.apoio-card-azul {
+    border-left: none;
+    border-bottom: 3px solid #3b82f6;
+    background-color: #3b82f615;
+}
+
+.apoio-card-icon {
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.apoio-card-icon-laranja {
+    background-color: #f9731625;
+}
+
+.apoio-card-icon-azul {
+    background-color: #3b82f625;
+}
+
 html[data-theme="dark"] img[src*="/adicionar-usuário.png"],
 html[data-theme="dark"] img[src*="/adicionar.caixa.png"],
 html[data-theme="dark"] img[src*="/balanca.png"],
