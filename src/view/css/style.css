@@ -3670,7 +3670,3 @@ html[data-theme="dark"] img[src*="/peso.png"],
 html[data-theme="dark"] img[src*="/vidro.png"] {
     filter: brightness(0) invert(1) !important;
 }
-
-html[data-theme="dark"] .sidebar button img[src*="/estoque.png"] {
-    filter: invert(1) !important;
-}

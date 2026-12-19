@@ -38,7 +38,14 @@ function criarNavbar() {
         title="Ativar tema escuro"
         aria-label="Ativar tema escuro"
       >
-        <span class="theme-icon">🌙</span>
+        <span class="theme-icon is-on" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path class="bulb-glass" d="M9 17h6c0-1.3.5-2.3 1.4-3.1a5.8 5.8 0 1 0-8.8 0C8.5 14.7 9 15.7 9 17Z" />
+            <path d="M9 17h6m-5.5 2.5h5m-3.5 2.5h2" />
+            <path class="bulb-filament" d="m10 10.5 2 2 2-2" />
+            <path class="bulb-rays" d="M12 1.5v2m-7.2 1.3 1.4 1.4M2 12h2m16 0h2m-4.2-5.8 1.4-1.4" />
+          </svg>
+        </span>
       </button>
 
       <div class="navbar-user-icon-box">
@@ -87,7 +94,7 @@ function atualizarIconeTema(tema) {
     const icone = botao.querySelector('.theme-icon');
 
     if (icone) {
-      icone.textContent = tema === 'dark' ? '☀️' : '🌙';
+      icone.classList.toggle('is-on', tema !== 'dark');
     }
 
     botao.title = tema === 'dark'
@@ -202,13 +209,13 @@ async function carregarDadosUsuarioNavbar() {
 // Inicialização da Navbar
 document.addEventListener("DOMContentLoaded", () => {
 
-  // NOVO: Carrega o tema salvo
-  carregarTema();
-
   document.body.insertBefore(
     criarNavbar(),
     document.body.firstChild
   );
+
+  // NOVO: Carrega o tema salvo
+  carregarTema();
 
   // NOVO: Configura o botão de tema
   const botaoTema = document.getElementById('navbar-theme-btn');
