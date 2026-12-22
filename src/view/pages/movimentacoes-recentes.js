@@ -44,19 +44,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const acoesHeader = document.createElement('div');
     acoesHeader.className = 'mov-tela-acoes';
 
-    const btnNovaMov = document.createElement('button');
-    btnNovaMov.type = 'button';
-    btnNovaMov.id = 'btn-nova-movimentacao';
-    btnNovaMov.className = 'mov-btn-primario';
-    btnNovaMov.textContent = '+ Nova Movimentação';
-
     const btnExportar = document.createElement('button');
     btnExportar.type = 'button';
     btnExportar.id = 'btn-exportar-relatorio';
     btnExportar.className = 'mov-btn-secundario';
-    btnExportar.textContent = '↓ Exportar Relatório';
+    btnExportar.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" />
+    </svg>
+    <span>Exportar CSV</span>
+`;
 
-    acoesHeader.appendChild(btnNovaMov);
     acoesHeader.appendChild(btnExportar);
 
     header.appendChild(headerTextos);
@@ -84,22 +83,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     btnExportar.addEventListener('click', () => {
         const cabecalho = 'Data/Hora;Tipo;Insumo;Categoria;Quantidade;Unidade;Local;Motivo;Responsavel';
-        const linhas = listaExibida.map((m) =>
-            [m.dataHora, m.tipo, m.insumo, m.categoria, m.quantidade, m.unidade, m.local, m.motivo, m.responsavel]
-                .map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`)
-                .join(';')
-        );
-        const blob = new Blob([[cabecalho, ...linhas].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const linhas = listaExibida.map((m) => {
+            const dataHoraTexto = `="${String(m.dataHora ?? '').replace(/"/g, '""')}"`;
+            const colunas = [
+                dataHoraTexto,
+                m.tipo,
+                m.insumo,
+                m.categoria,
+                m.quantidade,
+                m.unidade,
+                m.local,
+                m.motivo,
+                m.responsavel
+            ];
+
+            return colunas
+                .map((v, i) => (i === 0 ? v : `"${String(v ?? '').replace(/"/g, '""')}"`))
+                .join(';');
+        });
+
+        const conteudoCSV = '\uFEFF' + [cabecalho, ...linhas].join('\r\n');
+        const blob = new Blob([conteudoCSV], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
         a.download = 'movimentacoes-recentes.csv';
+        document.body.appendChild(a);
         a.click();
+        a.remove();
         URL.revokeObjectURL(url);
-    });
-
-    btnNovaMov.addEventListener('click', () => {
-        console.log('Abrir modal de nova movimentação');
     });
 
     container.appendChild(header);
