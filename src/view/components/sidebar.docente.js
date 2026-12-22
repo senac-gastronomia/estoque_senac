@@ -1,8 +1,34 @@
 const menuItems = [
-  { icon: '/public/assets/icons8-home-50.png', alt: 'Home Icon', text: 'Dashboard', className: 'btn-dashboard', url: '/src/view/docente.dashboard.html' },
-  { icon: '/public/assets/icons8-clipboard-50.png', alt: 'Meus pedidos Icon', text: 'Meus pedidos', className: '', url: '/meus-pedidos' },
-  { icon: '/public/assets/inbox.png', alt: 'Solicitacao Icon', text: 'Nova solicitação', className: '', url: '/src/view/selecionar.turma.html' },
+  {
+    icon: '/public/assets/icons8-home-50.png',
+    alt: 'Home Icon',
+    text: 'Dashboard',
+    className: 'btn-dashboard',
+    url: '/docente',
+    aliases: ['/docente.dashboard.html']
+  },
+  {
+    icon: '/public/assets/icons8-clipboard-50.png',
+    alt: 'Meus pedidos Icon',
+    text: 'Meus pedidos',
+    className: '',
+    url: '/meus-pedidos',
+    aliases: ['/meus-pedidos.html']
+  },
+  {
+    icon: '/public/assets/inbox.png',
+    alt: 'Solicitacao Icon',
+    text: 'Nova solicitação',
+    className: '',
+    url: '/selecionar.turma',
+    aliases: ['/selecionar.turma.html', '/turma', '/nova.solicitacao.html']
+  },
 ];
+
+function normalizarCaminho(caminho) {
+  const limpo = String(caminho || '').toLowerCase().replace(/\/+$/, '');
+  return limpo || '/';
+}
 
 const aside = document.createElement('aside');
 aside.className = 'sidebar collapsed';
@@ -38,13 +64,10 @@ menuItems.forEach(item => {
   if (item.className) button.className = item.className;
 
   if (item.url) {
-    const paginaAtual = window.location.pathname.split('/').pop().toLowerCase();
-    const paginaItem = item.url.split('/').pop().toLowerCase();
+    const caminhoAtual = normalizarCaminho(window.location.pathname);
+    const caminhosItem = [item.url, ...(item.aliases || [])].map(normalizarCaminho);
 
-    if (
-      window.location.pathname === item.url ||
-      (paginaItem && paginaAtual === paginaItem)
-    ) {
+    if (caminhosItem.includes(caminhoAtual)) {
       button.classList.add('active');
     }
   }

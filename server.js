@@ -20,6 +20,7 @@ import relatorioRoutes from './src/routes/relatorioRoutes.js';
 import inventarioRoutes from "./src/routes/inventarioRoutes.js";
 import movimentacoesRoutes from './src/routes/movimentacoesRoutes.js';
 import apoioDashboardRoutes from './src/routes/apoioDashboardRoutes.js';
+import docenteDashboardRoutes from './src/routes/docenteDashboardRoutes.js';
 
 
 dotenv.config();
@@ -71,6 +72,7 @@ app.use(relatorioRoutes);
 app.use(inventarioRoutes);
 app.use(movimentacoesRoutes);
 app.use(apoioDashboardRoutes);
+app.use(docenteDashboardRoutes);
 
 app.get("/src/controllers/estoqueController.js", (req, res) => {
     res.sendFile(path.join(__dirname, "src", "controllers", "estoqueController.js"));
