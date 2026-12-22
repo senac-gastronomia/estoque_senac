@@ -63,7 +63,7 @@ export const renderRegistrarSaida = (insumo = {}, onConfirmar) => {
     garantirEstiloRegistrarSaida();
 
     const nomeInsumo = insumo.nome || 'Farinha de trigo';
-    const categoriaInsumo = insumo.categoria || 'Farináceos';
+    const categoriaInsumo = insumo.categoria?.nome || 'Farináceos';
     const unidade = insumo.unidade || insumo.unidade_medida || 'kg';
 
     const itensDisponiveis = Array.isArray(insumo.estoqueItens)
@@ -152,7 +152,7 @@ export const renderRegistrarSaida = (insumo = {}, onConfirmar) => {
 
     const bannerSaldoValor = document.createElement('div');
     bannerSaldoValor.className = 'saida-insumo-saldo-valor';
-    bannerSaldoValor.textContent = `${saldoAtual.toFixed(3).replace('.', ',')} ${unidade}`;
+    bannerSaldoValor.textContent = `${saldoAtual.toFixed(0).replace('.', ',')} ${unidade}`;
 
     bannerDir.appendChild(bannerSaldoLabel);
     bannerDir.appendChild(bannerSaldoValor);
@@ -213,14 +213,19 @@ export const renderRegistrarSaida = (insumo = {}, onConfirmar) => {
         tdMarca.textContent = item.marca || '';
 
         const tdValidade = document.createElement('td');
-        tdValidade.textContent = item.validade || '';
+        tdValidade.textContent = item.data_validade || '';
 
         const tdLocal = document.createElement('td');
-        tdLocal.textContent = item.local || '';
+         tdLocal.textContent =
+            item.local_armazenamento?.nome ||
+            item.nome_local ||
+            item.local?.nome ||
+            item.local ||
+            '';;
 
         const tdDisp = document.createElement('td');
         tdDisp.className = 'col-direita';
-        tdDisp.textContent = disp.toFixed(3).replace('.', ',');
+        tdDisp.textContent = disp.toFixed(0).replace('.', ',');
 
         const tdRetirar = document.createElement('td');
         tdRetirar.className = 'col-centro';
@@ -346,8 +351,8 @@ export const renderRegistrarSaida = (insumo = {}, onConfirmar) => {
         });
 
         const saldoFinal = Math.max(0, saldoAtual - totalRetirar);
-        cardRetirar.valorEl.textContent = `${totalRetirar.toFixed(3).replace('.', ',')} ${unidade}`;
-        cardFinal.valorEl.textContent = `${saldoFinal.toFixed(3).replace('.', ',')} ${unidade}`;
+        cardRetirar.valorEl.textContent = `${totalRetirar.toFixed(0).replace('.', ',')} ${unidade}`;
+        cardFinal.valorEl.textContent = `${saldoFinal.toFixed(0).replace('.', ',')} ${unidade}`;
     };
 
     linhasRefs.forEach(({ checkbox, inputRetirar }) => {
